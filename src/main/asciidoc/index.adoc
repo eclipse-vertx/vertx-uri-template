@@ -102,6 +102,22 @@ Variables variables = Variables.variables().set("details", details)
 assertEquals("http://server.com/?firstName=Dale,lastName=Cooper", template.expandToString(variables));
 ----
 
+== Template matching
+
+You can match a template against a URI and extract the variable values
+
+[source,$lang]
+----
+{@link examples.UriTemplateExamples#exampleMatching}
+----
+
+Matching supports simple string expansion, reserved expansion and fragment expansion expressions with a single variable and no value modifier.
+Templates containing other expressions are rejected with an `UnsupportedOperationException`.
+
+The matched values are percent-decoded. When a variable occurs several times in a template, all occurrences must decode to the same value.
+The map returned by {@link io.vertx.uritemplate.UriTemplate#match} is unmodifiable and is empty when the URI does not match.
+You can use {@link io.vertx.uritemplate.UriTemplate#matches} to test a URI without extracting values.
+
 == Template encoding
 
 Literal characters outside the <<reserved_set,reserved>> set and <<unreserved_set,unreserved>> set are https://en.wikipedia.org/wiki/Percent-encoding[percent-encoded]:
