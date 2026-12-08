@@ -29,6 +29,12 @@ public class UriTemplateExamples {
     );
   }
 
+  public void exampleMatching() {
+    UriTemplate template = UriTemplate.of("http://{host}/product/{id}");
+    boolean matches = template.matches("http://localhost/product/12345");
+    Map<String, String> variables = template.match("http://localhost/product/12345");
+  }
+
   public void exampleSingleValueVariable(Variables variables) {
     variables.set("server", "localhost");
     variables.set("port", "8080");

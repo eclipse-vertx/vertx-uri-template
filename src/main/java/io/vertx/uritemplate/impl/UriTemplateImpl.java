@@ -17,18 +17,24 @@ import io.vertx.uritemplate.ExpandOptions;
 import io.vertx.uritemplate.UriTemplate;
 import io.vertx.uritemplate.Variables;
 
+import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CoderResult;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -634,7 +640,21 @@ public class UriTemplateImpl implements UriTemplate {
     }
   }
 
+  private static final String UNRESERVED_UNIT = "(?:[A-Za-z0-9._~-]|%[0-9A-Fa-f]{2})";
+  private static final String RESERVED_UNIT = "(?:[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=-]|%[0-9A-Fa-f]{2})";
+
+  private static final class MatchPattern {
+    final Pattern pattern;
+    final List<Varspec> groups;
+
+    MatchPattern(Pattern pattern, List<Varspec> groups) {
+      this.pattern = pattern;
+      this.groups = groups;
+    }
+  }
+
   private final List<Term> terms = new ArrayList<>();
+  private volatile MatchPattern matchPattern;
 
   @Override
   public String expandToString(Variables variables, ExpandOptions options) {
@@ -644,6 +664,184 @@ public class UriTemplateImpl implements UriTemplate {
   @Override
   public String expandToString(Variables variables) {
     return expandToString(variables, true);
+  }
+
+  @Override
+  public boolean matches(String uri) {
+    return match0(uri) != null;
+  }
+
+  @Override
+  public Map<String, String> match(String uri) {
+    Map<String, String> result = match0(uri);
+    return result != null ? result : Collections.emptyMap();
+  }
+
+  private Map<String, String> match0(String uri) {
+    if (uri == null) {
+      return null;
+    }
+    MatchPattern mp = getMatchPattern();
+    Matcher matcher = mp.pattern.matcher(uri);
+    if (!matcher.matches()) {
+      return null;
+    }
+    if (mp.groups.isEmpty()) {
+      return Collections.emptyMap();
+    }
+    Map<String, String> result = new LinkedHashMap<>();
+    for (int i = 0; i < mp.groups.size(); i++) {
+      Varspec varspec = mp.groups.get(i);
+      String decodedValue = pctDecode(matcher.group(i + 1));
+      if (decodedValue == null) {
+        return null;
+      }
+      String previous = result.putIfAbsent(varspec.varname, decodedValue);
+      if (previous != null && !previous.equals(decodedValue)) {
+        return null;
+      }
+    }
+    return Collections.unmodifiableMap(result);
+  }
+
+  private MatchPattern getMatchPattern() {
+    MatchPattern mp = matchPattern;
+    if (mp == null) {
+      mp = buildMatchPattern();
+      matchPattern = mp;
+    }
+    return mp;
+  }
+
+  private MatchPattern buildMatchPattern() {
+    StringBuilder regex = new StringBuilder();
+    List<Varspec> groups = new ArrayList<>();
+    for (Term term : terms) {
+      if (term instanceof Literals) {
+        appendLiteralPattern(((Literals) term).value, regex);
+      } else {
+        appendExpressionPattern((Expression) term, regex, groups);
+      }
+    }
+    return new MatchPattern(Pattern.compile(regex.toString()), groups);
+  }
+
+  // RFC 3986 considers percent-encoding hex digits case-insensitive and allows percent-encoded
+  // unreserved characters to be equivalent to their decoded form.
+  private static void appendLiteralPattern(String value, StringBuilder regex) {
+    int i = 0;
+    while (i < value.length()) {
+      char ch = value.charAt(i);
+      if (ch == '%' && i + 2 < value.length() && isHEXDIG(value.charAt(i + 1)) && isHEXDIG(value.charAt(i + 2))) {
+        int b = Integer.parseInt(value.substring(i + 1, i + 3), 16);
+        if (Parser.isUnreserved((char) b)) {
+          appendUnreservedLiteralPattern((char) b, regex);
+        } else {
+          appendPctEncodedPattern(b, regex);
+        }
+        i += 3;
+      } else {
+        if (Parser.isUnreserved(ch)) {
+          appendUnreservedLiteralPattern(ch, regex);
+        } else {
+          regex.append(Pattern.quote(String.valueOf(ch)));
+        }
+        i++;
+      }
+    }
+  }
+
+  private static void appendUnreservedLiteralPattern(char ch, StringBuilder regex) {
+    regex.append("(?:").append(Pattern.quote(String.valueOf(ch))).append('|');
+    appendPctEncodedPattern(ch, regex);
+    regex.append(')');
+  }
+
+  private static void appendPctEncodedPattern(int b, StringBuilder regex) {
+    regex.append('%');
+    appendHexDigitPattern((b >> 4) & 0xF, regex);
+    appendHexDigitPattern(b & 0xF, regex);
+  }
+
+  private static void appendHexDigitPattern(int digit, StringBuilder regex) {
+    if (digit < 10) {
+      regex.append((char) ('0' + digit));
+    } else {
+      char upper = HEX_ALPHABET.charAt(digit);
+      regex.append('[').append(upper).append(Character.toLowerCase(upper)).append(']');
+    }
+  }
+
+  private static void appendExpressionPattern(Expression expression, StringBuilder regex, List<Varspec> groups) {
+    List<Varspec> vars = expression.value;
+    if (vars.size() != 1) {
+      throw new UnsupportedOperationException("Multiple variables in an expression are not supported for matching");
+    }
+    Varspec varspec = vars.get(0);
+    if (varspec.exploded || varspec.maxLength > 0) {
+      throw new UnsupportedOperationException("Variable modifiers are not supported for matching");
+    }
+    switch (expression.operator) {
+      case SIMPLE_STRING_EXPANSION:
+        regex.append('(').append(UNRESERVED_UNIT).append("*)");
+        groups.add(varspec);
+        break;
+      case RESERVED_EXPANSION:
+        regex.append('(').append(RESERVED_UNIT).append("*)");
+        groups.add(varspec);
+        break;
+      case FRAGMENT_EXPANSION:
+        regex.append("#(").append(RESERVED_UNIT).append("*)");
+        groups.add(varspec);
+        break;
+      default:
+        throw new UnsupportedOperationException("Operator " + expression.operator + " is not supported for matching");
+    }
+  }
+
+  private static String pctDecode(String s) {
+    int firstPct = s.indexOf('%');
+    if (firstPct < 0) {
+      return s;
+    }
+    StringBuilder sb = new StringBuilder(s.length());
+    sb.append(s, 0, firstPct);
+    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    CharsetDecoder decoder = StandardCharsets.UTF_8.newDecoder()
+      .onMalformedInput(CodingErrorAction.REPORT)
+      .onUnmappableCharacter(CodingErrorAction.REPORT);
+    int i = firstPct;
+    while (i < s.length()) {
+      char ch = s.charAt(i);
+      if (ch == '%' && i + 2 < s.length() && isHEXDIG(s.charAt(i + 1)) && isHEXDIG(s.charAt(i + 2))) {
+        bytes.write(Integer.parseInt(s.substring(i + 1, i + 3), 16));
+        i += 3;
+      } else {
+        if (!flushPctBytes(bytes, decoder, sb)) {
+          return null;
+        }
+        sb.append(ch);
+        i++;
+      }
+    }
+    if (!flushPctBytes(bytes, decoder, sb)) {
+      return null;
+    }
+    return sb.toString();
+  }
+
+  private static boolean flushPctBytes(ByteArrayOutputStream bytes, CharsetDecoder decoder, StringBuilder sb) {
+    if (bytes.size() == 0) {
+      return true;
+    }
+    try {
+      sb.append(decoder.decode(ByteBuffer.wrap(bytes.toByteArray())));
+      decoder.reset();
+      bytes.reset();
+      return true;
+    } catch (CharacterCodingException e) {
+      return false;
+    }
   }
 
   private String expandToString(Variables variables, boolean allowVariableMiss) {
