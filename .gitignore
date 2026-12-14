@@ -18,6 +18,12 @@ buildNumber.properties
 
 # Log file
 *.log
+!formal/logs/*.log
+formal/verification-harness/target/
+formal/verification-harness/.cifuzz-corpus/
+formal/verification-harness/.jqwik-database
+formal/model-checking/UriTemplateConcurrency_TTrace_*
+jcstress-results-*.bin.gz
 
 # BlueJ files
 *.ctxt

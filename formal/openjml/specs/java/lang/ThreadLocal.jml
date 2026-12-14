@@ -1,0 +1,18 @@
+package java.lang;
+
+import java.util.function.Supplier;
+
+//@ non_null_by_default
+public class ThreadLocal<T> {
+
+  //@ public normal_behavior
+  //@   requires supplier != null;
+  //@   ensures \result != null;
+  //@ pure
+  public static <S> ThreadLocal<S> withInitial(Supplier<? extends S> supplier);
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public T get();
+}

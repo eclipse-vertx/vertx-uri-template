@@ -1,0 +1,451 @@
+Proving methods in io.vertx.uritemplate.ExpandOptions
+Skipping proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions() (Skipping io.vertx.uritemplate.ExpandOptions.ExpandOptions because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.core.json.JsonObject) (Skipping io.vertx.uritemplate.ExpandOptions.ExpandOptions because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.uritemplate.ExpandOptions) (Skipping io.vertx.uritemplate.ExpandOptions.ExpandOptions because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss() (Skipping io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss(boolean) (Skipping io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptions.toJson() (Skipping io.vertx.uritemplate.ExpandOptions.toJson because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.ExpandOptions [0.01 secs]
+Proving methods in io.vertx.uritemplate.ExpandOptionsConverter
+Skipping proof of io.vertx.uritemplate.ExpandOptionsConverter.ExpandOptionsConverter() (Skipping io.vertx.uritemplate.ExpandOptionsConverter.ExpandOptionsConverter because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptionsConverter.fromJson(Iterable<java.util.Map.Entry<String,Object>>,io.vertx.uritemplate.ExpandOptions) (Skipping io.vertx.uritemplate.ExpandOptionsConverter.fromJson because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,io.vertx.core.json.JsonObject) (Skipping io.vertx.uritemplate.ExpandOptionsConverter.toJson because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,java.util.Map<String,Object>) (Skipping io.vertx.uritemplate.ExpandOptionsConverter.toJson because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.ExpandOptionsConverter [0.00 secs]
+Proving methods in io.vertx.uritemplate.UriTemplate
+Starting proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16
+Method assertions are validated [0.08 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #3 - end of axioms for eq(\string) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #6 - end of axioms for isInterned(java.lang.@org.jmlspecs.annotation.NonNull String) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #10 - end of axioms for equals(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #12 - after axiom (\forall String s, ss; s != null & ss != null; java.lang.String.equals(s, ss) ==> s.chars.length == ss.chars.length) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #19 - after axiom (\forall String s1, s2, s3; ; java.lang.String.equals(s1, s2) ==> (java.lang.String.equals(s1, s3) <==> java.lang.String.equals(s2, s3))) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #20 - after static initialization : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #21 - after field assumption: java.lang.Object toStringModeled : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #22 - after field assumption: java.lang.Object theHashCode : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #23 - after field assumption: java.lang.Object uniqueHash : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #24 - after field assumption: java.lang.Object __owner : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #25 - after field assumption: java.lang.Object chars : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #26 - after field assumption: java.lang.Object modelString : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #27 - after inherited fields : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #28 - after field expandToString(io.vertx.uritemplate.Variables).variables : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #29 - after allocation assumption : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #30 - after invariants for receiver of expandToString(io.vertx.uritemplate.Variables) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #31 - after invariants for expandToString(io.vertx.uritemplate.Variables).variables (io.vertx.uritemplate.Variables) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #32 - end of preconditions : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:47:Feasibility check #33 - at halt statement : OK [0.01 secs]
+Completed proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16 - no warnings [0.37 secs]
+Starting proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #3 - end of axioms for eq(\string) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #6 - end of axioms for isInterned(java.lang.@org.jmlspecs.annotation.NonNull String) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #10 - end of axioms for equals(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #12 - after axiom (\forall String s, ss; s != null & ss != null; java.lang.String.equals(s, ss) ==> s.chars.length == ss.chars.length) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #19 - after axiom (\forall String s1, s2, s3; ; java.lang.String.equals(s1, s2) ==> (java.lang.String.equals(s1, s3) <==> java.lang.String.equals(s2, s3))) : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #20 - after static initialization : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #21 - after field assumption: java.lang.Object toStringModeled : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #22 - after field assumption: java.lang.Object theHashCode : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #23 - after field assumption: java.lang.Object uniqueHash : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #24 - after field assumption: java.lang.Object __owner : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #25 - after field assumption: java.lang.Object chars : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #26 - after field assumption: java.lang.Object modelString : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #27 - after inherited fields : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #28 - after field expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions).variables : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #29 - after field expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions).options : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #30 - after allocation assumption : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #31 - after invariants for receiver of expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #32 - after invariants for expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions).variables (io.vertx.uritemplate.Variables) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #33 - after invariants for expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions).options (io.vertx.uritemplate.ExpandOptions) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #34 - end of preconditions : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:56:Feasibility check #35 - at halt statement : OK [0.03 secs]
+Completed proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16 - no warnings [0.84 secs]
+Starting proof of io.vertx.uritemplate.UriTemplate.of(String) with prover z3_4_16
+Method assertions are validated [2.87 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #3 - end of axioms for eq(\string) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #6 - end of axioms for isInterned(java.lang.@org.jmlspecs.annotation.NonNull String) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #10 - end of axioms for equals(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #12 - after axiom (\forall String s, ss; s != null & ss != null; java.lang.String.equals(s, ss) ==> s.chars.length == ss.chars.length) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:59:Feasibility check #19 - after axiom (\forall String s1, s2, s3; ; java.lang.String.equals(s1, s2) ==> (java.lang.String.equals(s1, s3) <==> java.lang.String.equals(s2, s3))) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #20 - after static initialization : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #21 - after static initial state assumption : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #22 - after inherited fields : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #23 - after field of(java.lang.String).uri : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #24 - after allocation assumption : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #25 - after invariants for receiver of of(java.lang.String) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #26 - after invariants for of(java.lang.String).uri (java.lang.String) : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #27 - end of preconditions : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:38:Feasibility check #28 - before call : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #29 - after field assumption: java.lang.Object toStringModeled : infeasible [0.45 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object toStringModeled in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #30 - after field assumption: java.lang.Object theHashCode : infeasible [0.28 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object theHashCode in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #31 - after field assumption: java.lang.Object uniqueHash : infeasible [0.14 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object uniqueHash in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #32 - after field assumption: java.lang.Object __owner : infeasible [1.80 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object __owner in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #33 - after field assumption: java.lang.Object chars : infeasible [0.74 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object chars in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37:Feasibility check #34 - after field assumption: java.lang.Object modelString : infeasible [1.52 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:37: verify: There is no feasible path to program point after field assumption: java.lang.Object modelString in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  static UriTemplate of(String uri) {
+                     ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:38:Feasibility check #35 - after call : infeasible [0.30 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:38: verify: There is no feasible path to program point after call in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+    return new UriTemplateImpl.Parser().parseURITemplate(uri);
+                                                        ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:38:Feasibility check #36 - at return statement : infeasible [0.04 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:38: verify: There is no feasible path to program point at return statement in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+    return new UriTemplateImpl.Parser().parseURITemplate(uri);
+    ^
+src/main/java/io/vertx/uritemplate/UriTemplate.java:39:Feasibility check #37 - at program exit : infeasible [0.10 secs]
+src/main/java/io/vertx/uritemplate/UriTemplate.java:39: verify: There is no feasible path to program point at program exit in method io.vertx.uritemplate.UriTemplate.of(java.lang.String)
+  }
+  ^
+Completed proof of io.vertx.uritemplate.UriTemplate.of(String) with prover z3_4_16 - INFEASIBLE [10.48 secs]
+Completed proving methods in io.vertx.uritemplate.UriTemplate [11.69 secs]
+Proving methods in io.vertx.uritemplate.Variables
+Skipping proof of io.vertx.uritemplate.Variables.addAll(io.vertx.core.json.JsonObject) (Skipping io.vertx.uritemplate.Variables.addAll because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.clear() (Skipping io.vertx.uritemplate.Variables.clear because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.get(String) (Skipping io.vertx.uritemplate.Variables.get because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.getList(String) (Skipping io.vertx.uritemplate.Variables.getList because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.getMap(String) (Skipping io.vertx.uritemplate.Variables.getMap because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.getSingle(String) (Skipping io.vertx.uritemplate.Variables.getSingle because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.names() (Skipping io.vertx.uritemplate.Variables.names because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,@Nullable String) (Skipping io.vertx.uritemplate.Variables.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,java.util.@Nullable List<String>) (Skipping io.vertx.uritemplate.Variables.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,java.util.@Nullable Map<String,String>) (Skipping io.vertx.uritemplate.Variables.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Starting proof of io.vertx.uritemplate.Variables.setAll(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #1 - after static initialization : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #2 - after field assumption: java.lang.Object toStringModeled : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #3 - after field assumption: java.lang.Object theHashCode : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #4 - after field assumption: java.lang.Object uniqueHash : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #5 - after field assumption: java.lang.Object __owner : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #6 - after field assumption: java.lang.Object chars : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #7 - after field assumption: java.lang.Object modelString : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #8 - after inherited fields : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #9 - after field setAll(io.vertx.core.json.JsonObject).json : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #10 - after allocation assumption : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #11 - after invariants for receiver of setAll(io.vertx.core.json.JsonObject) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #12 - after invariants for setAll(io.vertx.core.json.JsonObject).json (io.vertx.core.json.JsonObject) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #13 - end of preconditions : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:87:Feasibility check #14 - before call : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:87:Feasibility check #15 - before call : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #16 - after field assumption: java.lang.Object toStringModeled : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #17 - after field assumption: java.lang.Object theHashCode : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #18 - after field assumption: java.lang.Object uniqueHash : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #19 - after field assumption: java.lang.Object __owner : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #20 - after field assumption: java.lang.Object chars : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #21 - after field assumption: java.lang.Object modelString : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:87:Feasibility check #22 - after call : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #23 - after field assumption: java.lang.Object toStringModeled : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #24 - after field assumption: java.lang.Object theHashCode : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #25 - after field assumption: java.lang.Object uniqueHash : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #26 - after field assumption: java.lang.Object __owner : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #27 - after field assumption: java.lang.Object chars : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:86:Feasibility check #28 - after field assumption: java.lang.Object modelString : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:87:Feasibility check #29 - after call : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:87:Feasibility check #30 - at return statement : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:88:Feasibility check #31 - at program exit : OK [0.03 secs]
+Completed proof of io.vertx.uritemplate.Variables.setAll(io.vertx.core.json.JsonObject) with prover z3_4_16 - no warnings [0.52 secs]
+Starting proof of io.vertx.uritemplate.Variables.variables() with prover z3_4_16
+Method assertions are validated [0.09 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #1 - after static initialization : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #2 - after static initial state assumption : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #3 - after inherited fields : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #4 - after allocation assumption : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #5 - after invariants for receiver of variables() : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:31:Feasibility check #6 - end of preconditions : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:32:Feasibility check #7 - at return statement : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:33:Feasibility check #8 - at program exit : OK [0.03 secs]
+Completed proof of io.vertx.uritemplate.Variables.variables() with prover z3_4_16 - no warnings [0.45 secs]
+Starting proof of io.vertx.uritemplate.Variables.variables(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are validated [0.13 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #1 - after static initialization : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #2 - after static initial state assumption : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #3 - after inherited fields : OK [0.09 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #4 - after field variables(io.vertx.core.json.JsonObject).json : OK [0.08 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #5 - after allocation assumption : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #6 - after invariants for receiver of variables(io.vertx.core.json.JsonObject) : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #7 - after invariants for variables(io.vertx.core.json.JsonObject).json (io.vertx.core.json.JsonObject) : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #8 - end of preconditions : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:52:Feasibility check #9 - before call : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:52:Feasibility check #10 - before call : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:52:Feasibility check #11 - after call : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #12 - after field assumption: java.lang.Object toStringModeled : OK [0.03 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #13 - after field assumption: java.lang.Object theHashCode : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #14 - after field assumption: java.lang.Object uniqueHash : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #15 - after field assumption: java.lang.Object __owner : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #16 - after field assumption: java.lang.Object chars : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:51:Feasibility check #17 - after field assumption: java.lang.Object modelString : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:52:Feasibility check #18 - after call : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:52:Feasibility check #19 - at return statement : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/Variables.java:53:Feasibility check #20 - at program exit : OK [0.05 secs]
+Completed proof of io.vertx.uritemplate.Variables.variables(io.vertx.core.json.JsonObject) with prover z3_4_16 - no warnings [1.39 secs]
+Completed proving methods in io.vertx.uritemplate.Variables [2.37 secs]
+Proving methods in io.vertx.uritemplate.impl.VariablesImpl
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.VariablesImpl() (Skipping io.vertx.uritemplate.impl.VariablesImpl.VariablesImpl because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.addAll(io.vertx.core.json.JsonObject) (Skipping io.vertx.uritemplate.impl.VariablesImpl.addAll because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.clear() (Skipping io.vertx.uritemplate.impl.VariablesImpl.clear because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.get(String) (Skipping io.vertx.uritemplate.impl.VariablesImpl.get because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.getList(String) (Skipping io.vertx.uritemplate.impl.VariablesImpl.getList because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.getMap(String) (Skipping io.vertx.uritemplate.impl.VariablesImpl.getMap because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.getSingle(String) (Skipping io.vertx.uritemplate.impl.VariablesImpl.getSingle because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.names() (Skipping io.vertx.uritemplate.impl.VariablesImpl.names because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,@Nullable String) (Skipping io.vertx.uritemplate.impl.VariablesImpl.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable List<String>) (Skipping io.vertx.uritemplate.impl.VariablesImpl.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable Map<String,String>) (Skipping io.vertx.uritemplate.impl.VariablesImpl.set because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.VariablesImpl.toString(@Nullable Object) (Skipping io.vertx.uritemplate.impl.VariablesImpl.toString because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.VariablesImpl [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat1
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.Cat1(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.Cat1 because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.join(boolean,String,String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.join because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat1 [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat2
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.Cat2(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.Cat2 because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.join(boolean,String,String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.join because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat2 [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.CharSet
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.contains(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.contains because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.<clinit>() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.<clinit> because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.CharSet [0.00 secs]
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeChar(char,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.encodeChar because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(String,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,boolean,StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.encodeString because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:641: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/UriTemplate.jml:26:) in method expandToString
+    return expandToString(variables, options.getAllowVariableMiss());
+    ^
+formal/openjml/specs/io/vertx/uritemplate/UriTemplate.jml:26: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:641:
+  //@ also public exceptional_behavior
+                  ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16 - with warnings [6.84 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16
+Method assertions are validated [0.62 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:521:Feasibility check #3 - end of axioms for eq(\string) : OK [0.08 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:528:Feasibility check #6 - end of axioms for isInterned(java.lang.@org.jmlspecs.annotation.NonNull String) : OK [0.01 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:538:Feasibility check #10 - end of axioms for equals(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:533:Feasibility check #12 - after axiom (\forall String s, ss; s != null & ss != null; java.lang.String.equals(s, ss) ==> s.chars.length == ss.chars.length) : OK [0.02 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:544:Feasibility check #19 - after axiom (\forall String s1, s2, s3; ; java.lang.String.equals(s1, s2) ==> (java.lang.String.equals(s1, s3) <==> java.lang.String.equals(s2, s3))) : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:23:Feasibility check #20 - after static invariant: //@ private static final invariant mapping != null; // sourcefile: SimpleFileObject[/Users/sam/vertx-uri-template/formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml] : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:24:Feasibility check #21 - after static invariant: //@ private static final invariant PCT_ENCODER != null; // sourcefile: SimpleFileObject[/Users/sam/vertx-uri-template/formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml] : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #22 - after static initialization : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #23 - after field assumption: java.lang.Object toStringModeled : OK [0.06 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #24 - after field assumption: java.lang.Object theHashCode : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #25 - after field assumption: java.lang.Object uniqueHash : OK [0.07 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #26 - after field assumption: java.lang.Object __owner : OK [0.22 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #27 - after field assumption: java.lang.Object chars : OK [0.38 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #28 - after field assumption: java.lang.Object modelString : OK [0.23 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #29 - after field assumption: io.vertx.uritemplate.impl.UriTemplateImpl PCT_ENCODER : OK [0.66 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #30 - after field assumption: io.vertx.uritemplate.impl.UriTemplateImpl terms : OK [0.93 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #31 - after field assumption: io.vertx.uritemplate.impl.UriTemplateImpl mapping : OK [0.89 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #32 - after field assumption: io.vertx.uritemplate.impl.UriTemplateImpl HEX_ALPHABET : OK [0.57 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #33 - after inherited fields : OK [0.67 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #34 - after field expandToString(io.vertx.uritemplate.Variables).variables : OK [0.50 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #35 - after allocation assumption : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #36 - after invariants for receiver of expandToString(io.vertx.uritemplate.Variables) : OK [0.04 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #37 - after invariants for expandToString(io.vertx.uritemplate.Variables).variables (io.vertx.uritemplate.Variables) : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645:Feasibility check #38 - end of preconditions : OK [0.29 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:646:Feasibility check #39 - before call : OK [3.18 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:646:Feasibility check #40 - after call : OK [0.57 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:646:Feasibility check #41 - at return statement : OK [0.28 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:647:Feasibility check #42 - at program exit : OK [2.07 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16 - no warnings [12.84 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:655: verify: The prover cannot establish an assertion (PossiblyBadCast) in method expandToString: a io.vertx.uritemplate.impl.UriTemplateImpl.Term cannot be proved to be a io.vertx.uritemplate.impl.UriTemplateImpl.Expression
+        Expression expression = (Expression) term;
+                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:215:) in method expandToString: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder))
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:215: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    //@ invariant so != null;
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (Precondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:228:) in method expandToString
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:228: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    void expand(List<Varspec> variableList, Variables variables, boolean allowVariableMiss, StringBuilder sb);
+         ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:225: verify: Precondition conjunct is false: (\forall int k; 0 <= k < variableList.size(); variableList.get(k) != null)
+    //@   requires (\forall int k; 0 <= k < variableList.size(); variableList.get(k) != null);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651:) in method expandToString: sb.objectState
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    for (Term term : terms) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:653: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651:) in method expandToString: chars
+        sb.append(((Literals)term).value);
+                 ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:653:
+    for (Term term : terms) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:649: verify: Validity is unknown - time or memory limit reached: the time limit for the method's proof (--timeout-method) was reached
+  private String expandToString(Variables variables, boolean allowVariableMiss) {
+                 ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean) with prover z3_4_16 - with warnings [15.46 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Expression
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression(io.vertx.uritemplate.impl.UriTemplateImpl.Operator) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Expression [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation.FormStyleQueryContinuation() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation.FormStyleQueryContinuation because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion.FormStyleQueryExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion.FormStyleQueryExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.FragmentExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.FragmentExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeValue(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeValue because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Future
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Future.Future() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Future.Future because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Future [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix.LabelExpansionWithDotPrefix() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix.LabelExpansionWithDotPrefix because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Literals
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Literals.Literals(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Literals.Literals because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Literals [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Operator
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.Operator(io.vertx.uritemplate.impl.UriTemplateImpl.SOperator) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.Operator because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(java.util.List<String>) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Operator [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Parser
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.Parser() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.Parser because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isALPHA(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isALPHA because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isExplode(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isExplode because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isGenDelims(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isGenDelims because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isHEXDIG(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isHEXDIG because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isIprivate(int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isIprivate because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOperator(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOperator because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel2(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel2 because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel3(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel3 because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpReserve(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpReserve because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isReserved(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isReserved because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isSubDelims(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isSubDelims because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUcschar(int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUcschar because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUnreserved(char) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUnreserved because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseDIGIT(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseDIGIT because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseExpression(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseExpression because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseMaxLength(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseMaxLength because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseModifierLevel4(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseModifierLevel4 because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePctEncoded(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePctEncoded because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePrefixModifier(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePrefixModifier because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarchar(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarchar because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVariableList(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVariableList because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarname(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarname because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarspec(String,int) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarspec because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Parser [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PathSegmentExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PathSegmentExpansion.PathSegmentExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PathSegmentExpansion.PathSegmentExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PathSegmentExpansion [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.PathStyleParameterExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.PathStyleParameterExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.join(boolean,String,String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.join because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion [0.00 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(String,StringBuilder) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:735: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:734:) in method pctEncode: buff.objectState
+      pctEncode(b, buff);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:734: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:735:
+    for (byte b : bytes) {
+    ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(String,StringBuilder) with prover z3_4_16 - with warnings [1.32 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(byte,StringBuilder) with prover z3_4_16
+Note: Using bit-vector arithmetic
+Method assertions are validated [0.40 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:521:Feasibility check #3 - end of axioms for eq(\string) : OK [0.13 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:528:Feasibility check #6 - end of axioms for isInterned(java.lang.@org.jmlspecs.annotation.NonNull String) : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:538:Feasibility check #10 - end of axioms for equals(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String) : OK [0.05 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:533:Feasibility check #12 - after axiom (\forall String s, ss; s != null & ss != null; java.lang.String.equals(s, ss) ==> s.chars.length == ss.chars.length) : OK [0.11 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:544:Feasibility check #19 - after axiom (\forall String s1, s2, s3; ; java.lang.String.equals(s1, s2) ==> (java.lang.String.equals(s1, s3) <==> java.lang.String.equals(s2, s3))) : OK [0.28 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:23:Feasibility check #20 - after static invariant: //@ private static final invariant mapping != null; // sourcefile: SimpleFileObject[/Users/sam/vertx-uri-template/formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml] : OK [0.27 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:24:Feasibility check #21 - after static invariant: //@ private static final invariant PCT_ENCODER != null; // sourcefile: SimpleFileObject[/Users/sam/vertx-uri-template/formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml] : OK [0.64 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #22 - after static initialization : OK [0.63 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #23 - after static initial state assumption : OK [1.35 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #24 - after inherited fields : OK [0.71 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #25 - after field pctEncode(byte,java.lang.StringBuilder).b : OK [0.73 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #26 - after field pctEncode(byte,java.lang.StringBuilder).buff : OK [0.46 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #27 - after allocation assumption : OK [0.70 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #28 - after invariants for receiver of pctEncode(byte,java.lang.StringBuilder) : OK [0.57 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #29 - after invariants for pctEncode(byte,java.lang.StringBuilder).buff (java.lang.StringBuilder) : OK [0.34 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739:Feasibility check #30 - end of preconditions : OK [0.41 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:742:Feasibility check #31 - before call : OK [0.53 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #32 - before call : OK [0.66 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #33 - before call : OK [0.56 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #34 - end of axioms for append(char) : OK [0.91 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #35 - after call : OK [1.21 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #36 - end of axioms for eq(\string) : OK [0.49 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:173:Feasibility check #37 - after call : OK [1.16 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:742:Feasibility check #38 - after call : OK [1.01 secs]
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:743:Feasibility check #39 - before call : not decided (the time limit for the method's proof (--timeout-method) was reached)
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:739: verify: Feasibility is unknown - time or memory limit reached: the time limit for the method's proof (--timeout-method) was reached
+  private static void pctEncode(byte b, StringBuilder buff) {
+                      ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(byte,StringBuilder) with prover z3_4_16 - TIMEOUT [15.08 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.PctEncoder() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.PctEncoder because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encode(StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encode because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChar(char,StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChar because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChars(char,char,StringBuilder) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChars because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.ReservedExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.ReservedExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.encodeValue(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.encodeValue because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.SimpleStringExpansion
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SimpleStringExpansion.SimpleStringExpansion() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SimpleStringExpansion.SimpleStringExpansion because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.SimpleStringExpansion [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.SOperator
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.SOperator(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.SOperator because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encode(String,boolean) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encode because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeName(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeName because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeValue(String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeValue because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.join(boolean,String,String) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.join because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.SOperator [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Term
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Term.Term() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Term.Term because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Term [0.00 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Varspec
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.Varspec.Varspec(String,String,int,boolean) (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.Varspec.Varspec because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Varspec [0.00 secs]
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.<clinit>() (Skipping io.vertx.uritemplate.impl.UriTemplateImpl.<clinit> because it does not match .*(UriTemplate\.(of|expandToString)|Variables\.variables|Variables\.setAll|UriTemplateImpl\.pctEncode|UriTemplateImpl\.expandToString).*)
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl [51.56 secs]
+Summary:
+  Valid:        6
+  Invalid:      3
+  Infeasible:   1
+  Timeout:      1
+  Error:        0
+  Skipped:      101
+ TOTAL METHODS: 112
+ Classes:       0 proved of 26
+ DURATION:         70.3 secs
+
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+25 verification failures

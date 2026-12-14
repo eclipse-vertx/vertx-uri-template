@@ -1,0 +1,397 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------< io.vertx.formal:vertx-uri-template-verification >-----------
+[INFO] Building vertx-uri-template-verification 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.pom
+Progress (1): 944 BProgress (1): 1.0 kBProgress (1): 3.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.pom (3.2 kB at 2.1 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.pom
+Progress (1): 955 BProgress (1): 1.0 kBProgress (1): 3.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.pom (3.2 kB at 96 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.pom
+Progress (1): 973 BProgress (1): 1.0 kBProgress (1): 2.8 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.pom (2.8 kB at 48 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.pom
+Progress (1): 968 BProgress (1): 1.0 kBProgress (1): 3.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.pom (3.0 kB at 94 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.pom
+Progress (1): 964 BProgress (1): 1.0 kBProgress (1): 3.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.pom (3.2 kB at 87 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.pom
+Progress (1): 960 BProgress (1): 1.0 kBProgress (1): 3.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.pom (3.2 kB at 36 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/vintage/junit-vintage-engine/5.11.4/junit-vintage-engine-5.11.4.pom
+Progress (1): 967 BProgress (1): 1.0 kBProgress (1): 3.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/vintage/junit-vintage-engine/5.11.4/junit-vintage-engine-5.11.4.pom (3.2 kB at 96 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik/1.9.2/jqwik-1.9.2.pom
+Progress (1): 981 BProgress (1): 1.1 kBProgress (1): 2.3 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik/1.9.2/jqwik-1.9.2.pom (2.3 kB at 77 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-api/1.9.2/jqwik-api-1.9.2.pom
+Progress (1): 981 BProgress (1): 1.1 kBProgress (1): 2.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-api/1.9.2/jqwik-api-1.9.2.pom (2.0 kB at 77 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-web/1.9.2/jqwik-web-1.9.2.pom
+Progress (1): 970 BProgress (1): 1.1 kBProgress (1): 2.1 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-web/1.9.2/jqwik-web-1.9.2.pom (2.1 kB at 76 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-time/1.9.2/jqwik-time-1.9.2.pom
+Progress (1): 972 BProgress (1): 1.1 kBProgress (1): 2.1 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-time/1.9.2/jqwik-time-1.9.2.pom (2.1 kB at 85 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-engine/1.9.2/jqwik-engine-1.9.2.pom
+Progress (1): 978 BProgress (1): 1.1 kBProgress (1): 2.4 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-engine/1.9.2/jqwik-engine-1.9.2.pom (2.4 kB at 95 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-junit/0.24.0/jazzer-junit-0.24.0.pom
+Progress (1): 871 BProgress (1): 1.2 kBProgress (1): 3.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-junit/0.24.0/jazzer-junit-0.24.0.pom (3.0 kB at 131 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-api/0.24.0/jazzer-api-0.24.0.pom
+Progress (1): 881 BProgress (1): 940 BProgress (1): 1.8 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-api/0.24.0/jazzer-api-0.24.0.pom (1.8 kB at 70 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer/0.24.0/jazzer-0.24.0.pom
+Progress (1): 962 BProgress (1): 1.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer/0.24.0/jazzer-0.24.0.pom (1.9 kB at 67 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.11.4/junit-platform-launcher-1.11.4.pom
+Progress (1): 977 BProgress (1): 3.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.11.4/junit-platform-launcher-1.11.4.pom (3.0 kB at 144 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar
+Progress (1): 3.4/6.4 kBProgress (1): 6.4 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar (6.4 kB at 255 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/vintage/junit-vintage-engine/5.11.4/junit-vintage-engine-5.11.4.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar
+Progress (1): 3.2/592 kBProgress (1): 7.4/592 kBProgress (1): 12/592 kB Progress (1): 16/592 kBProgress (1): 20/592 kBProgress (1): 24/592 kBProgress (1): 28/592 kBProgress (1): 32/592 kBProgress (1): 36/592 kBProgress (1): 40/592 kBProgress (1): 45/592 kBProgress (1): 49/592 kBProgress (1): 53/592 kBProgress (1): 57/592 kBProgress (1): 62/592 kBProgress (1): 66/592 kBProgress (1): 70/592 kBProgress (1): 74/592 kBProgress (1): 78/592 kBProgress (1): 83/592 kBProgress (1): 87/592 kBProgress (1): 91/592 kBProgress (1): 93/592 kBProgress (1): 97/592 kBProgress (1): 102/592 kBProgress (1): 106/592 kBProgress (1): 110/592 kBProgress (1): 114/592 kBProgress (1): 119/592 kBProgress (1): 123/592 kBProgress (1): 127/592 kBProgress (1): 131/592 kBProgress (1): 136/592 kBProgress (1): 151/592 kBProgress (1): 167/592 kBProgress (1): 183/592 kBProgress (1): 192/592 kBProgress (1): 208/592 kBProgress (1): 224/592 kBProgress (1): 241/592 kBProgress (1): 257/592 kBProgress (1): 273/592 kBProgress (1): 290/592 kBProgress (1): 306/592 kBProgress (1): 323/592 kBProgress (1): 339/592 kBProgress (1): 355/592 kBProgress (1): 372/592 kBProgress (1): 388/592 kBProgress (1): 405/592 kBProgress (1): 421/592 kBProgress (1): 437/592 kBProgress (1): 454/592 kBProgress (1): 470/592 kBProgress (1): 486/592 kBProgress (1): 503/592 kBProgress (1): 519/592 kBProgress (1): 528/592 kBProgress (1): 536/592 kBProgress (1): 552/592 kBProgress (1): 568/592 kBProgress (1): 585/592 kBProgress (1): 592 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar (592 kB at 3.8 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik/1.9.2/jqwik-1.9.2.jar
+Progress (1): 521 B                   Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik/1.9.2/jqwik-1.9.2.jar (521 B at 2.8 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-api/1.9.2/jqwik-api-1.9.2.jar
+Progress (1): 7.7/272 kBProgress (1): 7.7/272 kBProgress (1): 24/272 kB Progress (1): 40/272 kBProgress (1): 57/272 kBProgress (1): 73/272 kBProgress (1): 90/272 kBProgress (1): 106/272 kBProgress (1): 122/272 kBProgress (1): 131/272 kBProgress (1): 147/272 kBProgress (1): 164/272 kBProgress (1): 180/272 kBProgress (1): 197/272 kBProgress (1): 213/272 kBProgress (1): 229/272 kBProgress (1): 246/272 kBProgress (1): 262/272 kBProgress (1): 272 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-api/1.9.2/jqwik-api-1.9.2.jar (272 kB at 1.1 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-web/1.9.2/jqwik-web-1.9.2.jar
+Progress (1): 7.7/13 kBProgress (1): 8.2/13 kBProgress (1): 13 kB                       Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-web/1.9.2/jqwik-web-1.9.2.jar (13 kB at 50 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-time/1.9.2/jqwik-time-1.9.2.jar
+Progress (1): 7.7/243 kBProgress (1): 8.2/243 kBProgress (1): 25/243 kB Progress (1): 41/243 kBProgress (1): 57/243 kBProgress (1): 74/243 kBProgress (1): 90/243 kBProgress (1): 106/243 kBProgress (1): 123/243 kBProgress (1): 139/243 kBProgress (1): 156/243 kBProgress (1): 172/243 kBProgress (1): 188/243 kBProgress (1): 205/243 kBProgress (1): 221/243 kBProgress (1): 238/243 kBProgress (1): 243 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-time/1.9.2/jqwik-time-1.9.2.jar (243 kB at 780 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-engine/1.9.2/jqwik-engine-1.9.2.jar
+Progress (1): 0.9/216 kBProgress (2): 0.9/216 kB | 0.9/69 kBProgress (3): 0.9/216 kB | 0.9/69 kB | 0.9/260 kBProgress (3): 2.3/216 kB | 0.9/69 kB | 0.9/260 kBProgress (3): 2.3/216 kB | 2.3/69 kB | 0.9/260 kBProgress (3): 2.3/216 kB | 2.3/69 kB | 2.3/260 kBProgress (3): 3.6/216 kB | 2.3/69 kB | 2.3/260 kBProgress (3): 3.6/216 kB | 3.6/69 kB | 2.3/260 kBProgress (3): 3.6/216 kB | 3.6/69 kB | 3.6/260 kBProgress (3): 5.0/216 kB | 3.6/69 kB | 3.6/260 kBProgress (3): 5.0/216 kB | 5.0/69 kB | 3.6/260 kBProgress (3): 5.0/216 kB | 5.0/69 kB | 5.0/260 kBProgress (3): 5.0/216 kB | 6.4/69 kB | 5.0/260 kBProgress (3): 5.0/216 kB | 6.4/69 kB | 6.4/260 kBProgress (3): 5.0/216 kB | 7.7/69 kB | 6.4/260 kBProgress (3): 5.0/216 kB | 9.1/69 kB | 6.4/260 kBProgress (3): 5.0/216 kB | 9.1/69 kB | 7.7/260 kBProgress (3): 6.4/216 kB | 9.1/69 kB | 7.7/260 kBProgress (3): 6.4/216 kB | 9.1/69 kB | 8.2/260 kBProgress (3): 6.4/216 kB | 10/69 kB | 8.2/260 kB Progress (3): 7.7/216 kB | 10/69 kB | 8.2/260 kBProgress (3): 7.7/216 kB | 10/69 kB | 9.6/260 kBProgress (3): 7.7/216 kB | 12/69 kB | 9.6/260 kBProgress (3): 9.1/216 kB | 12/69 kB | 9.6/260 kBProgress (3): 9.1/216 kB | 12/69 kB | 11/260 kB Progress (3): 9.1/216 kB | 13/69 kB | 11/260 kBProgress (3): 10/216 kB | 13/69 kB | 11/260 kB Progress (3): 10/216 kB | 13/69 kB | 12/260 kBProgress (3): 10/216 kB | 15/69 kB | 12/260 kBProgress (3): 12/216 kB | 15/69 kB | 12/260 kBProgress (3): 12/216 kB | 15/69 kB | 14/260 kBProgress (3): 12/216 kB | 15/69 kB | 14/260 kBProgress (3): 12/216 kB | 15/69 kB | 15/260 kBProgress (3): 12/216 kB | 17/69 kB | 15/260 kBProgress (3): 12/216 kB | 18/69 kB | 15/260 kBProgress (3): 12/216 kB | 18/69 kB | 16/260 kBProgress (3): 12/216 kB | 20/69 kB | 16/260 kBProgress (3): 13/216 kB | 20/69 kB | 16/260 kBProgress (3): 13/216 kB | 20/69 kB | 18/260 kBProgress (3): 13/216 kB | 21/69 kB | 18/260 kBProgress (3): 13/216 kB | 21/69 kB | 19/260 kBProgress (3): 13/216 kB | 22/69 kB | 19/260 kBProgress (3): 13/216 kB | 22/69 kB | 21/260 kBProgress (3): 13/216 kB | 24/69 kB | 21/260 kBProgress (3): 13/216 kB | 24/69 kB | 22/260 kBProgress (3): 15/216 kB | 24/69 kB | 22/260 kBProgress (3): 15/216 kB | 25/69 kB | 22/260 kBProgress (3): 15/216 kB | 25/69 kB | 23/260 kBProgress (3): 15/216 kB | 26/69 kB | 23/260 kBProgress (3): 16/216 kB | 26/69 kB | 23/260 kBProgress (3): 16/216 kB | 26/69 kB | 25/260 kBProgress (3): 17/216 kB | 26/69 kB | 25/260 kBProgress (3): 19/216 kB | 26/69 kB | 25/260 kBProgress (3): 20/216 kB | 26/69 kB | 25/260 kBProgress (3): 21/216 kB | 26/69 kB | 25/260 kBProgress (4): 21/216 kB | 26/69 kB | 25/260 kB | 7.7/877 kBProgress (4): 21/216 kB | 26/69 kB | 25/260 kB | 7.7/877 kBProgress (4): 21/216 kB | 26/69 kB | 25/260 kB | 24/877 kB Progress (4): 21/216 kB | 26/69 kB | 25/260 kB | 40/877 kBProgress (4): 21/216 kB | 26/69 kB | 25/260 kB | 41/877 kBProgress (4): 21/216 kB | 26/69 kB | 25/260 kB | 57/877 kBProgress (4): 21/216 kB | 28/69 kB | 25/260 kB | 57/877 kBProgress (4): 21/216 kB | 28/69 kB | 26/260 kB | 57/877 kBProgress (4): 21/216 kB | 28/69 kB | 27/260 kB | 57/877 kBProgress (4): 21/216 kB | 28/69 kB | 29/260 kB | 57/877 kBProgress (4): 21/216 kB | 29/69 kB | 29/260 kB | 57/877 kBProgress (4): 21/216 kB | 29/69 kB | 30/260 kB | 57/877 kBProgress (4): 21/216 kB | 29/69 kB | 31/260 kB | 57/877 kBProgress (4): 21/216 kB | 29/69 kB | 33/260 kB | 57/877 kBProgress (4): 21/216 kB | 30/69 kB | 33/260 kB | 57/877 kBProgress (4): 21/216 kB | 30/69 kB | 34/260 kB | 57/877 kBProgress (4): 21/216 kB | 32/69 kB | 34/260 kB | 57/877 kBProgress (4): 21/216 kB | 33/69 kB | 34/260 kB | 57/877 kBProgress (5): 21/216 kB | 33/69 kB | 34/260 kB | 57/877 kB | 0.9/247 kBProgress (5): 21/216 kB | 35/69 kB | 34/260 kB | 57/877 kB | 0.9/247 kBProgress (5): 21/216 kB | 36/69 kB | 34/260 kB | 57/877 kB | 0.9/247 kBProgress (5): 21/216 kB | 36/69 kB | 34/260 kB | 57/877 kB | 2.3/247 kBProgress (5): 21/216 kB | 37/69 kB | 34/260 kB | 57/877 kB | 2.3/247 kBProgress (5): 21/216 kB | 37/69 kB | 34/260 kB | 57/877 kB | 3.6/247 kBProgress (5): 21/216 kB | 37/69 kB | 36/260 kB | 57/877 kB | 3.6/247 kBProgress (5): 21/216 kB | 39/69 kB | 36/260 kB | 57/877 kB | 3.6/247 kBProgress (5): 21/216 kB | 39/69 kB | 36/260 kB | 57/877 kB | 5.0/247 kBProgress (5): 21/216 kB | 39/69 kB | 36/260 kB | 74/877 kB | 5.0/247 kBProgress (5): 21/216 kB | 40/69 kB | 36/260 kB | 74/877 kB | 5.0/247 kBProgress (5): 21/216 kB | 40/69 kB | 36/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 41/69 kB | 36/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 41/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 43/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 44/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 46/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 47/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 48/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 50/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 51/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 21/216 kB | 52/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 23/216 kB | 52/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 23/216 kB | 54/69 kB | 37/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 23/216 kB | 54/69 kB | 38/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 23/216 kB | 55/69 kB | 38/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 24/216 kB | 55/69 kB | 38/260 kB | 74/877 kB | 6.4/247 kBProgress (5): 24/216 kB | 55/69 kB | 38/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 25/216 kB | 55/69 kB | 38/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 26/216 kB | 55/69 kB | 38/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 26/216 kB | 59/69 kB | 38/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 26/216 kB | 59/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 27/216 kB | 59/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 27/216 kB | 64/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 29/216 kB | 64/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 30/216 kB | 64/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 30/216 kB | 68/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 31/216 kB | 68/69 kB | 40/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 31/216 kB | 68/69 kB | 41/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 31/216 kB | 69 kB | 41/260 kB | 90/877 kB | 6.4/247 kB   Progress (5): 33/216 kB | 69 kB | 41/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 34/216 kB | 69 kB | 41/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 34/216 kB | 69 kB | 42/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 36/216 kB | 69 kB | 42/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 37/216 kB | 69 kB | 42/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 42/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 44/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 45/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 47/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 48/260 kB | 90/877 kB | 6.4/247 kBProgress (5): 38/216 kB | 69 kB | 49/260 kB | 90/877 kB | 6.4/247 kB                                                                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/vintage/junit-vintage-engine/5.11.4/junit-vintage-engine-5.11.4.jar (69 kB at 197 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-junit/0.24.0/jazzer-junit-0.24.0.jar
+Progress (4): 38/216 kB | 51/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 38/216 kB | 52/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 38/216 kB | 53/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 38/216 kB | 55/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 38/216 kB | 57/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 40/216 kB | 57/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 40/216 kB | 62/260 kB | 90/877 kB | 6.4/247 kBProgress (4): 40/216 kB | 62/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 40/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 41/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 42/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 44/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 45/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 46/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 48/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 49/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 51/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 52/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 53/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 55/216 kB | 66/260 kB | 98/877 kB | 6.4/247 kBProgress (4): 55/216 kB | 66/260 kB | 115/877 kB | 6.4/247 kBProgress (4): 59/216 kB | 66/260 kB | 115/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 115/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 131/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 139/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 156/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 172/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 180/877 kB | 6.4/247 kBProgress (4): 63/216 kB | 66/260 kB | 180/877 kB | 7.7/247 kBProgress (4): 63/216 kB | 70/260 kB | 180/877 kB | 7.7/247 kBProgress (4): 63/216 kB | 70/260 kB | 180/877 kB | 9.1/247 kBProgress (4): 63/216 kB | 70/260 kB | 197/877 kB | 9.1/247 kBProgress (4): 63/216 kB | 70/260 kB | 213/877 kB | 9.1/247 kBProgress (4): 63/216 kB | 70/260 kB | 213/877 kB | 10/247 kB Progress (4): 63/216 kB | 74/260 kB | 213/877 kB | 10/247 kBProgress (4): 63/216 kB | 74/260 kB | 213/877 kB | 12/247 kBProgress (4): 63/216 kB | 74/260 kB | 213/877 kB | 13/247 kBProgress (4): 63/216 kB | 74/260 kB | 213/877 kB | 15/247 kBProgress (4): 63/216 kB | 74/260 kB | 213/877 kB | 16/247 kBProgress (4): 63/216 kB | 78/260 kB | 213/877 kB | 16/247 kBProgress (4): 63/216 kB | 78/260 kB | 213/877 kB | 17/247 kBProgress (4): 63/216 kB | 78/260 kB | 213/877 kB | 19/247 kBProgress (4): 63/216 kB | 78/260 kB | 213/877 kB | 20/247 kBProgress (4): 63/216 kB | 83/260 kB | 213/877 kB | 20/247 kBProgress (4): 63/216 kB | 83/260 kB | 229/877 kB | 20/247 kBProgress (4): 63/216 kB | 83/260 kB | 229/877 kB | 21/247 kBProgress (4): 67/216 kB | 83/260 kB | 229/877 kB | 21/247 kBProgress (4): 67/216 kB | 87/260 kB | 229/877 kB | 21/247 kBProgress (4): 72/216 kB | 87/260 kB | 229/877 kB | 21/247 kBProgress (4): 72/216 kB | 87/260 kB | 229/877 kB | 23/247 kBProgress (4): 76/216 kB | 87/260 kB | 229/877 kB | 23/247 kBProgress (4): 76/216 kB | 87/260 kB | 229/877 kB | 24/247 kBProgress (4): 80/216 kB | 87/260 kB | 229/877 kB | 24/247 kBProgress (4): 80/216 kB | 91/260 kB | 229/877 kB | 24/247 kBProgress (4): 84/216 kB | 91/260 kB | 229/877 kB | 24/247 kBProgress (4): 89/216 kB | 91/260 kB | 229/877 kB | 24/247 kBProgress (4): 93/216 kB | 91/260 kB | 229/877 kB | 24/247 kBProgress (4): 93/216 kB | 95/260 kB | 229/877 kB | 24/247 kBProgress (4): 97/216 kB | 95/260 kB | 229/877 kB | 24/247 kBProgress (4): 97/216 kB | 95/260 kB | 246/877 kB | 24/247 kBProgress (4): 97/216 kB | 100/260 kB | 246/877 kB | 24/247 kBProgress (4): 97/216 kB | 100/260 kB | 262/877 kB | 24/247 kBProgress (4): 97/216 kB | 104/260 kB | 262/877 kB | 24/247 kBProgress (4): 97/216 kB | 108/260 kB | 262/877 kB | 24/247 kBProgress (4): 101/216 kB | 108/260 kB | 262/877 kB | 24/247 kBProgress (4): 105/216 kB | 108/260 kB | 262/877 kB | 24/247 kBProgress (4): 105/216 kB | 112/260 kB | 262/877 kB | 24/247 kBProgress (4): 110/216 kB | 112/260 kB | 262/877 kB | 24/247 kBProgress (4): 110/216 kB | 117/260 kB | 262/877 kB | 24/247 kBProgress (4): 110/216 kB | 121/260 kB | 262/877 kB | 24/247 kBProgress (4): 114/216 kB | 121/260 kB | 262/877 kB | 24/247 kBProgress (4): 118/216 kB | 121/260 kB | 262/877 kB | 24/247 kBProgress (4): 118/216 kB | 125/260 kB | 262/877 kB | 24/247 kBProgress (4): 118/216 kB | 125/260 kB | 279/877 kB | 24/247 kBProgress (4): 122/216 kB | 125/260 kB | 279/877 kB | 24/247 kBProgress (4): 122/216 kB | 129/260 kB | 279/877 kB | 24/247 kBProgress (4): 127/216 kB | 129/260 kB | 279/877 kB | 24/247 kBProgress (4): 127/216 kB | 133/260 kB | 279/877 kB | 24/247 kBProgress (4): 127/216 kB | 134/260 kB | 279/877 kB | 24/247 kBProgress (4): 131/216 kB | 134/260 kB | 279/877 kB | 24/247 kBProgress (4): 131/216 kB | 134/260 kB | 295/877 kB | 24/247 kBProgress (4): 131/216 kB | 134/260 kB | 295/877 kB | 24/247 kBProgress (4): 131/216 kB | 138/260 kB | 295/877 kB | 24/247 kBProgress (4): 135/216 kB | 138/260 kB | 295/877 kB | 24/247 kBProgress (4): 135/216 kB | 143/260 kB | 295/877 kB | 24/247 kBProgress (4): 135/216 kB | 147/260 kB | 295/877 kB | 24/247 kBProgress (4): 135/216 kB | 147/260 kB | 311/877 kB | 24/247 kBProgress (4): 140/216 kB | 147/260 kB | 311/877 kB | 24/247 kBProgress (4): 144/216 kB | 147/260 kB | 311/877 kB | 24/247 kBProgress (4): 144/216 kB | 147/260 kB | 328/877 kB | 24/247 kBProgress (4): 144/216 kB | 147/260 kB | 344/877 kB | 24/247 kBProgress (4): 144/216 kB | 147/260 kB | 360/877 kB | 24/247 kBProgress (4): 144/216 kB | 147/260 kB | 360/877 kB | 25/247 kBProgress (4): 144/216 kB | 147/260 kB | 377/877 kB | 25/247 kBProgress (4): 144/216 kB | 147/260 kB | 377/877 kB | 27/247 kBProgress (4): 144/216 kB | 147/260 kB | 377/877 kB | 28/247 kBProgress (4): 144/216 kB | 147/260 kB | 377/877 kB | 30/247 kBProgress (4): 144/216 kB | 147/260 kB | 377/877 kB | 31/247 kBProgress (4): 144/216 kB | 151/260 kB | 377/877 kB | 31/247 kBProgress (4): 144/216 kB | 151/260 kB | 393/877 kB | 31/247 kBProgress (4): 144/216 kB | 151/260 kB | 410/877 kB | 31/247 kBProgress (4): 144/216 kB | 155/260 kB | 410/877 kB | 31/247 kBProgress (4): 144/216 kB | 155/260 kB | 426/877 kB | 31/247 kBProgress (4): 144/216 kB | 160/260 kB | 426/877 kB | 31/247 kBProgress (4): 144/216 kB | 164/260 kB | 426/877 kB | 31/247 kBProgress (4): 144/216 kB | 164/260 kB | 442/877 kB | 31/247 kBProgress (4): 144/216 kB | 164/260 kB | 442/877 kB | 32/247 kBProgress (4): 144/216 kB | 164/260 kB | 442/877 kB | 34/247 kBProgress (4): 144/216 kB | 164/260 kB | 442/877 kB | 35/247 kBProgress (4): 144/216 kB | 167/260 kB | 442/877 kB | 35/247 kBProgress (4): 144/216 kB | 167/260 kB | 442/877 kB | 36/247 kBProgress (4): 144/216 kB | 167/260 kB | 442/877 kB | 38/247 kBProgress (4): 144/216 kB | 167/260 kB | 442/877 kB | 39/247 kBProgress (4): 144/216 kB | 167/260 kB | 442/877 kB | 41/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 41/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 42/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 43/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 45/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 46/247 kBProgress (4): 144/216 kB | 171/260 kB | 442/877 kB | 47/247 kBProgress (4): 144/216 kB | 175/260 kB | 442/877 kB | 47/247 kBProgress (4): 144/216 kB | 175/260 kB | 442/877 kB | 49/247 kBProgress (4): 144/216 kB | 175/260 kB | 442/877 kB | 50/247 kBProgress (4): 144/216 kB | 175/260 kB | 442/877 kB | 51/247 kBProgress (4): 144/216 kB | 175/260 kB | 442/877 kB | 53/247 kBProgress (4): 144/216 kB | 180/260 kB | 442/877 kB | 53/247 kBProgress (4): 144/216 kB | 180/260 kB | 442/877 kB | 54/247 kBProgress (4): 144/216 kB | 184/260 kB | 442/877 kB | 54/247 kBProgress (4): 144/216 kB | 184/260 kB | 442/877 kB | 56/247 kBProgress (4): 144/216 kB | 184/260 kB | 442/877 kB | 57/247 kBProgress (4): 144/216 kB | 188/260 kB | 442/877 kB | 57/247 kBProgress (4): 144/216 kB | 192/260 kB | 442/877 kB | 57/247 kBProgress (4): 144/216 kB | 192/260 kB | 442/877 kB | 57/247 kBProgress (4): 144/216 kB | 192/260 kB | 459/877 kB | 57/247 kBProgress (4): 144/216 kB | 197/260 kB | 459/877 kB | 57/247 kBProgress (4): 148/216 kB | 197/260 kB | 459/877 kB | 57/247 kBProgress (4): 148/216 kB | 201/260 kB | 459/877 kB | 57/247 kBProgress (4): 152/216 kB | 201/260 kB | 459/877 kB | 57/247 kBProgress (4): 152/216 kB | 205/260 kB | 459/877 kB | 57/247 kBProgress (4): 152/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 156/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 161/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 165/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 169/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 173/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 178/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 182/216 kB | 205/260 kB | 475/877 kB | 57/247 kBProgress (4): 182/216 kB | 209/260 kB | 475/877 kB | 57/247 kBProgress (4): 182/216 kB | 209/260 kB | 475/877 kB | 61/247 kBProgress (4): 186/216 kB | 209/260 kB | 475/877 kB | 61/247 kBProgress (4): 190/216 kB | 209/260 kB | 475/877 kB | 61/247 kBProgress (4): 190/216 kB | 214/260 kB | 475/877 kB | 61/247 kBProgress (4): 195/216 kB | 214/260 kB | 475/877 kB | 61/247 kBProgress (4): 195/216 kB | 214/260 kB | 492/877 kB | 61/247 kBProgress (4): 195/216 kB | 214/260 kB | 492/877 kB | 65/247 kBProgress (4): 199/216 kB | 214/260 kB | 492/877 kB | 65/247 kBProgress (4): 203/216 kB | 214/260 kB | 492/877 kB | 65/247 kBProgress (4): 203/216 kB | 218/260 kB | 492/877 kB | 65/247 kBProgress (4): 207/216 kB | 218/260 kB | 492/877 kB | 65/247 kBProgress (4): 207/216 kB | 218/260 kB | 508/877 kB | 65/247 kBProgress (4): 211/216 kB | 218/260 kB | 508/877 kB | 65/247 kBProgress (5): 211/216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 3.8/62 kBProgress (5): 216/216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 3.8/62 kBProgress (5): 216/216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 8.0/62 kBProgress (5): 216/216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 8.2/62 kBProgress (5): 216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 8.2/62 kB    Progress (5): 216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 12/62 kB Progress (5): 216 kB | 218/260 kB | 508/877 kB | 65/247 kB | 17/62 kBProgress (5): 216 kB | 234/260 kB | 508/877 kB | 65/247 kB | 17/62 kB                                                                     Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar (216 kB at 538 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-api/0.24.0/jazzer-api-0.24.0.jar
+Progress (4): 234/260 kB | 508/877 kB | 65/247 kB | 21/62 kBProgress (4): 234/260 kB | 508/877 kB | 65/247 kB | 25/62 kBProgress (4): 234/260 kB | 508/877 kB | 65/247 kB | 29/62 kBProgress (4): 234/260 kB | 524/877 kB | 65/247 kB | 29/62 kBProgress (4): 234/260 kB | 524/877 kB | 65/247 kB | 33/62 kBProgress (4): 234/260 kB | 524/877 kB | 65/247 kB | 37/62 kBProgress (4): 251/260 kB | 524/877 kB | 65/247 kB | 37/62 kBProgress (4): 251/260 kB | 524/877 kB | 65/247 kB | 41/62 kBProgress (4): 260 kB | 524/877 kB | 65/247 kB | 41/62 kB    Progress (4): 260 kB | 541/877 kB | 65/247 kB | 41/62 kBProgress (4): 260 kB | 541/877 kB | 65/247 kB | 46/62 kBProgress (4): 260 kB | 557/877 kB | 65/247 kB | 46/62 kBProgress (4): 260 kB | 557/877 kB | 65/247 kB | 50/62 kBProgress (4): 260 kB | 557/877 kB | 65/247 kB | 54/62 kBProgress (4): 260 kB | 557/877 kB | 65/247 kB | 58/62 kBProgress (4): 260 kB | 573/877 kB | 65/247 kB | 58/62 kBProgress (4): 260 kB | 573/877 kB | 65/247 kB | 62 kB                                                        Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar (260 kB at 641 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer/0.24.0/jazzer-0.24.0.jar
+Progress (3): 590/877 kB | 65/247 kB | 62 kB                                            Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-junit/0.24.0/jazzer-junit-0.24.0.jar (62 kB at 154 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar
+Progress (2): 606/877 kB | 65/247 kBProgress (2): 623/877 kB | 65/247 kBProgress (2): 639/877 kB | 65/247 kBProgress (2): 639/877 kB | 70/247 kBProgress (2): 639/877 kB | 74/247 kBProgress (2): 655/877 kB | 74/247 kBProgress (2): 655/877 kB | 78/247 kBProgress (2): 655/877 kB | 82/247 kBProgress (2): 655/877 kB | 86/247 kBProgress (2): 655/877 kB | 91/247 kBProgress (2): 655/877 kB | 95/247 kBProgress (2): 655/877 kB | 99/247 kBProgress (2): 655/877 kB | 103/247 kBProgress (2): 655/877 kB | 108/247 kBProgress (2): 655/877 kB | 112/247 kBProgress (2): 655/877 kB | 116/247 kBProgress (2): 672/877 kB | 116/247 kBProgress (2): 672/877 kB | 120/247 kBProgress (2): 672/877 kB | 122/247 kBProgress (2): 688/877 kB | 122/247 kBProgress (2): 688/877 kB | 127/247 kBProgress (2): 688/877 kB | 131/247 kBProgress (2): 705/877 kB | 131/247 kBProgress (2): 705/877 kB | 135/247 kBProgress (2): 721/877 kB | 135/247 kBProgress (2): 721/877 kB | 139/247 kBProgress (2): 737/877 kB | 139/247 kBProgress (2): 737/877 kB | 144/247 kBProgress (2): 754/877 kB | 144/247 kBProgress (2): 754/877 kB | 148/247 kBProgress (2): 770/877 kB | 148/247 kBProgress (2): 770/877 kB | 152/247 kBProgress (2): 786/877 kB | 152/247 kBProgress (2): 786/877 kB | 156/247 kBProgress (2): 803/877 kB | 156/247 kBProgress (2): 803/877 kB | 160/247 kBProgress (2): 803/877 kB | 165/247 kBProgress (2): 819/877 kB | 165/247 kBProgress (2): 819/877 kB | 169/247 kBProgress (2): 819/877 kB | 173/247 kBProgress (2): 819/877 kB | 177/247 kBProgress (2): 819/877 kB | 182/247 kBProgress (2): 819/877 kB | 186/247 kBProgress (2): 819/877 kB | 188/247 kBProgress (2): 819/877 kB | 192/247 kBProgress (2): 819/877 kB | 196/247 kBProgress (2): 819/877 kB | 201/247 kBProgress (2): 819/877 kB | 205/247 kBProgress (2): 819/877 kB | 209/247 kBProgress (2): 819/877 kB | 213/247 kBProgress (2): 819/877 kB | 218/247 kBProgress (2): 819/877 kB | 234/247 kBProgress (2): 819/877 kB | 247 kB    Progress (2): 836/877 kB | 247 kBProgress (3): 836/877 kB | 247 kB | 7.7/39 kBProgress (3): 836/877 kB | 247 kB | 7.7/39 kBProgress (3): 852/877 kB | 247 kB | 7.7/39 kBProgress (3): 852/877 kB | 247 kB | 24/39 kB                                             Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar (247 kB at 581 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.11.4/junit-platform-launcher-1.11.4.jar
+Progress (2): 852/877 kB | 39 kBProgress (2): 868/877 kB | 39 kBProgress (2): 877 kB | 39 kB                                Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer-api/0.24.0/jazzer-api-0.24.0.jar (39 kB at 92 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/net/jqwik/jqwik-engine/1.9.2/jqwik-engine-1.9.2.jar (877 kB at 2.1 MB/s)
+Progress (1): 7.7/142 kBProgress (1): 16/142 kB Progress (1): 25/142 kBProgress (1): 41/142 kBProgress (1): 57/142 kBProgress (1): 61/142 kBProgress (1): 77/142 kBProgress (1): 93/142 kBProgress (1): 110/142 kBProgress (1): 126/142 kBProgress (2): 126/142 kB | 3.1/189 kBProgress (2): 126/142 kB | 11/189 kB Progress (2): 126/142 kB | 28/189 kBProgress (2): 126/142 kB | 44/189 kBProgress (2): 126/142 kB | 60/189 kBProgress (2): 126/142 kB | 77/189 kBProgress (2): 126/142 kB | 93/189 kBProgress (2): 142 kB | 93/189 kB    Progress (2): 142 kB | 110/189 kBProgress (2): 142 kB | 126/189 kBProgress (2): 142 kB | 142/189 kB                                 Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar (142 kB at 312 kB/s)
+Progress (1): 159/189 kBProgress (1): 175/189 kBProgress (1): 189 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.11.4/junit-platform-launcher-1.11.4.jar (189 kB at 414 kB/s)
+Progress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.1/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.2/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.3/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.4/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.5/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.6/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.7/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.8/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 0.9/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.0/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.1/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.2/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.3/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.4/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.5/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.6/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.7/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.8/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 1.9/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.0/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.1/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.2/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.3/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.4/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.5/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.6/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.7/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.8/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 2.9/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.0/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.1/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.2/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.3/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.4/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.5/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.6/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.7/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.8/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 3.9/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.0/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.1/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.2/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.3/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.4/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.5/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.6/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.7/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.8/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 4.9/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.0/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.1/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.2/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.3/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.4/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.5/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.6/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.7/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.8/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 5.9/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.0/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.1/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.2/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.3/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.4/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.5/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.6/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.7/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.8/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 6.9/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.0/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.1/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.2/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.3/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.4/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.5/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.6/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.7/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.8/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 7.9/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.0/8.1 MBProgress (1): 8.1/8.1 MBProgress (1): 8.1 MB                        Downloaded from central: https://repo.maven.apache.org/maven2/com/code-intelligence/jazzer/0.24.0/jazzer-0.24.0.jar (8.1 MB at 9.3 MB/s)
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-prod-sources) @ vertx-uri-template-verification ---
+[INFO] Copying 6 resources from ../../src/main/java to target/copied-src
+[INFO] Copying 1 resource from ../../src/main/generated to target/copied-src
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (add-copied-sources) @ vertx-uri-template-verification ---
+[INFO] Source directory: /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-src added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ vertx-uri-template-verification ---
+[INFO] skip non existing resourceDirectory /Users/sam/vertx-uri-template/formal/verification-harness/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ vertx-uri-template-verification ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-test-sources) @ vertx-uri-template-verification ---
+[INFO] Copying 1 resource from ../reference-model to target/copied-test-src
+[INFO] Copying 4 resources from ../../src/test/java to target/copied-test-src
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-test-source (add-copied-test-sources) @ vertx-uri-template-verification ---
+[INFO] Test Source directory: /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-test-src added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ vertx-uri-template-verification ---
+[INFO] Copying 8 resources from ../../src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ vertx-uri-template-verification ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java: /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java uses unchecked or unsafe operations.
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ vertx-uri-template-verification ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running formal.pbt.UriTemplatePropertiesTest
+timestamp = 2026-12-14T20:39:43.573462, UriTemplatePropertiesTest:prefixTruncationNeverSplitsSurrogatePair = 
+  java.lang.StringIndexOutOfBoundsException:
+    Index 1 out of bounds for length 1
+
+                              |-----------------------jqwik-----------------------
+tries = 1                     | # of calls to property
+checks = 1                    | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 7702034726746186529    | random seed to reproduce generated values
+
+Sample
+------
+  arg0: 1
+  arg1: "🌉"
+
+
+timestamp = 2026-12-14T20:39:43.628265, UriTemplatePropertiesTest:expansionMatchesIndependentRfcOracle = 
+  java.lang.IllegalArgumentException
+
+                              |-----------------------jqwik-----------------------
+tries = 1                     | # of calls to property
+checks = 1                    | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 512        | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 3125837498136412362    | random seed to reproduce generated values
+
+Shrunk Sample (6 steps)
+-----------------------
+  arg0: "{a}'"
+  arg1:
+    {
+      "a"="", 
+      "x.y"="", 
+      "%2F"="", 
+      "%61"="", 
+      "%E2%82%AC"="", 
+      "list"=["one", "", ""], 
+      "map"={"k1"="", "k/2"="", "%20"="%2F"}
+    }
+  arg2: true
+
+Original Sample
+---------------
+  arg0: "€{?%E2%82%AC}'"
+  arg1:
+    {
+      "a"="a/b?c=1", 
+      "x.y"="%2F", 
+      "%2F"="50%", 
+      "%61"="a/b?c=1", 
+      "%E2%82%AC"="%2F", 
+      "list"=["one", "", "a/b?c=1"], 
+      "map"={"k1"="a/b?c=1", "k/2"="", "%20"="%2F"}
+    }
+  arg2: true
+
+  Original Error
+  --------------
+  java.lang.IllegalArgumentException
+
+
+timestamp = 2026-12-14T20:39:43.639717, UriTemplatePropertiesTest:parserSoundnessAndCompleteness = 
+  org.opentest4j.AssertionFailedError:
+    Parser mismatch for template: {} ==> expected: <false> but was: <true>
+
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 16         | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -2480726846796319561   | random seed to reproduce generated values
+
+Sample
+------
+  arg0: "{}"
+
+
+[ERROR] Tests run: 3, Failures: 1, Errors: 2, Skipped: 0, Time elapsed: 0.207 s <<< FAILURE! -- in formal.pbt.UriTemplatePropertiesTest
+[ERROR] formal.pbt.UriTemplatePropertiesTest.prefixTruncationNeverSplitsSurrogatePair -- Time elapsed: 0.144 s <<< ERROR!
+java.lang.StringIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4904)
+	at java.base/java.lang.StringUTF16.checkIndex(StringUTF16.java:1650)
+	at java.base/java.lang.StringUTF16.charAt(StringUTF16.java:1551)
+	at java.base/java.lang.String.charAt(String.java:1626)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(UriTemplateImpl.java:667)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encode(UriTemplateImpl.java:79)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encodeValue(UriTemplateImpl.java:74)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.format(UriTemplateImpl.java:250)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.expand(UriTemplateImpl.java:220)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:656)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:646)
+	at formal.pbt.UriTemplatePropertiesTest.prefixTruncationNeverSplitsSurrogatePair(UriTemplatePropertiesTest.java:71)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$1(CheckedPropertyFactory.java:84)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$2(CheckedPropertyFactory.java:91)
+	at net.jqwik.engine.properties.CheckedFunction.execute(CheckedFunction.java:17)
+	at net.jqwik.api.lifecycle.AroundTryHook.lambda$static$0(AroundTryHook.java:57)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.TryLifecycleMethodsHook.aroundTry(TryLifecycleMethodsHook.java:56)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.BeforeTryMembersHook.aroundTry(BeforeTryMembersHook.java:69)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createTryExecutor$0(CheckedPropertyFactory.java:60)
+	at net.jqwik.engine.execution.lifecycle.AroundTryLifecycle.execute(AroundTryLifecycle.java:23)
+	at net.jqwik.engine.properties.GenericProperty.testPredicate(GenericProperty.java:166)
+	at net.jqwik.engine.properties.GenericProperty.check(GenericProperty.java:68)
+	at net.jqwik.engine.execution.CheckedProperty.check(CheckedProperty.java:67)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.executeProperty(PropertyMethodExecutor.java:90)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.executeMethod(PropertyMethodExecutor.java:69)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.lambda$execute$0(PropertyMethodExecutor.java:49)
+	at net.jqwik.api.lifecycle.AroundPropertyHook.lambda$static$0(AroundPropertyHook.java:46)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.api.lifecycle.PropertyExecutor.executeAndFinally(PropertyExecutor.java:39)
+	at net.jqwik.engine.hooks.lifecycle.PropertyLifecycleMethodsHook.aroundProperty(PropertyLifecycleMethodsHook.java:56)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.engine.hooks.statistics.StatisticsHook.aroundProperty(StatisticsHook.java:37)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.engine.hooks.lifecycle.AutoCloseableHook.aroundProperty(AutoCloseableHook.java:13)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.execute(PropertyMethodExecutor.java:47)
+	at net.jqwik.engine.execution.PropertyTaskCreator.executeTestMethod(PropertyTaskCreator.java:166)
+	at net.jqwik.engine.execution.PropertyTaskCreator.lambda$createTask$1(PropertyTaskCreator.java:51)
+	at net.jqwik.engine.execution.lifecycle.CurrentDomainContext.runWithContext(CurrentDomainContext.java:30)
+	at net.jqwik.engine.execution.PropertyTaskCreator.lambda$createTask$2(PropertyTaskCreator.java:50)
+	at net.jqwik.engine.execution.pipeline.ExecutionTask$1.lambda$execute$0(ExecutionTask.java:31)
+	at net.jqwik.engine.execution.lifecycle.CurrentTestDescriptor.runWithDescriptor(CurrentTestDescriptor.java:18)
+	at net.jqwik.engine.execution.pipeline.ExecutionTask$1.execute(ExecutionTask.java:31)
+	at net.jqwik.engine.execution.pipeline.ExecutionPipeline.runToTermination(ExecutionPipeline.java:82)
+	at net.jqwik.engine.execution.JqwikExecutor.execute(JqwikExecutor.java:46)
+	at net.jqwik.engine.JqwikTestEngine.executeTests(JqwikTestEngine.java:70)
+	at net.jqwik.engine.JqwikTestEngine.execute(JqwikTestEngine.java:53)
+
+[ERROR] formal.pbt.UriTemplatePropertiesTest.expansionMatchesIndependentRfcOracle -- Time elapsed: 0.039 s <<< ERROR!
+java.lang.IllegalArgumentException
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseURITemplate(UriTemplateImpl.java:322)
+	at io.vertx.uritemplate.UriTemplate.of(UriTemplate.java:38)
+	at formal.pbt.UriTemplatePropertiesTest.expansionMatchesIndependentRfcOracle(UriTemplatePropertiesTest.java:55)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$1(CheckedPropertyFactory.java:84)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$2(CheckedPropertyFactory.java:91)
+	at net.jqwik.engine.properties.CheckedFunction.execute(CheckedFunction.java:17)
+	at net.jqwik.api.lifecycle.AroundTryHook.lambda$static$0(AroundTryHook.java:57)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.TryLifecycleMethodsHook.aroundTry(TryLifecycleMethodsHook.java:56)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.BeforeTryMembersHook.aroundTry(BeforeTryMembersHook.java:69)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createTryExecutor$0(CheckedPropertyFactory.java:60)
+	at net.jqwik.engine.execution.lifecycle.AroundTryLifecycle.execute(AroundTryLifecycle.java:23)
+	at net.jqwik.engine.properties.GenericProperty.lambda$createFalsifier$1(GenericProperty.java:229)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.lambda$shrink$0(PropertyShrinker.java:55)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.lambda$shrinkAsLongAsSampleImproves$6(PropertyShrinker.java:122)
+	at net.jqwik.engine.properties.shrinking.AbstractSampleShrinker.lambda$falsify$5(AbstractSampleShrinker.java:91)
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1229)
+	at net.jqwik.engine.properties.shrinking.AbstractSampleShrinker.falsify(AbstractSampleShrinker.java:91)
+	at net.jqwik.engine.properties.shrinking.AbstractSampleShrinker.lambda$shrink$2(AbstractSampleShrinker.java:53)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$15$1.accept(ReferencePipeline.java:577)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+	at java.base/java.util.stream.StreamSpliterators$WrappingSpliterator.tryAdvance(StreamSpliterators.java:305)
+	at net.jqwik.engine.support.StreamConcatenation$ConcatSpliterator.tryAdvance(StreamConcatenation.java:304)
+	at java.base/java.util.stream.ReferencePipeline.forEachWithCancel(ReferencePipeline.java:147)
+	at java.base/java.util.stream.AbstractPipeline.copyIntoWithCancel(AbstractPipeline.java:588)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:574)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+	at java.base/java.util.stream.FindOps$FindOp.evaluateSequential(FindOps.java:150)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+	at java.base/java.util.stream.ReferencePipeline.findAny(ReferencePipeline.java:688)
+	at net.jqwik.engine.properties.shrinking.AbstractSampleShrinker.shrink(AbstractSampleShrinker.java:63)
+	at net.jqwik.engine.properties.shrinking.OneAfterTheOtherParameterShrinker.shrinkSingleParameter(OneAfterTheOtherParameterShrinker.java:45)
+	at net.jqwik.engine.properties.shrinking.OneAfterTheOtherParameterShrinker.shrink(OneAfterTheOtherParameterShrinker.java:27)
+	at net.jqwik.engine.properties.shrinking.ShrinkingAlgorithm.shrinkOneParameterAfterTheOther(ShrinkingAlgorithm.java:52)
+	at net.jqwik.engine.properties.shrinking.ShrinkingAlgorithm.shrink(ShrinkingAlgorithm.java:32)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.shrinkAsLongAsSampleImproves(PropertyShrinker.java:135)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.lambda$shrink$3(PropertyShrinker.java:87)
+	at net.jqwik.engine.execution.lifecycle.CurrentTestDescriptor.runWithDescriptor(CurrentTestDescriptor.java:18)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.lambda$withTimeout$4(PropertyShrinker.java:103)
+	at net.jqwik.engine.execution.lifecycle.CurrentDomainContext.runWithContext(CurrentDomainContext.java:30)
+	at net.jqwik.engine.properties.shrinking.PropertyShrinker.lambda$withTimeout$5(PropertyShrinker.java:101)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1781)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+[ERROR] formal.pbt.UriTemplatePropertiesTest.parserSoundnessAndCompleteness -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Parser mismatch for template: {} ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at formal.pbt.UriTemplatePropertiesTest.parserSoundnessAndCompleteness(UriTemplatePropertiesTest.java:37)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$1(CheckedPropertyFactory.java:84)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createRawFunction$2(CheckedPropertyFactory.java:91)
+	at net.jqwik.engine.properties.CheckedFunction.execute(CheckedFunction.java:17)
+	at net.jqwik.api.lifecycle.AroundTryHook.lambda$static$0(AroundTryHook.java:57)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.TryLifecycleMethodsHook.aroundTry(TryLifecycleMethodsHook.java:56)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$2(HookSupport.java:48)
+	at net.jqwik.engine.hooks.lifecycle.BeforeTryMembersHook.aroundTry(BeforeTryMembersHook.java:69)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$3(HookSupport.java:53)
+	at net.jqwik.engine.execution.CheckedPropertyFactory.lambda$createTryExecutor$0(CheckedPropertyFactory.java:60)
+	at net.jqwik.engine.execution.lifecycle.AroundTryLifecycle.execute(AroundTryLifecycle.java:23)
+	at net.jqwik.engine.properties.GenericProperty.testPredicate(GenericProperty.java:166)
+	at net.jqwik.engine.properties.GenericProperty.check(GenericProperty.java:68)
+	at net.jqwik.engine.execution.CheckedProperty.check(CheckedProperty.java:67)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.executeProperty(PropertyMethodExecutor.java:90)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.executeMethod(PropertyMethodExecutor.java:69)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.lambda$execute$0(PropertyMethodExecutor.java:49)
+	at net.jqwik.api.lifecycle.AroundPropertyHook.lambda$static$0(AroundPropertyHook.java:46)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.api.lifecycle.PropertyExecutor.executeAndFinally(PropertyExecutor.java:39)
+	at net.jqwik.engine.hooks.lifecycle.PropertyLifecycleMethodsHook.aroundProperty(PropertyLifecycleMethodsHook.java:56)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.engine.hooks.statistics.StatisticsHook.aroundProperty(StatisticsHook.java:37)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$0(HookSupport.java:26)
+	at net.jqwik.engine.hooks.lifecycle.AutoCloseableHook.aroundProperty(AutoCloseableHook.java:13)
+	at net.jqwik.engine.execution.lifecycle.HookSupport.lambda$wrap$1(HookSupport.java:31)
+	at net.jqwik.engine.execution.PropertyMethodExecutor.execute(PropertyMethodExecutor.java:47)
+	at net.jqwik.engine.execution.PropertyTaskCreator.executeTestMethod(PropertyTaskCreator.java:166)
+	at net.jqwik.engine.execution.PropertyTaskCreator.lambda$createTask$1(PropertyTaskCreator.java:51)
+	at net.jqwik.engine.execution.lifecycle.CurrentDomainContext.runWithContext(CurrentDomainContext.java:30)
+	at net.jqwik.engine.execution.PropertyTaskCreator.lambda$createTask$2(PropertyTaskCreator.java:50)
+	at net.jqwik.engine.execution.pipeline.ExecutionTask$1.lambda$execute$0(ExecutionTask.java:31)
+	at net.jqwik.engine.execution.lifecycle.CurrentTestDescriptor.runWithDescriptor(CurrentTestDescriptor.java:18)
+	at net.jqwik.engine.execution.pipeline.ExecutionTask$1.execute(ExecutionTask.java:31)
+	at net.jqwik.engine.execution.pipeline.ExecutionPipeline.runToTermination(ExecutionPipeline.java:82)
+	at net.jqwik.engine.execution.JqwikExecutor.execute(JqwikExecutor.java:46)
+	at net.jqwik.engine.JqwikTestEngine.executeTests(JqwikTestEngine.java:70)
+	at net.jqwik.engine.JqwikTestEngine.execute(JqwikTestEngine.java:53)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   UriTemplatePropertiesTest.parserSoundnessAndCompleteness:37 Parser mismatch for template: {} ==> expected: <false> but was: <true>
+[ERROR] Errors: 
+[ERROR]   UriTemplatePropertiesTest.expansionMatchesIndependentRfcOracle:55 » IllegalArgument
+[ERROR]   UriTemplatePropertiesTest.prefixTruncationNeverSplitsSurrogatePair:71 » StringIndexOutOfBounds Index 1 out of bounds for length 1
+[INFO] 
+[ERROR] Tests run: 3, Failures: 1, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.663 s
+[INFO] Finished at: 2026-12-14T20:39:43+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project vertx-uri-template-verification: There are test failures.
+[ERROR] 
+[ERROR] See /Users/sam/vertx-uri-template/formal/verification-harness/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

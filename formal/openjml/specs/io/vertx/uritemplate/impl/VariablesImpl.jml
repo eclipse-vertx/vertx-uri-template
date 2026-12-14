@@ -1,0 +1,85 @@
+package io.vertx.uritemplate.impl;
+
+import io.vertx.core.json.JsonObject;
+import io.vertx.uritemplate.Variables;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+//@ non_null_by_default
+public class VariablesImpl implements Variables {
+
+  //@ spec_public
+  private final Map<String, Object> variables;
+
+  //@ public invariant variables != null;
+
+  //@ public normal_behavior
+  //@   ensures this.variables != null;
+  //@ pure
+  public VariablesImpl();
+
+  //@ private normal_behavior
+  //@   requires o == null;
+  //@   ensures \result == null;
+  //@ also private normal_behavior
+  //@   requires o != null;
+  //@   ensures \result != null;
+  //@ pure
+  private static /*@ nullable */ String toString(/*@ nullable */ Object o);
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@   assignable this.variables.objectState;
+  //@   ensures \result == this;
+  public Variables set(String name, /*@ nullable */ String value);
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@   assignable this.variables.objectState;
+  //@   ensures \result == this;
+  public Variables set(String name, /*@ nullable */ List<String> value);
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@   assignable this.variables.objectState;
+  //@   ensures \result == this;
+  public Variables set(String name, /*@ nullable */ Map<String, String> value);
+
+  //@ also public normal_behavior
+  //@   requires jsonObject != null;
+  //@   assignable this.variables.objectState;
+  //@   ensures \result == this;
+  public Variables addAll(JsonObject jsonObject);
+
+  //@ also public normal_behavior
+  //@   assignable this.variables.objectState;
+  //@   ensures \result == this;
+  public Variables clear();
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@   ensures \result == variables.get(name);
+  //@ pure
+  public /*@ nullable */ Object get(String name);
+
+  //@ also public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public Set<String> names();
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  public /*@ nullable */ String getSingle(String name);
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  public /*@ nullable */ List<String> getList(String name);
+
+  //@ also public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  public /*@ nullable */ Map<String, String> getMap(String name);
+}

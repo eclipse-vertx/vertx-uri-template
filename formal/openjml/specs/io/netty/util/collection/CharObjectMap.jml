@@ -1,0 +1,16 @@
+package io.netty.util.collection;
+
+import java.util.Map;
+
+//@ non_null_by_default
+public interface CharObjectMap<V> extends Map<Character, V> {
+
+  //@ public normal_behavior
+  //@   ensures true;
+  //@ pure
+  /*@ nullable */ V get(char key);
+
+  //@ public normal_behavior
+  //@   assignable this.objectState;
+  /*@ nullable */ V put(char key, V value);
+}

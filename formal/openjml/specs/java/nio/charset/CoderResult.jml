@@ -1,0 +1,10 @@
+package java.nio.charset;
+
+//@ non_null_by_default
+public class CoderResult {
+
+  //@ public normal_behavior
+  //@   ensures true;
+  //@ pure
+  public boolean isUnderflow();
+}

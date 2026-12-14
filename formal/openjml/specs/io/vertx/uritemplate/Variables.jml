@@ -1,0 +1,74 @@
+package io.vertx.uritemplate;
+
+import io.vertx.core.json.JsonObject;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+//@ non_null_by_default
+public interface Variables {
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  static Variables variables();
+
+  //@ public normal_behavior
+  //@   requires json != null;
+  //@   ensures \result != null;
+  static Variables variables(JsonObject json);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@   ensures \result == this;
+  Variables set(String name, /*@ nullable */ String value);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@   ensures \result == this;
+  Variables set(String name, /*@ nullable */ List<String> value);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@   ensures \result == this;
+  Variables set(String name, /*@ nullable */ Map<String, String> value);
+
+  //@ public normal_behavior
+  //@   requires json != null;
+  //@   ensures \result == this;
+  default Variables setAll(JsonObject json);
+
+  //@ public normal_behavior
+  //@   requires json != null;
+  //@   ensures \result == this;
+  Variables addAll(JsonObject json);
+
+  //@ public normal_behavior
+  //@   ensures \result == this;
+  Variables clear();
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  Set<String> names();
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  /*@ nullable */ Object get(String name);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  /*@ nullable */ String getSingle(String name);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  /*@ nullable */ List<String> getList(String name);
+
+  //@ public normal_behavior
+  //@   requires name != null;
+  //@ pure
+  /*@ nullable */ Map<String, String> getMap(String name);
+}

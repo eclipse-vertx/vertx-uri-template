@@ -1,0 +1,50 @@
+package io.vertx.uritemplate;
+
+import io.vertx.core.json.JsonObject;
+
+//@ non_null_by_default
+public class ExpandOptions {
+
+  public static final boolean DEFAULT_ALLOW_VARIABLE_MISS = true;
+
+  //@ spec_public
+  private boolean allowVariableMiss;
+
+  //@ public normal_behavior
+  //@   ensures this.allowVariableMiss == DEFAULT_ALLOW_VARIABLE_MISS;
+  //@ pure
+  public ExpandOptions();
+
+  //@ public normal_behavior
+  //@   requires json != null;
+  //@ also public exceptional_behavior
+  //@   requires json == null;
+  //@   assignable \nothing;
+  //@   signals_only NullPointerException;
+  public ExpandOptions(JsonObject json);
+
+  //@ public normal_behavior
+  //@   requires that != null;
+  //@   ensures this.allowVariableMiss == that.allowVariableMiss;
+  //@ also public exceptional_behavior
+  //@   requires that == null;
+  //@   assignable \nothing;
+  //@   signals_only NullPointerException;
+  public ExpandOptions(ExpandOptions that);
+
+  //@ public normal_behavior
+  //@   ensures \result == this.allowVariableMiss;
+  //@ pure
+  public boolean getAllowVariableMiss();
+
+  //@ public normal_behavior
+  //@   assignable this.allowVariableMiss;
+  //@   ensures this.allowVariableMiss == allowVariableMiss;
+  //@   ensures \result == this;
+  public ExpandOptions setAllowVariableMiss(boolean allowVariableMiss);
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public JsonObject toJson();
+}

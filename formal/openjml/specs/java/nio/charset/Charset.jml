@@ -1,0 +1,15 @@
+package java.nio.charset;
+
+//@ non_null_by_default
+public abstract class Charset implements Comparable<Charset> {
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public abstract CharsetEncoder newEncoder();
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public abstract CharsetDecoder newDecoder();
+}

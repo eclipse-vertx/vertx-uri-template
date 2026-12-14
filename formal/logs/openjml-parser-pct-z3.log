@@ -1,0 +1,144 @@
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:14: error: package io.netty.util.collection does not exist
+import io.netty.util.collection.CharObjectHashMap;
+                               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:15: error: package io.netty.util.collection does not exist
+import io.netty.util.collection.CharObjectMap;
+                               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:16: error: cannot find symbol
+import io.vertx.uritemplate.ExpandOptions;
+                           ^
+  symbol:   class ExpandOptions
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:17: error: cannot find symbol
+import io.vertx.uritemplate.UriTemplate;
+                           ^
+  symbol:   class UriTemplate
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:18: error: cannot find symbol
+import io.vertx.uritemplate.Variables;
+                           ^
+  symbol:   class Variables
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:2: error: package io.netty.util.collection does not exist
+ * Copyright (c) 2011-2022 Contributors to the Eclipse Foundation
+                                                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:4: error: cannot find symbol
+ * This program and the accompanying materials are made available under the
+                                      ^
+  symbol:   class ExpandOptions
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:5: error: cannot find symbol
+ * terms of the Eclipse Public License 2.0 which is available at
+     ^
+  symbol:   class UriTemplate
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:5: error: cannot find symbol
+ * terms of the Eclipse Public License 2.0 which is available at
+                                              ^
+  symbol:   class Variables
+  location: package io.vertx.uritemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:37: error: cannot find symbol
+public class UriTemplateImpl implements UriTemplate {
+                                        ^
+  symbol: class UriTemplate
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:274: error: cannot find symbol
+  private static final CharObjectMap<Operator> mapping;
+                       ^
+  symbol:   class CharObjectMap
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:640: error: cannot find symbol
+  public String expandToString(Variables variables, ExpandOptions options) {
+                               ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:640: error: cannot find symbol
+  public String expandToString(Variables variables, ExpandOptions options) {
+                                                    ^
+  symbol:   class ExpandOptions
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:645: error: cannot find symbol
+  public String expandToString(Variables variables) {
+                               ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:649: error: cannot find symbol
+  private String expandToString(Variables variables, boolean allowVariableMiss) {
+                                ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:18: error: cannot find symbol
+  private static final CharObjectMap<Operator> mapping;
+                       ^
+  symbol:   class CharObjectMap
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:489: error: cannot find symbol
+  public String expandToString(Variables variables, ExpandOptions options);
+                               ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:489: error: cannot find symbol
+  public String expandToString(Variables variables, ExpandOptions options);
+                                                    ^
+  symbol:   class ExpandOptions
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:495: error: cannot find symbol
+  public String expandToString(Variables variables);
+                               ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:501: error: cannot find symbol
+  private String expandToString(Variables variables, boolean allowVariableMiss);
+                                ^
+  symbol:   class Variables
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:501: error: Method expandToString(Variables,ExpandOptions) is already defined in class UriTemplateImpl
+  private String expandToString(Variables variables, boolean allowVariableMiss);
+                 ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:489: error: Associated declaration: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:501:
+  public String expandToString(Variables variables, ExpandOptions options);
+                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:205: error: cannot find symbol
+    void expand(List<Varspec> variableList, Variables variables, boolean allowVariableMiss, StringBuilder sb) {
+                                            ^
+  symbol:   class Variables
+  location: class Operator
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:228: error: cannot find symbol
+    void expand(List<Varspec> variableList, Variables variables, boolean allowVariableMiss, StringBuilder sb);
+                                            ^
+  symbol:   class Variables
+  location: class Operator
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:14: error: cannot find symbol
+public class UriTemplateImpl implements UriTemplate {
+                                        ^
+  symbol:   class UriTemplate
+  location: class UriTemplateImpl
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:14: error: The specification declaration must declare the same interfaces as the source declaration: UriTemplate
+public class UriTemplateImpl implements UriTemplate {
+       ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:277: error: cannot find symbol
+    CharObjectMap<Operator> m = new CharObjectHashMap<>();
+    ^
+  symbol:   class CharObjectMap
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:277: error: cannot find symbol
+    CharObjectMap<Operator> m = new CharObjectHashMap<>();
+                                    ^
+  symbol:   class CharObjectHashMap
+  location: class UriTemplateImpl
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:639: error: method does not override or implement a method from a supertype
+  @Override
+  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:485: warning: [strict-jml] Method expandToString does not override parent class methods and so its specification may not begin with 'also'
+  //@ also public normal_behavior
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:644: error: method does not override or implement a method from a supertype
+  @Override
+  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:491: warning: [strict-jml] Method expandToString does not override parent class methods and so its specification may not begin with 'also'
+  //@ also public normal_behavior
+      ^
+Operation not performed because of parse or type errors
+Note: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+30 errors
+2 warnings

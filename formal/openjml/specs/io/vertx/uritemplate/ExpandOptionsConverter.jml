@@ -1,0 +1,23 @@
+package io.vertx.uritemplate;
+
+import io.vertx.core.json.JsonObject;
+import java.util.Map;
+
+//@ non_null_by_default
+public class ExpandOptionsConverter {
+
+  //@ normal_behavior
+  //@   requires json != null && obj != null;
+  //@   assignable obj.allowVariableMiss;
+  static void fromJson(Iterable<Map.Entry<String, Object>> json, ExpandOptions obj);
+
+  //@ normal_behavior
+  //@   requires obj != null && json != null;
+  //@   assignable json.objectState;
+  static void toJson(ExpandOptions obj, JsonObject json);
+
+  //@ normal_behavior
+  //@   requires obj != null && json != null;
+  //@   assignable json.objectState;
+  static void toJson(ExpandOptions obj, Map<String, Object> json);
+}

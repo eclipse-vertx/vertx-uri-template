@@ -1,0 +1,19 @@
+package io.netty.util.collection;
+
+//@ non_null_by_default
+public class CharObjectHashMap<V> implements CharObjectMap<V> {
+
+  //@ public normal_behavior
+  //@   ensures true;
+  //@ pure
+  public CharObjectHashMap();
+
+  //@ also public normal_behavior
+  //@   ensures true;
+  //@ pure
+  public /*@ nullable */ V get(char key);
+
+  //@ also public normal_behavior
+  //@   assignable this.objectState;
+  public /*@ nullable */ V put(char key, V value);
+}

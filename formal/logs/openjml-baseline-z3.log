@@ -1,0 +1,865 @@
+Proving methods in io.vertx.uritemplate.ExpandOptions
+Starting proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions() with prover z3_4_16
+Method assertions are validated [0.11 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions() with prover z3_4_16 - no warnings [0.20 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are validated [0.07 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.core.json.JsonObject) with prover z3_4_16 - no warnings [0.11 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.uritemplate.ExpandOptions) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.uritemplate.ExpandOptions) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss() with prover z3_4_16
+Method assertions are validated [0.02 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss() with prover z3_4_16 - no warnings [0.03 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss(boolean) with prover z3_4_16
+Method assertions are validated [0.03 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss(boolean) with prover z3_4_16 - no warnings [0.03 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptions.toJson() with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptions.toJson() with prover z3_4_16 - no warnings [0.05 secs]
+Completed proving methods in io.vertx.uritemplate.ExpandOptions [0.49 secs]
+Proving methods in io.vertx.uritemplate.ExpandOptionsConverter
+Starting proof of io.vertx.uritemplate.ExpandOptionsConverter.ExpandOptionsConverter() with prover z3_4_16
+Method assertions are validated [0.02 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptionsConverter.ExpandOptionsConverter() with prover z3_4_16 - no warnings [0.03 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptionsConverter.fromJson(Iterable<java.util.Map.Entry<String,Object>>,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16
+Method assertions are INVALID
+src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:17: verify: The prover cannot establish an assertion (Assignable: src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:13:) in method fromJson: this.allowVariableMiss
+            obj.setAllowVariableMiss((Boolean)member.getValue());
+                                    ^
+src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:13: verify: Associated declaration: src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:17:
+    for (java.util.Map.Entry<String, Object> member : json) {
+    ^
+Completed proof of io.vertx.uritemplate.ExpandOptionsConverter.fromJson(Iterable<java.util.Map.Entry<String,Object>>,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16 - with warnings [0.94 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are INVALID
+src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:25: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/ExpandOptionsConverter.jml:16:) in method toJson: json.objectState
+    toJson(obj, json.getMap());
+          ^
+formal/openjml/specs/io/vertx/uritemplate/ExpandOptionsConverter.jml:16: verify: Associated declaration: src/main/generated/io/vertx/uritemplate/ExpandOptionsConverter.java:25:
+  //@   assignable json.objectState;
+        ^
+Completed proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,io.vertx.core.json.JsonObject) with prover z3_4_16 - with warnings [0.35 secs]
+Starting proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,java.util.Map<String,Object>) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,java.util.Map<String,Object>) with prover z3_4_16 - no warnings [0.07 secs]
+Completed proving methods in io.vertx.uritemplate.ExpandOptionsConverter [1.38 secs]
+Proving methods in io.vertx.uritemplate.UriTemplate
+Skipping proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) (because the method has no body)
+Starting proof of io.vertx.uritemplate.UriTemplate.of(String) with prover z3_4_16
+Method assertions are validated [0.11 secs]
+Completed proof of io.vertx.uritemplate.UriTemplate.of(String) with prover z3_4_16 - no warnings [0.18 secs]
+Completed proving methods in io.vertx.uritemplate.UriTemplate [0.22 secs]
+Proving methods in io.vertx.uritemplate.Variables
+Skipping proof of io.vertx.uritemplate.Variables.addAll(io.vertx.core.json.JsonObject) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.clear() (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.get(String) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.getList(String) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.getMap(String) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.getSingle(String) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.names() (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,@Nullable String) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,java.util.@Nullable List<String>) (because the method has no body)
+Skipping proof of io.vertx.uritemplate.Variables.set(String,java.util.@Nullable Map<String,String>) (because the method has no body)
+Starting proof of io.vertx.uritemplate.Variables.setAll(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are validated [0.03 secs]
+Completed proof of io.vertx.uritemplate.Variables.setAll(io.vertx.core.json.JsonObject) with prover z3_4_16 - no warnings [0.04 secs]
+Starting proof of io.vertx.uritemplate.Variables.variables() with prover z3_4_16
+Method assertions are validated [0.03 secs]
+Completed proof of io.vertx.uritemplate.Variables.variables() with prover z3_4_16 - no warnings [0.04 secs]
+Starting proof of io.vertx.uritemplate.Variables.variables(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.Variables.variables(io.vertx.core.json.JsonObject) with prover z3_4_16 - no warnings [0.04 secs]
+Completed proving methods in io.vertx.uritemplate.Variables [0.12 secs]
+/Users/sam/.vertx-formal-tools/openjml/specs/java/lang/Object.jml:204: warning: Method toString() has 'assignable \everything', making its caller likely impossible to verify
+    /*-RAC@   public normal_behavior
+                     ^
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:30: warning: Associated declaration: /Users/sam/.vertx-formal-tools/openjml/specs/java/lang/Object.jml:204:
+      return o.toString();
+                       ^
+formal/openjml/specs/io/vertx/uritemplate/Variables.jml:31: warning: Method set(java.lang.String,java.util.@org.jmlspecs.annotation.Nullable Map<java.lang.String,java.lang.String>) has 'assignable \everything', making its caller likely impossible to verify
+  //@ public normal_behavior
+             ^
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:65: warning: Associated declaration: formal/openjml/specs/io/vertx/uritemplate/Variables.jml:31:
+        set(name, map);
+           ^
+formal/openjml/specs/io/vertx/uritemplate/Variables.jml:26: warning: Method set(java.lang.String,java.util.@org.jmlspecs.annotation.Nullable List<java.lang.String>) has 'assignable \everything', making its caller likely impossible to verify
+  //@ public normal_behavior
+             ^
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:72: warning: Associated declaration: formal/openjml/specs/io/vertx/uritemplate/Variables.jml:26:
+        set(name, list);
+           ^
+formal/openjml/specs/io/vertx/uritemplate/Variables.jml:21: warning: Method set(java.lang.String,java.lang.@org.jmlspecs.annotation.Nullable String) has 'assignable \everything', making its caller likely impossible to verify
+  //@ public normal_behavior
+             ^
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:74: warning: Associated declaration: formal/openjml/specs/io/vertx/uritemplate/Variables.jml:21:
+        set(name, toString(value));
+           ^
+Proving methods in io.vertx.uritemplate.impl.VariablesImpl
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.VariablesImpl() with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:34: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/VariablesImpl.jml:17:) in method VariablesImpl
+  private final Map<String, Object> variables = new LinkedHashMap<>();
+                                                ^
+formal/openjml/specs/io/vertx/uritemplate/impl/VariablesImpl.jml:17: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:34:
+  //@ public normal_behavior
+             ^
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:34: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/VariablesImpl.jml:17:) in method VariablesImpl: \everything
+  private final Map<String, Object> variables = new LinkedHashMap<>();
+                                                ^
+formal/openjml/specs/io/vertx/uritemplate/impl/VariablesImpl.jml:17: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:34:
+  //@ public normal_behavior
+             ^
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.VariablesImpl() with prover z3_4_16 - with warnings [0.44 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.addAll(io.vertx.core.json.JsonObject) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:55: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+  public Variables addAll(JsonObject jsonObject) {
+                   ^
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.addAll(io.vertx.core.json.JsonObject) with prover z3_4_16 - TIMEOUT [15.40 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.clear() with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.clear() with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.get(String) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.get(String) with prover z3_4_16 - no warnings [0.06 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.getList(String) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:103: verify: The prover cannot establish an assertion (PossiblyBadCast) in method getList: a Object cannot be proved to be a java.util.List<String>
+    return (List<String>) variables.get(name);
+           ^
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.getList(String) with prover z3_4_16 - with warnings [0.40 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.getMap(String) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:108: verify: The prover cannot establish an assertion (PossiblyBadCast) in method getMap: a Object cannot be proved to be a java.util.Map<String,String>
+    return (Map<String, String>) variables.get(name);
+           ^
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.getMap(String) with prover z3_4_16 - with warnings [0.41 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.getSingle(String) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/VariablesImpl.java:98: verify: The prover cannot establish an assertion (PossiblyBadCast) in method getSingle: a Object cannot be proved to be a String
+    return (String) variables.get(name);
+           ^
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.getSingle(String) with prover z3_4_16 - with warnings [0.39 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.names() with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.names() with prover z3_4_16 - no warnings [0.05 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,@Nullable String) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,@Nullable String) with prover z3_4_16 - no warnings [0.06 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable List<String>) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable List<String>) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable Map<String,String>) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable Map<String,String>) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.VariablesImpl.toString(@Nullable Object) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.VariablesImpl.toString(@Nullable Object) with prover z3_4_16 - no warnings [0.05 secs]
+Completed proving methods in io.vertx.uritemplate.impl.VariablesImpl [17.47 secs]
+/Users/sam/.vertx-formal-tools/openjml/specs/java/lang/String.jml:803: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+    //@    old String n1 = s1 == null ? "null" : s1;
+           ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/lang/String.jml:804: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+    //@    old String n2 = s2 == null ? "null" : s2;
+           ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/util/stream/Stream.jml:91: warning: Method <R>flatMap(java.util.function.Function<? super T,? extends java.util.stream.Stream<? extends R>>) has 'assignable \everything', making its caller likely impossible to verify
+    <R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> func);
+                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: warning: Associated declaration: /Users/sam/.vertx-formal-tools/openjml/specs/java/util/stream/Stream.jml:91:
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                          ^
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl() with prover z3_4_16
+Method assertions are validated [0.13 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl() with prover z3_4_16 - no warnings [0.16 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat1
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.Cat1(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.Cat1(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.join(boolean,String,String) with prover z3_4_16
+Method assertions are validated [0.31 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.join(boolean,String,String) with prover z3_4_16 - no warnings [0.36 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat1 [0.43 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat2
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.Cat2(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) with prover z3_4_16
+Method assertions are validated [0.38 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.Cat2(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...) with prover z3_4_16 - no warnings [0.41 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.join(boolean,String,String) with prover z3_4_16
+Method assertions are validated [0.54 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.join(boolean,String,String) with prover z3_4_16 - no warnings [0.64 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Cat2 [1.05 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.CharSet
+Skipping proof of io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.contains(char) (because the method has no body)
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.<clinit>() with prover z3_4_16
+Method assertions are INVALID
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:32: verify: The prover cannot establish an assertion (FieldInitializer) in method <clinit>
+    CharSet UNRESERVED = (ch) -> false;
+            ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.<clinit>() with prover z3_4_16 - with warnings [1.36 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.CharSet [1.36 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeChar(char,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,StringBuilder) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510:) in method encodeChar: encoder.objectState
+      PCT_ENCODER.get().encodeChar(ch, buff);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681:
+  //@   assignable buff.objectState;
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510:) in method encodeChar: byteBuffer.objectState
+      PCT_ENCODER.get().encodeChar(ch, buff);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681:
+  //@   assignable buff.objectState;
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510:) in method encodeChar: charBuffer.objectState
+      PCT_ENCODER.get().encodeChar(ch, buff);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:510: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:681:
+  //@   assignable buff.objectState;
+        ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeChar(char,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,StringBuilder) with prover z3_4_16 - with warnings [9.40 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(String,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,boolean,StringBuilder) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:672: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: buff.objectState
+        encodeChar(ch, allowedSet, buff);
+                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:672:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:668: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:503:) in method encodeString
+      } else if (allowPctEncoded && ch == '%' && i + 1 < s.length() && isHEXDIG(s.charAt(i)) && isHEXDIG(s.charAt(i + 1))) {
+                                                                                        ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:503: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:668:
+  //@ private normal_behavior
+              ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:668: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method encodeString: overflow in int sum
+      } else if (allowPctEncoded && ch == '%' && i + 1 < s.length() && isHEXDIG(s.charAt(i)) && isHEXDIG(s.charAt(i + 1))) {
+                                                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:669: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: chars
+        buff.append(s, i - 1, i + 2);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:669:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:669: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: chars
+        buff.append(s, i - 1, i + 2);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:669:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method encodeString: overflow in int sum
+        PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
+                                                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: buff.objectState
+        PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
+                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: charBuffer.objectState
+        PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
+                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: encoder.objectState
+        PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
+                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667:
+    while (i < s.length()) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664:) in method encodeString: byteBuffer.objectState
+        PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
+                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:664: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:667:
+    while (i < s.length()) {
+    ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(String,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,boolean,StringBuilder) with prover z3_4_16 - with warnings [52.31 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:641: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/UriTemplate.jml:26:) in method expandToString
+    return expandToString(variables, options.getAllowVariableMiss());
+    ^
+formal/openjml/specs/io/vertx/uritemplate/UriTemplate.jml:26: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:641:
+  //@ also public exceptional_behavior
+                  ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions) with prover z3_4_16 - with warnings [2.45 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16
+Method assertions are validated [0.15 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables) with prover z3_4_16 - no warnings [0.18 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:655: verify: The prover cannot establish an assertion (PossiblyBadCast) in method expandToString: a io.vertx.uritemplate.impl.UriTemplateImpl.Term cannot be proved to be a io.vertx.uritemplate.impl.UriTemplateImpl.Expression
+        Expression expression = (Expression) term;
+                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651:) in method expandToString: sb.objectState
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    for (Term term : terms) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (Precondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:228:) in method expandToString
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:228: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    void expand(List<Varspec> variableList, Variables variables, boolean allowVariableMiss, StringBuilder sb);
+         ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:225: verify: Precondition conjunct is false: (\forall int k; 0 <= k < variableList.size(); variableList.get(k) != null)
+    //@   requires (\forall int k; 0 <= k < variableList.size(); variableList.get(k) != null);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:215:) in method expandToString: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder))
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:215: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+    //@ invariant so != null;
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:653: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651:) in method expandToString: chars
+        sb.append(((Literals)term).value);
+                 ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:651: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:653:
+    for (Term term : terms) {
+    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:497:) in method expandToString
+        expression.operator.expand(expression.value, variables, allowVariableMiss, sb);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:497: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:656:
+  //@ private normal_behavior
+              ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean) with prover z3_4_16 - with warnings [24.49 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Expression
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression(io.vertx.uritemplate.impl.UriTemplateImpl.Operator) with prover z3_4_16
+Method assertions are validated [0.13 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression(io.vertx.uritemplate.impl.UriTemplateImpl.Operator) with prover z3_4_16 - no warnings [0.17 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Expression [0.17 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation.FormStyleQueryContinuation() with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation.FormStyleQueryContinuation() with prover z3_4_16 - no warnings [0.06 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation [0.06 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion.FormStyleQueryExpansion() with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion.FormStyleQueryExpansion() with prover z3_4_16 - no warnings [0.07 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion [0.07 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.FragmentExpansion() with prover z3_4_16
+Method assertions are validated [0.12 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.FragmentExpansion() with prover z3_4_16 - no warnings [0.14 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeValue(String) with prover z3_4_16
+Method assertions are validated [0.08 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeValue(String) with prover z3_4_16 - no warnings [0.10 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion [0.24 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Future
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Future.Future() with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Future.Future() with prover z3_4_16 - no warnings [0.07 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Future [0.07 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix.LabelExpansionWithDotPrefix() with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix.LabelExpansionWithDotPrefix() with prover z3_4_16 - no warnings [0.08 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix [0.08 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Literals
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Literals.Literals(String) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Literals.Literals(String) with prover z3_4_16 - no warnings [0.04 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Literals [0.04 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Operator
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.Operator(io.vertx.uritemplate.impl.UriTemplateImpl.SOperator) with prover z3_4_16
+Method assertions are validated [0.09 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.Operator(io.vertx.uritemplate.impl.UriTemplateImpl.SOperator) with prover z3_4_16 - no warnings [0.12 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:208: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method expand: o
+        Object o = variables.get(variable.varname);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:229: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>))
+          values = format(variable, list);
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:229:
+    //@ public invariant maxLength == -1 || (1 <= maxLength && maxLength <= 9999);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:220: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String))
+          values = Collections.singletonList(format(variable, s));
+                                                    ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:220:
+    //@ public invariant maxLength == -1 || (1 <= maxLength && maxLength <= 9999);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:242: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:207:) in method expand: values
+        l.addAll(values);
+                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:207: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:242:
+      for (Varspec variable : variableList) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:242: verify: The prover cannot establish an assertion (ExceptionList: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:227:) in method expand
+        l.addAll(values);
+                ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:227: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:242:
+    //@   signals_only java.util.NoSuchElementException, IllegalArgumentException, UnsupportedOperationException;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:220: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String))
+          values = Collections.singletonList(format(variable, s));
+                                                    ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:220:
+    //@ public invariant varname != null && decoded != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:229: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>))
+          values = format(variable, list);
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:229:
+    //@ public invariant varname != null && decoded != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:238: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>))
+          values = format(variable, map);
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:238:
+    //@ public invariant maxLength == -1 || (1 <= maxLength && maxLength <= 9999);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:238: verify: The prover cannot establish an assertion (InvariantEntrance: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287:) in method expand: (Caller: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder), Callee: io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>))
+          values = format(variable, map);
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:238:
+    //@ public invariant varname != null && decoded != null;
+               ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder) with prover z3_4_16 - with warnings [84.63 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:250: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:230:) in method format
+      return so.join(false, so.encodeName(variable.decoded), so.encodeValue(value));
+                    ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:230: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:250:
+    //@ normal_behavior
+        ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String) with prover z3_4_16 - with warnings [4.33 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:238:) in method format: \everything
+        return Collections.singletonList(so.join(false, so.encodeName(variable.decoded), value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+                                                                                                                                                       ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:238: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257:
+    //@   assignable \nothing;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:238:) in method format: collector.content
+        return Collections.singletonList(so.join(false, so.encodeName(variable.decoded), value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+                                                                                                                                    ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:238: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257:
+    //@   assignable \nothing;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:236:) in method format
+        return Collections.singletonList(so.join(false, so.encodeName(variable.decoded), value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+                                                ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:236: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:257:
+    //@ normal_behavior
+        ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>) with prover z3_4_16 - with warnings [28.65 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244:) in method format: \everything
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265:
+    //@   assignable \nothing;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244:) in method format: \everything
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                                                                                                                                           ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265:
+    //@   assignable \nothing;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method format
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                                                                                                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244:) in method format: collector.content
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                                                                                                                        ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:244: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265:
+    //@   assignable \nothing;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:242:) in method format
+        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+                                                                                                                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:242: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:265:
+    //@ normal_behavior
+        ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>) with prover z3_4_16 - with warnings [37.19 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(java.util.List<String>) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:251:) in method format: \everything
+      return l.stream().collect(Collectors.joining(so.delimiter, so.prefix, ""));
+                                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:251: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270:
+    //@ pure
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:251:) in method format: collector.content
+      return l.stream().collect(Collectors.joining(so.delimiter, so.prefix, ""));
+                               ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:251: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270:
+    //@ pure
+        ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:248:) in method format
+      return l.stream().collect(Collectors.joining(so.delimiter, so.prefix, ""));
+                                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:248: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:270:
+    //@ normal_behavior
+        ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(java.util.List<String>) with prover z3_4_16 - with warnings [7.68 secs]
+Completed proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Operator [162.62 secs]
+Proving methods in io.vertx.uritemplate.impl.UriTemplateImpl.Parser
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.Parser() with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.Parser() with prover z3_4_16 - no warnings [0.05 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isALPHA(char) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isALPHA(char) with prover z3_4_16 - no warnings [0.05 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char) with prover z3_4_16
+Method assertions are validated [0.04 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char) with prover z3_4_16 - no warnings [0.05 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isExplode(char) with prover z3_4_16
+Method assertions are validated [0.07 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isExplode(char) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isGenDelims(char) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isGenDelims(char) with prover z3_4_16 - no warnings [0.08 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isHEXDIG(char) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isHEXDIG(char) with prover z3_4_16 - no warnings [0.06 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isIprivate(int) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isIprivate(int) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOperator(char) with prover z3_4_16
+Method assertions are validated [0.07 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOperator(char) with prover z3_4_16 - no warnings [0.09 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel2(char) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel2(char) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel3(char) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel3(char) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpReserve(char) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpReserve(char) with prover z3_4_16 - no warnings [0.06 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isReserved(char) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isReserved(char) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isSubDelims(char) with prover z3_4_16
+Method assertions are validated [0.05 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isSubDelims(char) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUcschar(int) with prover z3_4_16
+Method assertions are validated [0.06 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUcschar(int) with prover z3_4_16 - no warnings [0.07 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUnreserved(char) with prover z3_4_16
+Method assertions are validated [0.07 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUnreserved(char) with prover z3_4_16 - no warnings [0.09 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseDIGIT(String,int) with prover z3_4_16
+Method assertions are validated [0.25 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseDIGIT(String,int) with prover z3_4_16 - no warnings [0.30 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseExpression(String,int) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:361: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340:) in method parseExpression: this.*
+        idx = parseVariableList(s, idx);
+                               ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:361:
+    //@   assignable this.*;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:355: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method parseExpression
+          operator = mapping.get(s.charAt(idx));
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340:) in method parseExpression: values
+          template.terms.add(expression);
+                            ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366:
+    //@   assignable this.*;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366: verify: The prover cannot establish an assertion (Precondition: /Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:120:) in method parseExpression
+          template.terms.add(expression);
+                            ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:120: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366:
+    boolean add(/*@ nullable */ E o);
+            ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366: verify: Precondition conjunct is false: o != null
+          template.terms.add(expression);
+                             ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:110: verify: Precondition conjunct is false: containsNull | o != null
+      @   requires containsNull | o != null;
+                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340:) in method parseExpression: values
+          template.terms.add(expression);
+                            ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:340: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366:
+    //@   assignable this.*;
+          ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:113: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /Users/sam/.vertx-formal-tools/openjml/specs/org/jmlspecs/lang/internal/seq.jml:115:) in method parseExpression
+      @   ensures values == \old(values).append(o); 
+                                               ^
+Note: Call stack
+  /Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:113: org.jmlspecs.lang.internal.seq.append
+  src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:366: java.util.List.add
+/Users/sam/.vertx-formal-tools/openjml/specs/org/jmlspecs/lang/internal/seq.jml:115: verify: Associated declaration: /Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:113:
+    public seq<T> append(T v);
+                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:371: verify: Associated method exit
+    }
+     ^
+/Users/sam/.vertx-formal-tools/openjml/specs/java/util/List.jml:113: verify: Precondition conjunct is false: v != null
+      @   ensures values == \old(values).append(o); 
+                                                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:370: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:341:) in method parseExpression
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:341: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:370:
+    //@   ensures \result == pos || (\result >= pos + 3 && \result <= s.length());
+          ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseExpression(String,int) with prover z3_4_16 - with warnings [39.86 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:404:) in method parseLiterals
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:404: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+    //@   ensures pos <= \result && \result <= s.length();
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:478: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: buff.objectState
+          encodeChar(ch, CharSet.LITERALS, literals);
+                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:478:
+      while (pos < s.length() ) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:492: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: this.pctEncoded
+            int idx = parsePctEncoded(s, pos);
+                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:492:
+      while (pos < s.length() ) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:466: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:401:) in method parseLiterals
+        char ch = s.charAt(pos);
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:466:
+    //@ public normal_behavior
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: \everything
+            int cp = s.codePointAt(pos);
+                                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484:
+      while (pos < s.length() ) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:272:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field expression)
+            int cp = s.codePointAt(pos);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:272: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484:
+    //@ public invariant operator != null && value != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:497: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: chars
+            literals.append(s, pos, idx);
+                           ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:497:
+      while (pos < s.length() ) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:497: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: chars
+            literals.append(s, pos, idx);
+                           ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:497:
+      while (pos < s.length() ) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field varspec)
+            int cp = s.codePointAt(pos);
+                                  ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:484:
+    //@ public invariant varname != null && decoded != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:272:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field expression)
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:272: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+    //@ public invariant operator != null && value != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field varspec)
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+    //@ public invariant maxLength == -1 || (1 <= maxLength && maxLength <= 9999);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field varspec)
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:287: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+    //@ public invariant varname != null && decoded != null;
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:25:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field template)
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:25: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+  //@ public invariant terms != null;
+             ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field varspec)
+              pctEncode(s.substring(pos, pos + 2), literals);
+                                   ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:288: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486:
+    //@ public invariant maxLength == -1 || (1 <= maxLength && maxLength <= 9999);
+               ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486: verify: The prover cannot establish an assertion (InvariantExit: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:25:) in method parseLiterals: io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) (field template)
+              pctEncode(s.substring(pos, pos + 2), literals);
+                                   ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:25: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486:
+  //@ public invariant terms != null;
+             ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:405:) in method parseLiterals
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:405: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:502:
+    //@   ensures this.literals != null;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486: verify: The prover cannot establish an assertion (Precondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:551:) in method parseLiterals
+              pctEncode(s.substring(pos, pos + 2), literals);
+                       ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:551: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486:
+  private static void pctEncode(String s, StringBuilder buff);
+                      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486: verify: Precondition conjunct is false: buff != null
+              pctEncode(s.substring(pos, pos + 2), literals);
+                                                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:) in method parseLiterals: buff.objectState
+              pctEncode(s.substring(pos, pos + 2), literals);
+                       ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:486:
+      while (pos < s.length() ) {
+      ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int) with prover z3_4_16 - with warnings [104.19 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseMaxLength(String,int) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:622: verify: The prover cannot establish an assertion (Precondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:353:) in method parseMaxLength
+            if (parseDIGIT(s, pos) > pos) {
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:353: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:622:
+    public int parseDIGIT(String s, int pos);
+               ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:350: verify: Precondition conjunct is false: 0 <= pos
+    //@   requires s != null && 0 <= pos && pos <= s.length();
+                                  ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:622: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:621:) in method parseMaxLength: this.digit
+            if (parseDIGIT(s, pos) > pos) {
+                          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:621: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:622:
+          for (int i = 0;i < 3;i++) {
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:629: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:471:) in method parseMaxLength
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:471: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:629:
+    //@   ensures \result > pos ==> (1 <= this.maxLength && this.maxLength <= 9999);
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:629: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:470:) in method parseMaxLength
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:470: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:629:
+    //@   ensures pos <= \result && \result <= s.length();
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:623: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: int multiply out of range
+              maxLength = maxLength * 10 + digit;
+                                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:623: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: overflow in int sum
+              maxLength = maxLength * 10 + digit;
+                                         ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseMaxLength(String,int) with prover z3_4_16 - with warnings [15.57 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseModifierLevel4(String,int) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:600: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:458:) in method parseModifierLevel4
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:458: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:600:
+    //@   ensures this.maxLength == -1 || (1 <= this.maxLength && this.maxLength <= 9999);
+          ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseModifierLevel4(String,int) with prover z3_4_16 - with warnings [5.44 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePctEncoded(String,int) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parsePctEncoded: overflow in int sum
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+                 ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:416: verify: The prover cannot establish an assertion (Postcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:368:) in method parsePctEncoded
+      return pos;
+      ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:368: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:416:
+    //@   ensures pos <= \result && \result <= s.length();
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:365:) in method parsePctEncoded
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+                                             ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:365: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:
+    //@ private normal_behavior
+                ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:402: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parsePctEncoded: overflow in int sum
+        buffer = Arrays.copyOf(buffer, buffer.length + 1);
+                                                     ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:403: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method parsePctEncoded
+        buffer[buffer.length - 1] = (byte)Integer.parseInt(s.substring(pos + 1, pos + 3), 16);
+                                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:403: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method parsePctEncoded
+        buffer[buffer.length - 1] = (byte)Integer.parseInt(s.substring(pos + 1, pos + 3), 16);
+                                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:408: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.objectState
+        CoderResult result = dec.decode(bb, chars, true);
+                                       ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:408:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:410: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.objectState
+          dec.flush(chars);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:410:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:408: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: out.objectState
+        CoderResult result = dec.decode(bb, chars, true);
+                                       ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:408:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:410: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: out.objectState
+          dec.flush(chars);
+                   ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:410:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.position
+          chars.flip();
+                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.limit
+          chars.flip();
+                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.mark
+          chars.flip();
+                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411: verify: The prover cannot establish an assertion (Assignable: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401:) in method parsePctEncoded: this.objectState
+          chars.flip();
+                    ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:401: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:411:
+      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      ^
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePctEncoded(String,int) with prover z3_4_16 - with warnings [114.62 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePrefixModifier(String,int) with prover z3_4_16
+Method assertions are validated [0.15 secs]
+Completed proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePrefixModifier(String,int) with prover z3_4_16 - no warnings [0.17 secs]
+Starting proof of io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate(String) with prover z3_4_16
+Method assertions are INVALID
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:321: verify: The prover cannot establish an assertion (Assignable: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:326:) in method parseURITemplate: this.*
+      if (parseURITemplate(s, 0) != s.length()) {
+                          ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:326: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:321:
+    //@   assignable this.*;
+          ^
+src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:322: verify: The prover cannot establish an assertion (ExceptionalPostcondition: formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:324:) in method parseURITemplate
+        throw new IllegalArgumentException();
+        ^
+formal/openjml/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:324: verify: Associated declaration: src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java:322:
+    //@ public normal_behavior
+               ^

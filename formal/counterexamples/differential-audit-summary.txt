@@ -1,0 +1,101 @@
+Total test cases executed: 1280434
+Distinct counterexample categories: 14
+
+=== CATEGORY: PARSE_ERRATUM_6937_SINGLE_QUOTE_REJECTED (count=94887) ===
+  Template   : '
+  AllowMiss  : true
+  Vars       : {}
+  Expected   : OK (RFC 6570 Erratum 6937)
+  Actual     : ERR:IllegalArgumentException:null
+
+=== CATEGORY: PARSE_BMP_UCSCHAR_IPRIVATE_REJECTED (count=146776) ===
+  Template   : \u20AC
+  AllowMiss  : true
+  Vars       : {}
+  Expected   : OK (RFC 6570 \u00A72.1 ucschar/iprivate)
+  Actual     : ERR:IllegalArgumentException:null
+
+=== CATEGORY: PARSE_FALSE_POSITIVE_ENUM (count=38) ===
+  Template   : {}
+  AllowMiss  : true
+  Vars       : {}
+  Expected   : ERR:IllegalArgumentException
+  Actual     : OK -> EXPAND_ERR:NullPointerException
+
+=== CATEGORY: PARSE_FALSE_POSITIVE_EXHAUSTIVE_EXPR (count=8) ===
+  Template   : {}
+  AllowMiss  : true
+  Vars       : {}
+  Expected   : ERR:IllegalArgumentException
+  Actual     : OK -> EXPAND_ERR:NullPointerException
+
+=== CATEGORY: SURROGATE_SIOOBE_CRASH (count=38520) ===
+  Template   : {b}
+  AllowMiss  : true
+  Vars       : {b=\uD83C, x.y=\uD83C\uDF09xy, %2f=val, %61=\uD83C, %E2%82%AC=\uD83C\uDF09xy, %F0%9F%8C%89=\uD83C\uDF09xy, list=[one, null, two], map={k1=v1, k/2=}}
+  Expected   : ERR:IllegalArgumentException
+  Actual     : ERR:StringIndexOutOfBoundsException
+
+=== CATEGORY: PREFIX_TRUNCATION_SURROGATE_MISMATCH (count=33) ===
+  Template   : {?b:3}
+  AllowMiss  : true
+  Vars       : {a=\u20AC, b=\uD83C\uDF09xy, x.y=\uD83Ca, %2f=\uD83C\uDF09xy, %F0%9F%8C%89=val, map={k1=v1, k/2=}}
+  Expected   : ?b=%F0%9F%8C%89xy
+  Actual     : ?b=%F0%9F%8C%89x
+
+=== CATEGORY: UNPAIRED_SURROGATE_HANDLING (count=30875) ===
+  Template   : {a}
+  AllowMiss  : true
+  Vars       : {a=\uD83Ca, u_1=50%, %2F=%2F, %2f=%2F, list=[one, null, two]}
+  Expected   : ERR:IllegalArgumentException
+  Actual     : OK:
+
+=== CATEGORY: NULL_MEMBER_NPE_CRASH (count=31760) ===
+  Template   : {map}
+  AllowMiss  : true
+  Vars       : {a=a/b?c=1, x.y=, u_1=, %2F=\uD83Ca, %61=\uD83C\uDF09xy, %E2%82%AC=, list=[one, , two/3], map={k1=v1, k2=null}}
+  Expected   : OK:k1,v1
+  Actual     : ERR:NullPointerException
+
+=== CATEGORY: EXPAND_EXCEPTION_MISMATCH (count=3732) ===
+  Template   : {list:109}
+  AllowMiss  : true
+  Vars       : {a=\uD83Ca, x.y=\u20AC, %2F=val, list=[], map={k1=v1, k/2=}}
+  Expected   : OK:
+  Actual     : ERR:IllegalArgumentException
+
+=== CATEGORY: ALLOW_MISS_FALSE_EMPTY_COMPOSITE (count=1599) ===
+  Template   : {map}
+  AllowMiss  : false
+  Vars       : {a=a/b?c=1, b=\uD83Ca, x.y=\uD83C\uDF09xy, %2F=\u20AC, %61=\uD83Ca, %E2%82%AC=\uD83C\uDF09xy, %F0%9F%8C%89=50%, list=[one, null, two], map={}}
+  Expected   : ERR:NoSuchElementException
+  Actual     : OK:
+
+=== CATEGORY: RESERVED_MAP_KEY_MISMATCH (count=4) ===
+  Template   : {+mapRes*}
+  AllowMiss  : true
+  Vars       : {s=abc, emp=, supp=\uD83C\uDF09abc, loneHi=\uD83C, loneHiMid=\uD83Ca, loneLo=\uDF09, listEmp=[a, , b], listNull=[a, null, b], listAllNull=[null], listEmpty=[], mapEmp={k1=, k2=v2}, mapNull={k1=null, k2=v2}, mapAllNull={k1=null}, mapRes={a/b=c/d, %20=%2F}, mapEmpty={}, %61=fromPct61, a=fromA, %2f=lowerHex, %F0%9F%8C%89=suppName, %2F_map={k=v}, %C3=invalidUtf8Name}
+  Expected   : a/b=c/d,%20=%2F
+  Actual     : a/b=c/d,%2520=%2F
+
+=== CATEGORY: SEMI_EXPLODE_EMPTY_OR_MAP_MISMATCH (count=5144) ===
+  Template   : {;%61*}
+  AllowMiss  : true
+  Vars       : {s=abc, emp=, supp=\uD83C\uDF09abc, loneHi=\uD83C, loneHiMid=\uD83Ca, loneLo=\uDF09, listEmp=[a, , b], listNull=[a, null, b], listAllNull=[null], listEmpty=[], mapEmp={k1=, k2=v2}, mapNull={k1=null, k2=v2}, mapAllNull={k1=null}, mapRes={a/b=c/d, %20=%2F}, mapEmpty={}, %61=fromPct61, a=fromA, %2f=lowerHex, %F0%9F%8C%89=suppName, %2F_map={k=v}, %C3=invalidUtf8Name}
+  Expected   : ;%61=fromPct61
+  Actual     : ;a=fromPct61
+
+=== CATEGORY: PCT_ENCODED_VARNAME_MISMATCH (count=17867) ===
+  Template   : {;%61}
+  AllowMiss  : true
+  Vars       : {s=abc, emp=, supp=\uD83C\uDF09abc, loneHi=\uD83C, loneHiMid=\uD83Ca, loneLo=\uDF09, listEmp=[a, , b], listNull=[a, null, b], listAllNull=[null], listEmpty=[], mapEmp={k1=, k2=v2}, mapNull={k1=null, k2=v2}, mapAllNull={k1=null}, mapRes={a/b=c/d, %20=%2F}, mapEmpty={}, %61=fromPct61, a=fromA, %2f=lowerHex, %F0%9F%8C%89=suppName, %2F_map={k=v}, %C3=invalidUtf8Name}
+  Expected   : ;%61=fromPct61
+  Actual     : ;a=fromPct61
+
+=== CATEGORY: PARSE_FALSE_POSITIVE_FUZZ (count=51591) ===
+  Template   : {}
+  AllowMiss  : false
+  Vars       : {}
+  Expected   : IllegalArgumentException
+  Actual     : Accepted
+

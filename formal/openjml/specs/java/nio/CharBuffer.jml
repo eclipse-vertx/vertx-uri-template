@@ -1,0 +1,66 @@
+package java.nio;
+
+//@ non_null_by_default
+public abstract class CharBuffer extends Buffer implements Comparable<CharBuffer>, Appendable, CharSequence, Readable {
+
+  //@ public normal_behavior
+  //@   requires capacity >= 0;
+  //@   ensures \result != null;
+  //@   ensures \result.capacity() == capacity;
+  //@   ensures \result.position() == 0;
+  //@   ensures \result.limit() == capacity;
+  //@ also public exceptional_behavior
+  //@   requires capacity < 0;
+  //@   signals_only IllegalArgumentException;
+  //@ pure
+  public static CharBuffer allocate(int capacity);
+
+  //@ public normal_behavior
+  //@   requires position() < limit();
+  //@   assignable this.objectState;
+  //@   ensures \result == this;
+  //@   ensures position() == \old(position()) + 1;
+  //@ also public exceptional_behavior
+  //@   requires position() >= limit();
+  //@   assignable \nothing;
+  //@   signals_only BufferOverflowException;
+  public abstract CharBuffer put(char c);
+
+  //@ public normal_behavior
+  //@   requires index >= 0 && index < limit();
+  //@ pure
+  public abstract char get(int index);
+
+  //@ public normal_behavior
+  //@   requires position() < limit();
+  //@   assignable this.objectState;
+  //@   ensures position() == \old(position()) + 1;
+  //@ also public exceptional_behavior
+  //@   requires position() >= limit();
+  //@   signals_only BufferUnderflowException;
+  public abstract char get();
+
+  //@ also public normal_behavior
+  //@   ensures \result >= 0;
+  //@ spec_pure
+  public final int length();
+
+  //@ also public normal_behavior
+  //@   requires index >= 0 && index < length();
+  //@ spec_pure
+  public final char charAt(int index);
+
+  //@ also public normal_behavior
+  //@   assignable this.objectState;
+  //@   ensures limit() == \old(position());
+  //@   ensures position() == 0;
+  //@   ensures \result == this;
+  public final CharBuffer flip();
+
+  //@ also public normal_behavior
+  //@   assignable this.objectState;
+  //@   ensures position() == 0;
+  //@   ensures limit() == capacity();
+  //@   ensures \result == this;
+  public final CharBuffer clear();
+}

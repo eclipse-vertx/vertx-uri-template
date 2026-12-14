@@ -1,0 +1,148 @@
+[ERROR] Tests run: 11, Failures: 5, Errors: 6, Skipped: 0, Time elapsed: 0.044 s <<< FAILURE! -- in formal.regressions.DefectRegressionTest
+[ERROR] formal.regressions.DefectRegressionTest.def004_prefixTruncationByUnicodeCodePoints -- Time elapsed: 0.019 s <<< ERROR!
+java.lang.StringIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4904)
+	at java.base/java.lang.StringUTF16.checkIndex(StringUTF16.java:1650)
+	at java.base/java.lang.StringUTF16.charAt(StringUTF16.java:1551)
+	at java.base/java.lang.String.charAt(String.java:1626)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(UriTemplateImpl.java:667)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encode(UriTemplateImpl.java:79)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encodeValue(UriTemplateImpl.java:74)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.format(UriTemplateImpl.java:250)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.expand(UriTemplateImpl.java:220)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:656)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:646)
+	at formal.regressions.DefectRegressionTest.def004_prefixTruncationByUnicodeCodePoints(DefectRegressionTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def010_nullMembersInListAndMapAreUndefined -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "String.length()" because "s" is null
+	at io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(UriTemplateImpl.java:664)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encode(UriTemplateImpl.java:79)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encodeValue(UriTemplateImpl.java:74)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+	at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.format(UriTemplateImpl.java:257)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.expand(UriTemplateImpl.java:229)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:656)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:646)
+	at formal.regressions.DefectRegressionTest.def010_nullMembersInListAndMapAreUndefined(DefectRegressionTest.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def007_nonExplodedMapWithPctEncodedVarnameNotDoubleEncoded -- Time elapsed: 0.002 s <<< FAILURE!
+org.junit.ComparisonFailure: expected:<?%2[]F_map=k,v> but was:<?%2[52]F_map=k,v>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at formal.regressions.DefectRegressionTest.def007_nonExplodedMapWithPctEncodedVarnameNotDoubleEncoded(DefectRegressionTest.java:89)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def005_unpairedSurrogateDoesNotCrashOrDropAdjacentChars -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.StringIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4904)
+	at java.base/java.lang.StringUTF16.checkIndex(StringUTF16.java:1650)
+	at java.base/java.lang.StringUTF16.charAt(StringUTF16.java:1551)
+	at java.base/java.lang.String.charAt(String.java:1626)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(UriTemplateImpl.java:667)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encode(UriTemplateImpl.java:79)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$SOperator.encodeValue(UriTemplateImpl.java:74)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.format(UriTemplateImpl.java:250)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Operator.expand(UriTemplateImpl.java:220)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:656)
+	at io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(UriTemplateImpl.java:646)
+	at formal.regressions.DefectRegressionTest.def005_unpairedSurrogateDoesNotCrashOrDropAdjacentChars(DefectRegressionTest.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def006_pctEncodedVarnamePreservedAndNoStaleLeak -- Time elapsed: 0 s <<< FAILURE!
+org.junit.ComparisonFailure: expected:<?[%61]=fromPct61&a=fromA> but was:<?[a]=fromPct61&a=fromA>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at formal.regressions.DefectRegressionTest.def006_pctEncodedVarnamePreservedAndNoStaleLeak(DefectRegressionTest.java:80)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def003_emptyExpressionsRejectedAtParseTime -- Time elapsed: 0 s <<< FAILURE!
+java.lang.AssertionError: Expected IllegalArgumentException for empty expression: {}
+	at org.junit.Assert.fail(Assert.java:89)
+	at formal.regressions.DefectRegressionTest.def003_emptyExpressionsRejectedAtParseTime(DefectRegressionTest.java:37)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def002_erratum6937SingleQuoteLiteral -- Time elapsed: 0 s <<< ERROR!
+java.lang.IllegalArgumentException
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseURITemplate(UriTemplateImpl.java:322)
+	at io.vertx.uritemplate.UriTemplate.of(UriTemplate.java:38)
+	at formal.regressions.DefectRegressionTest.def002_erratum6937SingleQuoteLiteral(DefectRegressionTest.java:28)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def001_bmpUcscharAndIprivateLiterals -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.IllegalArgumentException
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseURITemplate(UriTemplateImpl.java:322)
+	at io.vertx.uritemplate.UriTemplate.of(UriTemplate.java:38)
+	at formal.regressions.DefectRegressionTest.def001_bmpUcscharAndIprivateLiterals(DefectRegressionTest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def008_pathStyleExplodedMapEmptyValueOmitsEquals -- Time elapsed: 0.001 s <<< FAILURE!
+org.junit.ComparisonFailure: expected:<;k1[];k2=v2> but was:<;k1[=];k2=v2>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at formal.regressions.DefectRegressionTest.def008_pathStyleExplodedMapEmptyValueOmitsEquals(DefectRegressionTest.java:99)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def009_reservedAndFragmentExplodedMapKeyAllowsPctEncoded -- Time elapsed: 0 s <<< FAILURE!
+org.junit.ComparisonFailure: expected:<%2[]0=%2F> but was:<%2[52]0=%2F>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at formal.regressions.DefectRegressionTest.def009_reservedAndFragmentExplodedMapKeyAllowsPctEncoded(DefectRegressionTest.java:106)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] formal.regressions.DefectRegressionTest.def012_nullTemplateRejectedWithIAE -- Time elapsed: 0 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "String.length()" because "s" is null
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseLiterals(UriTemplateImpl.java:465)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseURITemplate(UriTemplateImpl.java:334)
+	at io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseURITemplate(UriTemplateImpl.java:321)
+	at io.vertx.uritemplate.UriTemplate.of(UriTemplate.java:38)
+	at formal.regressions.DefectRegressionTest.def012_nullTemplateRejectedWithIAE(DefectRegressionTest.java:127)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+
+[ERROR] Failures: 
+[ERROR]   DefectRegressionTest.def003_emptyExpressionsRejectedAtParseTime:37 Expected IllegalArgumentException for empty expression: {}
+[ERROR]   DefectRegressionTest.def006_pctEncodedVarnamePreservedAndNoStaleLeak:80 expected:<?[%61]=fromPct61&a=fromA> but was:<?[a]=fromPct61&a=fromA>
+[ERROR]   DefectRegressionTest.def007_nonExplodedMapWithPctEncodedVarnameNotDoubleEncoded:89 expected:<?%2[]F_map=k,v> but was:<?%2[52]F_map=k,v>
+[ERROR]   DefectRegressionTest.def008_pathStyleExplodedMapEmptyValueOmitsEquals:99 expected:<;k1[];k2=v2> but was:<;k1[=];k2=v2>
+[ERROR]   DefectRegressionTest.def009_reservedAndFragmentExplodedMapKeyAllowsPctEncoded:106 expected:<%2[]0=%2F> but was:<%2[52]0=%2F>
+[ERROR] Errors: 
+[ERROR]   DefectRegressionTest.def001_bmpUcscharAndIprivateLiterals:20 » IllegalArgument
+[ERROR]   DefectRegressionTest.def002_erratum6937SingleQuoteLiteral:28 » IllegalArgument
+[ERROR]   DefectRegressionTest.def004_prefixTruncationByUnicodeCodePoints:47 » StringIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR]   DefectRegressionTest.def005_unpairedSurrogateDoesNotCrashOrDropAdjacentChars:56 » StringIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR]   DefectRegressionTest.def010_nullMembersInListAndMapAreUndefined:118 » NullPointer Cannot invoke "String.length()" because "s" is null
+[ERROR]   DefectRegressionTest.def012_nullTemplateRejectedWithIAE:127 » NullPointer Cannot invoke "String.length()" because "s" is null
+[ERROR] Tests run: 11, Failures: 5, Errors: 6, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project vertx-uri-template-verification: There are test failures.
+[ERROR] 
+[ERROR] See /Users/sam/vertx-uri-template/formal/verification-harness/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

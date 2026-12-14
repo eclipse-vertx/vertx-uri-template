@@ -1,0 +1,28 @@
+package io.vertx.core.json;
+
+import java.util.Iterator;
+import java.util.Map;
+
+//@ non_null_by_default
+public class JsonObject implements Iterable<Map.Entry<String, Object>> {
+
+  //@ public normal_behavior
+  //@   ensures true;
+  //@ pure
+  public JsonObject();
+
+  //@ public normal_behavior
+  //@   ensures \result >= 0;
+  //@ pure
+  public int size();
+
+  //@ public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public Map<String, Object> getMap();
+
+  //@ also public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public Iterator<Map.Entry<String, Object>> iterator();
+}

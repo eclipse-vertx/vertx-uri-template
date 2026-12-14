@@ -1,0 +1,19 @@
+package java.nio.charset;
+
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+
+//@ non_null_by_default
+public abstract class CharsetEncoder {
+
+  //@ public normal_behavior
+  //@   requires in != null && out != null;
+  //@   assignable this.objectState, in.objectState, out.objectState;
+  //@   ensures \result != null;
+  public final CoderResult encode(CharBuffer in, ByteBuffer out, boolean endOfInput);
+
+  //@ public normal_behavior
+  //@   assignable this.objectState;
+  //@   ensures \result == this;
+  public final CharsetEncoder reset();
+}

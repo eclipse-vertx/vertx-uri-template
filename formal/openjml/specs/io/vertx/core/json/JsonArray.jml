@@ -1,0 +1,17 @@
+package io.vertx.core.json;
+
+import java.util.Iterator;
+
+//@ non_null_by_default
+public class JsonArray implements Iterable<Object> {
+
+  //@ public normal_behavior
+  //@   ensures \result >= 0;
+  //@ pure
+  public int size();
+
+  //@ also public normal_behavior
+  //@   ensures \result != null;
+  //@ pure
+  public Iterator<Object> iterator();
+}

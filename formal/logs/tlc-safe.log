@@ -1,0 +1,34 @@
+TLC2 Version 2026.12.13.190036 (rev: 5b5eae3)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 5 and seed -1602736450408317246 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88809] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 25.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/sam/vertx-uri-template/formal/model-checking/UriTemplateConcurrency.tla
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/Naturals.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/Sequences.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/FiniteSets.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/_TLCTrace.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/TLC.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/TLCExt.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tlc-11297593484708849743/Integers.tla (jar:file:/Users/sam/.vertx-formal-tools/tlaplus/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module UriTemplateConcurrency
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module UriTemplateConcurrency
+Starting... (2026-12-14 20:49:06)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-14 20:49:07.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.1E-16
+169 states generated, 48 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-14 20:49:07)
