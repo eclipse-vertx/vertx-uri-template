@@ -1,55 +1,55 @@
 === MUTANT: mut_maxlength_off_by_one (expected=FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:622: verify: The prover cannot establish an assertion (Assignable: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:621:) in method parseMaxLength: this.digit
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:621: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:622:
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:622: verify: The prover cannot establish an assertion (Precondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:353:) in method parseMaxLength
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:353: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:622:
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:350: verify: Precondition conjunct is false: 0 <= pos
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:623: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: int multiply out of range
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:623: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: overflow in int sum
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:629: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:470:) in method parseMaxLength
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:470: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:629:
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:629: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:471:) in method parseMaxLength
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:471: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:629:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:719: verify: The prover cannot establish an assertion (Assignable: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:718:) in method parseMaxLength: this.digit
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:718: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:719:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:719: verify: The prover cannot establish an assertion (Precondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:388:) in method parseMaxLength
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:388: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:719:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:385: verify: Precondition conjunct is false: 0 <= pos
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:726: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:511:) in method parseMaxLength
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:511: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:726:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:720: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: int multiply out of range
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:720: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method parseMaxLength: overflow in int sum
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:726: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:512:) in method parseMaxLength
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:512: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_maxlength_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:726:
 Summary:
   Valid:        0
   Invalid:      1
   Infeasible:   0
 === MUTANT: mut_isdigit_off_by_one (expected=FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_isdigit_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:390: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_isdigit_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:356:) in method isDIGIT
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_isdigit_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:356: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_isdigit_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:390:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_isdigit_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_isdigit_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:391:) in method isDIGIT
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_isdigit_off_by_one/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:391: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_isdigit_off_by_one/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:
 Summary:
   Valid:        0
   Invalid:      1
   Infeasible:   0
 === MUTANT: mut_path_style_always_eq (expected=FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_path_style_always_eq/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:163: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_path_style_always_eq/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:174:) in method join
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_path_style_always_eq/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:174: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_path_style_always_eq/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:163:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_path_style_always_eq/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:169: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_path_style_always_eq/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:189:) in method join
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_path_style_always_eq/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:189: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_path_style_always_eq/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:169:
 Summary:
   Valid:        0
   Invalid:      1
   Infeasible:   0
 === MUTANT: mut_expand_options_wrong_setter (expected=FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_expand_options_wrong_setter/src/io/vertx/uritemplate/ExpandOptions.java:60: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_expand_options_wrong_setter/specs/io/vertx/uritemplate/ExpandOptions.jml:42:) in method setAllowVariableMiss
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_expand_options_wrong_setter/specs/io/vertx/uritemplate/ExpandOptions.jml:42: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_expand_options_wrong_setter/src/io/vertx/uritemplate/ExpandOptions.java:60:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_expand_options_wrong_setter/src/io/vertx/uritemplate/ExpandOptions.java:60: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_expand_options_wrong_setter/specs/io/vertx/uritemplate/ExpandOptions.jml:43:) in method setAllowVariableMiss
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_expand_options_wrong_setter/specs/io/vertx/uritemplate/ExpandOptions.jml:43: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_expand_options_wrong_setter/src/io/vertx/uritemplate/ExpandOptions.java:60:
 Summary:
   Valid:        0
   Invalid:      1
   Infeasible:   0
 === MUTANT: mut_spec_contradictory_reachability (expected=INFEASIBLE_OR_FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_spec_contradictory_reachability/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:389: verify: Invariants+Preconditions appear to be contradictory in method io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char)
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_spec_contradictory_reachability/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:464: verify: Invariants+Preconditions appear to be contradictory in method io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char)
 Summary:
   Valid:        0
   Invalid:      0
   Infeasible:   1
 === MUTANT: mut_spec_false_postcondition (expected=FAIL, exit=6) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_spec_false_postcondition/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:390: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_spec_false_postcondition/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:356:) in method isDIGIT
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_spec_false_postcondition/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:356: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut_spec_false_postcondition/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:390:
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_spec_false_postcondition/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:465: verify: The prover cannot establish an assertion (Postcondition: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_spec_false_postcondition/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:391:) in method isDIGIT
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_spec_false_postcondition/specs/io/vertx/uritemplate/impl/UriTemplateImpl.jml:391: verify: Associated declaration: /var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut_spec_false_postcondition/src/io/vertx/uritemplate/impl/UriTemplateImpl.java:465:
 Summary:
   Valid:        0
   Invalid:      1
   Infeasible:   0
 === DAFNY MUTANT: mut_dafny_maxlength_off_by_one (expected=FAIL, exit=4) ===
-/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.61v7t2Vb3W/mut.dfy(153,25): Error: this invariant could not be proved to be maintained by the loop
+/var/folders/pb/z7731n0j39v46vkmr0_qm_nc0000gn/T/tmp.QYhdT23722/mut.dfy(153,25): Error: this invariant could not be proved to be maintained by the loop
  Related message: loop invariant violation
     |
 153 |         invariant 0 <= i <= 3

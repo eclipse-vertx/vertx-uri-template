@@ -1,0 +1,277 @@
+=== target/classes/io/vertx/uritemplate/ExpandOptions.class ===
+Compiled from "ExpandOptions.java"
+public class io.vertx.uritemplate.ExpandOptions {
+  public static final boolean DEFAULT_ALLOW_VARIABLE_MISS;
+  private boolean allowVariableMiss;
+  public io.vertx.uritemplate.ExpandOptions();
+  public io.vertx.uritemplate.ExpandOptions(io.vertx.core.json.JsonObject);
+  public io.vertx.uritemplate.ExpandOptions(io.vertx.uritemplate.ExpandOptions);
+  public boolean getAllowVariableMiss();
+  public io.vertx.uritemplate.ExpandOptions setAllowVariableMiss(boolean);
+  public io.vertx.core.json.JsonObject toJson();
+}
+=== target/classes/io/vertx/uritemplate/ExpandOptionsConverter.class ===
+Compiled from "ExpandOptionsConverter.java"
+public class io.vertx.uritemplate.ExpandOptionsConverter {
+  public io.vertx.uritemplate.ExpandOptionsConverter();
+  static void fromJson(java.lang.Iterable<java.util.Map$Entry<java.lang.String, java.lang.Object>>, io.vertx.uritemplate.ExpandOptions);
+  static void toJson(io.vertx.uritemplate.ExpandOptions, io.vertx.core.json.JsonObject);
+  static void toJson(io.vertx.uritemplate.ExpandOptions, java.util.Map<java.lang.String, java.lang.Object>);
+}
+=== target/classes/io/vertx/uritemplate/UriTemplate.class ===
+Compiled from "UriTemplate.java"
+public interface io.vertx.uritemplate.UriTemplate {
+  public static io.vertx.uritemplate.UriTemplate of(java.lang.String);
+  public abstract java.lang.String expandToString(io.vertx.uritemplate.Variables);
+  public abstract java.lang.String expandToString(io.vertx.uritemplate.Variables, io.vertx.uritemplate.ExpandOptions);
+}
+=== target/classes/io/vertx/uritemplate/Variables.class ===
+Compiled from "Variables.java"
+public interface io.vertx.uritemplate.Variables {
+  public static io.vertx.uritemplate.Variables variables();
+  public static io.vertx.uritemplate.Variables variables(io.vertx.core.json.JsonObject);
+  public abstract io.vertx.uritemplate.Variables set(java.lang.String, java.lang.String);
+  public abstract io.vertx.uritemplate.Variables set(java.lang.String, java.util.List<java.lang.String>);
+  public abstract io.vertx.uritemplate.Variables set(java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public default io.vertx.uritemplate.Variables setAll(io.vertx.core.json.JsonObject);
+  public abstract io.vertx.uritemplate.Variables addAll(io.vertx.core.json.JsonObject);
+  public abstract io.vertx.uritemplate.Variables clear();
+  public abstract java.util.Set<java.lang.String> names();
+  public abstract java.lang.Object get(java.lang.String);
+  public abstract java.lang.String getSingle(java.lang.String);
+  public abstract java.util.List<java.lang.String> getList(java.lang.String);
+  public abstract java.util.Map<java.lang.String, java.lang.String> getMap(java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Cat1.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 extends io.vertx.uritemplate.impl.UriTemplateImpl$SOperator {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Cat1(io.vertx.uritemplate.impl.UriTemplateImpl$CharSet, java.lang.String, java.lang.String, char...);
+  java.lang.String join(boolean, java.lang.String, java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Cat2.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$Cat2 extends io.vertx.uritemplate.impl.UriTemplateImpl$SOperator {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Cat2(io.vertx.uritemplate.impl.UriTemplateImpl$CharSet, java.lang.String, java.lang.String, char...);
+  java.lang.String join(boolean, java.lang.String, java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$CharSet.class ===
+Compiled from "UriTemplateImpl.java"
+interface io.vertx.uritemplate.impl.UriTemplateImpl$CharSet {
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$CharSet UNRESERVED;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$CharSet LITERALS;
+  static {};
+  public abstract boolean contains(char);
+  private static boolean lambda$1(char);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Expression.class ===
+Compiled from "UriTemplateImpl.java"
+public final class io.vertx.uritemplate.impl.UriTemplateImpl$Expression extends io.vertx.uritemplate.impl.UriTemplateImpl$Term {
+  private final io.vertx.uritemplate.impl.UriTemplateImpl$Operator operator;
+  private final java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Varspec> value;
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Expression(io.vertx.uritemplate.impl.UriTemplateImpl$Operator);
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Expression(io.vertx.uritemplate.impl.UriTemplateImpl$Operator, java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Varspec>);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$FormStyleQueryContinuation.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$FormStyleQueryContinuation extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat2 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$FormStyleQueryContinuation();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$FormStyleQueryExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$FormStyleQueryExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat2 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$FormStyleQueryExpansion();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$FragmentExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$FragmentExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$FragmentExpansion();
+  java.lang.String encodeName(java.lang.String);
+  java.lang.String encodeValue(java.lang.String);
+  private static boolean lambda$0(char);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Future.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$Future extends io.vertx.uritemplate.impl.UriTemplateImpl$SOperator {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Future();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$LabelExpansionWithDotPrefix.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$LabelExpansionWithDotPrefix extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$LabelExpansionWithDotPrefix();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Literals.class ===
+Compiled from "UriTemplateImpl.java"
+public final class io.vertx.uritemplate.impl.UriTemplateImpl$Literals extends io.vertx.uritemplate.impl.UriTemplateImpl$Term {
+  private final java.lang.String value;
+  private io.vertx.uritemplate.impl.UriTemplateImpl$Literals(java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Operator.class ===
+Compiled from "UriTemplateImpl.java"
+public final class io.vertx.uritemplate.impl.UriTemplateImpl$Operator extends java.lang.Enum<io.vertx.uritemplate.impl.UriTemplateImpl$Operator> {
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator SIMPLE_STRING_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator RESERVED_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator LABEL_EXPANSION_WITH_DOT_PREFIX;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator PATH_SEGMENT_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator PATH_STYLE_PARAMETER_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator FORM_STYLE_QUERY_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator FORM_STYLE_QUERY_CONTINUATION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator FRAGMENT_EXPANSION;
+  public static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator FUTURE;
+  private final io.vertx.uritemplate.impl.UriTemplateImpl$SOperator so;
+  private static final io.vertx.uritemplate.impl.UriTemplateImpl$Operator[] ENUM$VALUES;
+  static {};
+  private io.vertx.uritemplate.impl.UriTemplateImpl$Operator(java.lang.String, int, io.vertx.uritemplate.impl.UriTemplateImpl$SOperator);
+  void expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Varspec>, io.vertx.uritemplate.Variables, boolean, java.lang.StringBuilder);
+  java.lang.String format(io.vertx.uritemplate.impl.UriTemplateImpl$Varspec, java.lang.String);
+  java.util.List<java.lang.String> format(io.vertx.uritemplate.impl.UriTemplateImpl$Varspec, java.util.List<java.lang.String>);
+  java.util.List<java.lang.String> format(io.vertx.uritemplate.impl.UriTemplateImpl$Varspec, java.util.Map<java.lang.String, java.lang.String>);
+  java.lang.String format(java.util.List<java.lang.String>);
+  public static io.vertx.uritemplate.impl.UriTemplateImpl$Operator[] values();
+  public static io.vertx.uritemplate.impl.UriTemplateImpl$Operator valueOf(java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Parser.class ===
+Compiled from "UriTemplateImpl.java"
+public class io.vertx.uritemplate.impl.UriTemplateImpl$Parser {
+  private io.vertx.uritemplate.impl.UriTemplateImpl template;
+  private java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Term> parsedTerms;
+  private java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Varspec> expressionVarspecs;
+  private int digit;
+  private char pctEncoded;
+  private char pctEncodedSurrogate;
+  public java.lang.StringBuilder literals;
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Varspec varspec;
+  private java.lang.StringBuilder sb;
+  private boolean exploded;
+  private int maxLength;
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Parser();
+  public io.vertx.uritemplate.impl.UriTemplateImpl parseURITemplate(java.lang.String);
+  public int parseURITemplate(java.lang.String, int);
+  public int parseExpression(java.lang.String, int);
+  private static boolean isALPHA(char);
+  public int parseDIGIT(java.lang.String, int);
+  private static boolean isDIGIT(char);
+  static boolean isHEXDIG(char);
+  private int parsePctEncoded(java.lang.String, int);
+  private static boolean isUnreserved(char);
+  private static boolean isReserved(char);
+  private static boolean isGenDelims(char);
+  private static boolean isSubDelims(char);
+  private static boolean isIprivate(int);
+  private static boolean isUcschar(int);
+  public int parseLiterals(java.lang.String, int);
+  private static boolean isOperator(char);
+  private static boolean isOpLevel2(char);
+  private static boolean isOpLevel3(char);
+  private static boolean isOpReserve(char);
+  public int parseVariableList(java.lang.String, int);
+  public int parseVarspec(java.lang.String, int);
+  public int parseVarname(java.lang.String, int);
+  private int parseVarchar(java.lang.String, int);
+  public int parseModifierLevel4(java.lang.String, int);
+  public int parsePrefixModifier(java.lang.String, int);
+  public int parseMaxLength(java.lang.String, int);
+  private static boolean isExplode(char);
+  static boolean access$0(char);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$PathSegmentExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$PathSegmentExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$PathSegmentExpansion();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$PathStyleParameterExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$PathStyleParameterExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat2 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$PathStyleParameterExpansion();
+  java.lang.String join(boolean, java.lang.String, java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$PctEncoder.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$PctEncoder {
+  private final java.nio.charset.CharsetEncoder encoder;
+  private final java.nio.ByteBuffer byteBuffer;
+  private final java.nio.CharBuffer charBuffer;
+  private io.vertx.uritemplate.impl.UriTemplateImpl$PctEncoder();
+  void encodeChar(char, java.lang.StringBuilder);
+  void encodeChars(char, char, java.lang.StringBuilder);
+  private void encode(java.lang.StringBuilder);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$ReservedExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$ReservedExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$ReservedExpansion();
+  java.lang.String encodeName(java.lang.String);
+  java.lang.String encodeValue(java.lang.String);
+  private static boolean lambda$0(char);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$SOperator.class ===
+Compiled from "UriTemplateImpl.java"
+public abstract class io.vertx.uritemplate.impl.UriTemplateImpl$SOperator {
+  private final io.vertx.uritemplate.impl.UriTemplateImpl$CharSet allowedSet;
+  private final java.lang.String prefix;
+  private final java.lang.String delimiter;
+  final char[] chars;
+  io.vertx.uritemplate.impl.UriTemplateImpl$SOperator(io.vertx.uritemplate.impl.UriTemplateImpl$CharSet, java.lang.String, java.lang.String, char...);
+  java.lang.String join(boolean, java.lang.String, java.lang.String);
+  java.lang.String encodeName(java.lang.String);
+  java.lang.String encodeValue(java.lang.String);
+  java.lang.String encode(java.lang.String, boolean);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$SimpleStringExpansion.class ===
+Compiled from "UriTemplateImpl.java"
+class io.vertx.uritemplate.impl.UriTemplateImpl$SimpleStringExpansion extends io.vertx.uritemplate.impl.UriTemplateImpl$Cat1 {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$SimpleStringExpansion();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Term.class ===
+Compiled from "UriTemplateImpl.java"
+public abstract class io.vertx.uritemplate.impl.UriTemplateImpl$Term {
+  public io.vertx.uritemplate.impl.UriTemplateImpl$Term();
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl$Varspec.class ===
+Compiled from "UriTemplateImpl.java"
+public final class io.vertx.uritemplate.impl.UriTemplateImpl$Varspec {
+  public final java.lang.String varname;
+  public final java.lang.String decoded;
+  public final int maxLength;
+  public final boolean exploded;
+  private io.vertx.uritemplate.impl.UriTemplateImpl$Varspec(java.lang.String, java.lang.String, int, boolean);
+}
+=== target/classes/io/vertx/uritemplate/impl/UriTemplateImpl.class ===
+Compiled from "UriTemplateImpl.java"
+public class io.vertx.uritemplate.impl.UriTemplateImpl implements io.vertx.uritemplate.UriTemplate {
+  private static final io.netty.util.collection.CharObjectMap<io.vertx.uritemplate.impl.UriTemplateImpl$Operator> mapping;
+  private final java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Term> terms;
+  private static final java.lang.ThreadLocal<io.vertx.uritemplate.impl.UriTemplateImpl$PctEncoder> PCT_ENCODER;
+  static {};
+  public io.vertx.uritemplate.impl.UriTemplateImpl();
+  public io.vertx.uritemplate.impl.UriTemplateImpl(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl$Term>);
+  private static java.lang.String truncateCodePoints(java.lang.String, int);
+  public java.lang.String expandToString(io.vertx.uritemplate.Variables, io.vertx.uritemplate.ExpandOptions);
+  public java.lang.String expandToString(io.vertx.uritemplate.Variables);
+  private java.lang.String expandToString(io.vertx.uritemplate.Variables, boolean);
+  private static void encodeString(java.lang.String, io.vertx.uritemplate.impl.UriTemplateImpl$CharSet, boolean, java.lang.StringBuilder);
+  private static void encodeChar(char, io.vertx.uritemplate.impl.UriTemplateImpl$CharSet, java.lang.StringBuilder);
+  private static void pctEncode(java.lang.String, java.lang.StringBuilder);
+  private static void pctEncode(byte, java.lang.StringBuilder);
+  private static io.vertx.uritemplate.impl.UriTemplateImpl$PctEncoder lambda$0();
+}
+=== target/classes/io/vertx/uritemplate/impl/VariablesImpl.class ===
+Compiled from "VariablesImpl.java"
+public class io.vertx.uritemplate.impl.VariablesImpl implements io.vertx.uritemplate.Variables {
+  private final java.util.Map<java.lang.String, java.lang.Object> variables;
+  public io.vertx.uritemplate.impl.VariablesImpl();
+  private static java.lang.String toString(java.lang.Object);
+  public io.vertx.uritemplate.Variables set(java.lang.String, java.lang.String);
+  public io.vertx.uritemplate.Variables set(java.lang.String, java.util.List<java.lang.String>);
+  public io.vertx.uritemplate.Variables set(java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public io.vertx.uritemplate.Variables addAll(io.vertx.core.json.JsonObject);
+  public io.vertx.uritemplate.Variables clear();
+  public java.lang.Object get(java.lang.String);
+  public java.util.Set<java.lang.String> names();
+  public java.lang.String getSingle(java.lang.String);
+  public java.util.List<java.lang.String> getList(java.lang.String);
+  public java.util.Map<java.lang.String, java.lang.String> getMap(java.lang.String);
+}
+=== target/classes/io/vertx/uritemplate/package-info.class ===
+Compiled from "package-info.java"
+interface io.vertx.uritemplate.package-info {
+}

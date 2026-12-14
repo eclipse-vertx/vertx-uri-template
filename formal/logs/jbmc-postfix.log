@@ -1,0 +1,45 @@
+=== checkExpandOptions ===
+io/vertx/uritemplate/ExpandOptions.java function java::io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss:()Z
+[java::io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss:()Z.null-pointer-exception.1] line 46 Null pointer check: SUCCESS
+
+io/vertx/uritemplate/ExpandOptions.java function java::io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss:(Z)Lio/vertx/uritemplate/ExpandOptions;
+[java::io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss:(Z)Lio/vertx/uritemplate/ExpandOptions;.null-pointer-exception.1] line 59 Null pointer check: SUCCESS
+
+** 0 of 28 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+=== checkParseDigitSymbolic ===
+
+io/vertx/uritemplate/impl/UriTemplateImpl.java function java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseDIGIT:(Ljava/lang/String;I)I
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseDIGIT:(Ljava/lang/String;I)I.null-pointer-exception.1] line 457 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseDIGIT:(Ljava/lang/String;I)I.null-pointer-exception.2] line 457 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseDIGIT:(Ljava/lang/String;I)I.null-pointer-exception.3] line 458 Null pointer check: SUCCESS
+
+** 0 of 25 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+=== checkParseMaxLengthSymbolic ===
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseMaxLength:(Ljava/lang/String;I)I.null-pointer-exception.3] line 717 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseMaxLength:(Ljava/lang/String;I)I.null-pointer-exception.4] line 719 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseMaxLength:(Ljava/lang/String;I)I.null-pointer-exception.5] line 720 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseMaxLength:(Ljava/lang/String;I)I.null-pointer-exception.6] line 720 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parseMaxLength:(Ljava/lang/String;I)I.null-pointer-exception.7] line 720 Null pointer check: SUCCESS
+
+** 0 of 29 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+=== checkParseModifierSymbolic ===
+
+io/vertx/uritemplate/impl/UriTemplateImpl.java function java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parsePrefixModifier:(Ljava/lang/String;I)I
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parsePrefixModifier:(Ljava/lang/String;I)I.null-pointer-exception.1] line 701 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parsePrefixModifier:(Ljava/lang/String;I)I.null-pointer-exception.2] line 701 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Parser.parsePrefixModifier:(Ljava/lang/String;I)I.null-pointer-exception.3] line 702 Null pointer check: SUCCESS
+
+** 0 of 38 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+=== checkVariableListNonEmpty ===
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Varspec.<init>:(Ljava/lang/String;Ljava/lang/String;IZ)V.null-pointer-exception.1] line 369 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Varspec.<init>:(Ljava/lang/String;Ljava/lang/String;IZ)V.null-pointer-exception.2] line 370 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Varspec.<init>:(Ljava/lang/String;Ljava/lang/String;IZ)V.null-pointer-exception.3] line 371 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Varspec.<init>:(Ljava/lang/String;Ljava/lang/String;IZ)V.null-pointer-exception.4] line 372 Null pointer check: SUCCESS
+[java::io.vertx.uritemplate.impl.UriTemplateImpl$Varspec.<init>:(Ljava/lang/String;Ljava/lang/String;IZ)V.null-pointer-exception.5] line 373 Null pointer check: SUCCESS
+
+** 0 of 128 failed (1 iterations)
+VERIFICATION SUCCESSFUL

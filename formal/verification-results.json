@@ -1,0 +1,1346 @@
+{
+  "repository": "https://github.com/eclipse-vertx/vertx-uri-template",
+  "baseline_commit": "6d6aee13e287777b62d62462bda90ae5df62ebe5",
+  "audit_branch": "formal-verification-audit",
+  "tools": {
+    "openjml": "21.0.30",
+    "z3": "4.16.0",
+    "cvc5": "1.3.2",
+    "jbmc": "6.11.0 (linux/arm64 Docker)",
+    "lean": "4.36.0",
+    "dafny": "4.11.0",
+    "tlaplus": "1.8.0",
+    "jqwik": "1.9.2",
+    "jazzer": "0.24.0",
+    "pitest": "1.20.4",
+    "jcstress": "0.16"
+  },
+  "metrics_separated": {
+    "production_method_specification_coverage": {
+      "specified": 117,
+      "total_in_scope_methods": 117,
+      "pct": 100.0
+    },
+    "production_method_proof_coverage_openjml_z3": {
+      "proven_no_warnings": 78,
+      "with_warnings_or_error": 27,
+      "infeasible": 1,
+      "timeout": 11,
+      "total": 117,
+      "pct": 66.67
+    },
+    "production_method_cross_check_cvc5": {
+      "targeted": 26,
+      "valid_no_warnings": 26,
+      "invalid": 0,
+      "timeout": 0
+    },
+    "proof_obligation_discharge_rate_openjml_z3": {
+      "note": "Reported directly from OpenJML ESC Summary counts on final Z3 run",
+      "valid_po": 78,
+      "invalid_po": 26,
+      "infeasible_po": 1,
+      "timeout_po": 11
+    },
+    "rfc_requirement_coverage": {
+      "total_requirements": 36,
+      "by_post_fix_status": {
+        "MODEL_ONLY_VERIFIED": 7,
+        "TESTED_ONLY": 24,
+        "BOUNDED_VERIFIED": 4,
+        "PROVEN": 1
+      }
+    },
+    "jacoco_coverage_io_vertx_uritemplate_only": {
+      "baseline": {
+        "instruction": {
+          "covered": 2043,
+          "total": 2274,
+          "pct": 89.84
+        },
+        "branch": {
+          "covered": 307,
+          "total": 416,
+          "pct": 73.8
+        },
+        "line": {
+          "covered": 367,
+          "total": 399,
+          "pct": 91.98
+        },
+        "method": {
+          "covered": 94,
+          "total": 108,
+          "pct": 87.04
+        }
+      },
+      "post_fix": {
+        "instruction": {
+          "covered": 2423,
+          "total": 2693,
+          "pct": 89.97
+        },
+        "branch": {
+          "covered": 409,
+          "total": 522,
+          "pct": 78.35
+        },
+        "line": {
+          "covered": 454,
+          "total": 513,
+          "pct": 88.5
+        },
+        "method": {
+          "covered": 95,
+          "total": 110,
+          "pct": 86.36
+        }
+      }
+    },
+    "mutation_testing_pit": {
+      "baseline": {
+        "generated": 416,
+        "killed": 270,
+        "no_coverage": 106,
+        "line_coverage_pct": 77,
+        "mutation_score_pct": 65,
+        "test_strength_pct": 87
+      },
+      "post_fix": {
+        "generated": 510,
+        "killed": 388,
+        "no_coverage": 61,
+        "line_coverage_pct": 88,
+        "mutation_score_pct": 76,
+        "test_strength_pct": 86
+      }
+    },
+    "differential_and_fuzz_testing": {
+      "baseline_differential_cases": 1280434,
+      "baseline_counterexample_buckets": 14,
+      "postfix_differential_cases": 1280434,
+      "postfix_counterexample_buckets": 2,
+      "postfix_counterexample_note": "Both remaining buckets stem solely from documented AMB-04 (empty Map under allowVariableMiss=false)",
+      "postfix_jqwik_tries": 20050,
+      "postfix_jqwik_failures": 0,
+      "postfix_jazzer_runs": 988212,
+      "postfix_jazzer_findings": 0
+    },
+    "model_checking_and_concurrency": {
+      "jbmc_post_fix": "5/5 Netty-clinit-free bytecode harnesses VERIFICATION SUCCESSFUL (0 failures); 2 clinit-dependent checks UNSUPPORTED due to Netty CharObjectHashMap.<clinit>",
+      "lean4_model": "EXITED 0, 0 sorry, 0 errors",
+      "dafny_model": "11 verified, 0 errors",
+      "tlc_baseline": "COUNTEREXAMPLE_FOUND (AstAlwaysFullyVisible)",
+      "tlc_postfix_safe": "169 states generated, 48 distinct, 0 errors",
+      "jcstress_sanity_postfix": "42 planned, 42 passed, 0 failed"
+    },
+    "proof_mutations": {
+      "total_mutants": 7,
+      "caught": 7
+    },
+    "trusted_computing_base": [
+      "OpenJML 21.0.30, Z3 4.16.0, CVC5 1.3.2, JBMC 6.11.0, Lean 4.36.0, Dafny 4.11.0, TLC 1.8.0",
+      "JDK 25 / JDK 11 standard library implementations and external OpenJML contracts for String, StringBuilder, Charset, CharsetEncoder, CharsetDecoder, CharBuffer, ByteBuffer, ThreadLocal, Collections",
+      "Netty CharObjectMap / CharObjectHashMap external JML contracts",
+      "Vert.x Core JsonObject / JsonArray external JML contracts",
+      "OS/JVM thread scheduler and garbage collector"
+    ]
+  },
+  "defects_discovered": [
+    "DEF-001",
+    "DEF-002",
+    "DEF-003",
+    "DEF-004",
+    "DEF-005",
+    "DEF-006",
+    "DEF-007",
+    "DEF-008",
+    "DEF-009",
+    "DEF-010",
+    "DEF-011",
+    "DEF-012"
+  ],
+  "method_inventory": [
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.ExpandOptions()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.core.json.JsonObject)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.ExpandOptions(io.vertx.uritemplate.ExpandOptions)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.getAllowVariableMiss()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.setAllowVariableMiss(boolean)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptions.toJson()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptionsConverter.ExpandOptionsConverter()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptionsConverter.fromJson(Iterable<java.util.Map.Entry<String,Object>>,io.vertx.uritemplate.ExpandOptions)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,io.vertx.core.json.JsonObject)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.ExpandOptionsConverter.toJson(io.vertx.uritemplate.ExpandOptions,java.util.Map<String,Object>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.UriTemplate.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.UriTemplate.of(@Nullable String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.addAll(io.vertx.core.json.JsonObject)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.clear()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.get(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.getList(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.getMap(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.getSingle(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.names()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.set(String,@Nullable String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.set(String,java.util.@Nullable List<String>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.set(String,java.util.@Nullable Map<String,String>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.setAll(io.vertx.core.json.JsonObject)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.variables()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.Variables.variables(io.vertx.core.json.JsonObject)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.VariablesImpl()",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.addAll(io.vertx.core.json.JsonObject)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.clear()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.get(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.getList(String)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.getMap(String)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.getSingle(String)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.names()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.set(String,@Nullable String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable List<String>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.set(String,java.util.@Nullable Map<String,String>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.VariablesImpl.toString(@Nullable Object)",
+      "z3_esc": "INFEASIBLE",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "UNKNOWN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.UriTemplateImpl(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Term>)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.Cat1(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Cat1.join(boolean,String,String)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.Cat2(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Cat2.join(boolean,String,String)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.contains(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.CharSet.<clinit>()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.encodeChar(char,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,StringBuilder)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.encodeString(String,io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,boolean,StringBuilder)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,io.vertx.uritemplate.ExpandOptions)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.expandToString(io.vertx.uritemplate.Variables,boolean)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression(io.vertx.uritemplate.impl.UriTemplateImpl.Operator)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Expression.Expression(io.vertx.uritemplate.impl.UriTemplateImpl.Operator,java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryContinuation.FormStyleQueryContinuation()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.FormStyleQueryExpansion.FormStyleQueryExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.FragmentExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeName(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.FragmentExpansion.encodeValue(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Future.Future()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.LabelExpansionWithDotPrefix.LabelExpansionWithDotPrefix()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Literals.Literals(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.Operator(io.vertx.uritemplate.impl.UriTemplateImpl.SOperator)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.expand(java.util.List<io.vertx.uritemplate.impl.UriTemplateImpl.Varspec>,io.vertx.uritemplate.Variables,boolean,StringBuilder)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.List<String>)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(io.vertx.uritemplate.impl.UriTemplateImpl.Varspec,java.util.Map<String,String>)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Operator.format(java.util.List<String>)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.Parser()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isALPHA(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isDIGIT(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isExplode(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isGenDelims(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isHEXDIG(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isIprivate(int)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOperator(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel2(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpLevel3(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isOpReserve(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isReserved(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isSubDelims(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUcschar(int)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.isUnreserved(char)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseDIGIT(String,int)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseExpression(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseLiterals(String,int)",
+      "z3_esc": "ERROR",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseMaxLength(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseModifierLevel4(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePctEncoded(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parsePrefixModifier(String,int)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "no warnings",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate(@Nullable String)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseURITemplate(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarchar(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVariableList(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarname(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Parser.parseVarspec(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PathSegmentExpansion.PathSegmentExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.PathStyleParameterExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PathStyleParameterExpansion.join(boolean,String,String)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(String,StringBuilder)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.pctEncode(byte,StringBuilder)",
+      "z3_esc": "TIMEOUT",
+      "cvc5_esc": "no warnings",
+      "status": "TIMEOUT",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.PctEncoder()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encode(StringBuilder)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChar(char,StringBuilder)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.PctEncoder.encodeChars(char,char,StringBuilder)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.ReservedExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "no warnings",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.encodeName(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.ReservedExpansion.encodeValue(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SimpleStringExpansion.SimpleStringExpansion()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.SOperator(io.vertx.uritemplate.impl.UriTemplateImpl.CharSet,String,String,char...)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encode(String,boolean)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeName(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.encodeValue(String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.SOperator.join(boolean,String,String)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Term.Term()",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.truncateCodePoints(String,int)",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.Varspec.Varspec(String,String,int,boolean)",
+      "z3_esc": "no warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "PROVEN",
+      "has_jml_spec": true
+    },
+    {
+      "signature": "io.vertx.uritemplate.impl.UriTemplateImpl.<clinit>()",
+      "z3_esc": "with warnings",
+      "cvc5_esc": "NOT_ATTEMPTED",
+      "status": "TESTED_ONLY",
+      "has_jml_spec": true
+    }
+  ],
+  "requirements": [
+    {
+      "req_id": "REQ-GRAM-01",
+      "standard_section": "RFC 6570 \u00a72",
+      "formal_predicate": "complete_consumption(s) /\\ (s == \"\" => valid)",
+      "applicable_methods": "UriTemplate.of,Parser.parseURITemplate",
+      "assumptions": "finite String",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Lean parseTemplate_accepts_empty; Dafny ParseURITemplate; UriTemplate.of no warnings in Z3/CVC5; DifferentialAudit (parseURITemplate(s,0) loop had Z3 warnings)"
+    },
+    {
+      "req_id": "REQ-GRAM-02",
+      "standard_section": "RFC 6570 \u00a72.1 & Erratum 6937",
+      "formal_predicate": "forall cp in literals: isLiteralCp(cp) \\/ isPctEncoded",
+      "applicable_methods": "Parser.parseLiterals",
+      "assumptions": "Unicode scalar values",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-001, DEF-002. Post-fix: Lean parseLiteralsStep, DifferentialAudit + jqwik + DefectRegressionTest (OpenJML Z3 parseLiterals ERROR/timeout on loop)"
+    },
+    {
+      "req_id": "REQ-GRAM-03",
+      "standard_section": "RFC 6570 \u00a71.5",
+      "formal_predicate": "pct-encoded = '%' HEXDIG HEXDIG (case-insensitive)",
+      "applicable_methods": "Parser.isHEXDIG,Parser.parsePctEncoded",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "BOUNDED_VERIFIED",
+      "evidence": "Baseline: DEF-006. Post-fix: isHEXDIG PROVEN (Z3 & CVC5); parsePctEncoded loop had Z3 warnings; DifferentialAudit + DefectRegressionTest pass"
+    },
+    {
+      "req_id": "REQ-GRAM-04",
+      "standard_section": "RFC 6570 \u00a72.2",
+      "formal_predicate": "expression = '{' [op] variable-list '}' (nonempty, non-nested)",
+      "applicable_methods": "Parser.parseExpression,Parser.parseVariableList",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Baseline: DEF-003. Post-fix: Lean parseTemplate_rejects_empty_expr; Jazzer 988k + jqwik 20k + DifferentialAudit 1.28M pass (Z3 parseExpression had warnings)"
+    },
+    {
+      "req_id": "REQ-GRAM-05",
+      "standard_section": "RFC 6570 \u00a72.2",
+      "formal_predicate": "op in {+,#,.,/,;,?,&,=,,,!,@,|}",
+      "applicable_methods": "Parser.isOperator",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "PROVEN",
+      "evidence": "OpenJML ESC (Z3 & CVC5) PROVEN with 0 warnings; Lean parseOpCp"
+    },
+    {
+      "req_id": "REQ-GRAM-06",
+      "standard_section": "RFC 6570 \u00a72.2 & \u00a73",
+      "formal_predicate": "op in op-reserve => reject IAE",
+      "applicable_methods": "Parser.parseURITemplate,Operator.FUTURE",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: {=a} rejected, {=} accepted as empty expr. Post-fix: TCK + DifferentialAudit + Future.<init> PROVEN (Z3)"
+    },
+    {
+      "req_id": "REQ-GRAM-07",
+      "standard_section": "RFC 6570 \u00a72.3",
+      "formal_predicate": "variable-list = varspec *(',' varspec), |varspecs| >= 1",
+      "applicable_methods": "Parser.parseVariableList",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "BOUNDED_VERIFIED",
+      "evidence": "Baseline: DEF-003. Post-fix: JBMC checkVariableListNonEmpty (0/128 failed) + DifferentialAudit + DefectRegressionTest (Z3 parseVariableList had warnings)"
+    },
+    {
+      "req_id": "REQ-GRAM-08",
+      "standard_section": "RFC 6570 \u00a72.3",
+      "formal_predicate": "varspec = varname [modifier-level4]",
+      "applicable_methods": "Parser.parseVarspec",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-006. Post-fix: DifferentialAudit + jqwik + Varspec.<init> PROVEN (Z3) (Z3 parseVarspec had warnings)"
+    },
+    {
+      "req_id": "REQ-GRAM-09",
+      "standard_section": "RFC 6570 \u00a72.3",
+      "formal_predicate": "varname = varchar *(['.'] varchar)",
+      "applicable_methods": "Parser.parseVarname",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-006, trailing dot sb leak. Post-fix: DifferentialAudit + UriTemplateTest + DefectRegressionTest (Z3 parseVarname had warnings)"
+    },
+    {
+      "req_id": "REQ-GRAM-10",
+      "standard_section": "RFC 6570 \u00a72.4",
+      "formal_predicate": "prefix = ':' 1..9999 \\/ explode = '*'",
+      "applicable_methods": "Parser.parseModifierLevel4,parsePrefixModifier,parseMaxLength",
+      "assumptions": "none",
+      "baseline_status": "BOUNDED_VERIFIED",
+      "post_fix_status": "BOUNDED_VERIFIED",
+      "evidence": "JBMC checkParseMaxLengthSymbolic (0/29) & checkParseModifierSymbolic (0/38); Dafny ParseMaxLength; CVC5 parseDIGIT & parsePrefixModifier PROVEN"
+    },
+    {
+      "req_id": "REQ-GRAM-11",
+      "standard_section": "Vert.x UriTemplate.of",
+      "formal_predicate": "invalid_input \\/ null => IllegalArgumentException",
+      "applicable_methods": "UriTemplate.of,Parser.parseURITemplate",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-003 ({}), DEF-012 (of(null) NPE). Post-fix: UriTemplate.of PROVEN (Z3/CVC5) modulo callee parseURITemplate Z3 timeout; DefectRegressionTest + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-ENC-01",
+      "standard_section": "RFC 6570 \u00a73.1",
+      "formal_predicate": "literal allowed => copy; else UTF-8 pct-encode",
+      "applicable_methods": "Parser.parseLiterals,UriTemplateImpl.pctEncode",
+      "assumptions": "UTF-8",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-001. Post-fix: pctEncode(byte, StringBuilder) PROVEN (CVC5); DifferentialAudit + TCK + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-ENC-02",
+      "standard_section": "RFC 6570 \u00a72.3",
+      "formal_predicate": "varname pct-triplets preserved verbatim (not decoded)",
+      "applicable_methods": "Parser.parseVarname,Operator.format",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Baseline: DEF-006, DEF-007. Post-fix: Lean pct_varname_preserved_in_query; DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-ENC-03",
+      "standard_section": "RFC 6570 \u00a73.2.1",
+      "formal_predicate": "op in {+,#} => allow (U+R+pct)",
+      "applicable_methods": "ReservedExpansion,FragmentExpansion,encodeString",
+      "assumptions": "UTF-8",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-009. Post-fix: ReservedExpansion & FragmentExpansion encodeName/encodeValue PROVEN (Z3); encodeString loop Z3 timeout; DifferentialAudit passes"
+    },
+    {
+      "req_id": "REQ-ENC-04",
+      "standard_section": "RFC 6570 \u00a73.2.1",
+      "formal_predicate": "op not in {+,#} => allow U only",
+      "applicable_methods": "SOperator.encode",
+      "assumptions": "UTF-8",
+      "baseline_status": "TESTED_ONLY",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "SOperator.encode PROVEN (Z3) modulo encodeString Z3 timeout; TCK + DifferentialAudit pass"
+    },
+    {
+      "req_id": "REQ-ENC-05",
+      "standard_section": "RFC 6570 \u00a72.4.1 & \u00a73.2.1",
+      "formal_predicate": "prefix :N counts Unicode code points (not UTF-16 chars)",
+      "applicable_methods": "Operator.expand,truncateCodePoints",
+      "assumptions": "UTF-16 String",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-004. Post-fix: jqwik prefixTruncationNeverSplitsSurrogatePair (50/50) + DifferentialAudit + DefectRegressionTest (Z3 truncateCodePoints had warnings)"
+    },
+    {
+      "req_id": "REQ-ENC-06",
+      "standard_section": "RFC 3629 & Java UTF-16",
+      "formal_predicate": "valid surrogate pairs encoded as 4-byte UTF-8",
+      "applicable_methods": "encodeString,PctEncoder.encodeChars",
+      "assumptions": "UTF-8",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-004, DEF-006. Post-fix: DifferentialAudit + DefectRegressionTest + jqwik (Z3 PctEncoder had warnings)"
+    },
+    {
+      "req_id": "REQ-ENC-07",
+      "standard_section": "Java UTF-16 / RFC 3629 \u00a74",
+      "formal_predicate": "unpaired surrogates rejected safely without SIOOBE or dropping chars",
+      "applicable_methods": "encodeString,PctEncoder,parseLiterals,truncateCodePoints",
+      "assumptions": "UTF-16 String",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-005. Post-fix: DifferentialAudit + DefectRegressionTest + Jazzer 988k pass"
+    },
+    {
+      "req_id": "REQ-EXP-01",
+      "standard_section": "RFC 6570 \u00a73.2.1",
+      "formal_predicate": "all vars undefined => expansion == ''",
+      "applicable_methods": "Operator.expand",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Lean expandExpr_all_undef_empty; TCK + DifferentialAudit + jqwik (OpenJML Z3 Operator.expand had warnings)"
+    },
+    {
+      "req_id": "REQ-EXP-02",
+      "standard_section": "RFC 6570 \u00a72.3 & \u00a73.2.1",
+      "formal_predicate": "empty string '' is defined",
+      "applicable_methods": "Operator.expand",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "TCK + ExpansionTest + DifferentialAudit + jqwik"
+    },
+    {
+      "req_id": "REQ-EXP-03",
+      "standard_section": "RFC 6570 \u00a72.3 & \u00a73.2.1",
+      "formal_predicate": "null list/map entries ignored; all-null composite is undefined",
+      "applicable_methods": "Operator.expand,Operator.format",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-010. Post-fix: DifferentialAudit + DefectRegressionTest (Z3 Operator.format had warnings)"
+    },
+    {
+      "req_id": "REQ-EXP-04",
+      "standard_section": "RFC 6570 \u00a72.4.1",
+      "formal_predicate": "prefix modifier on composite => IllegalArgumentException",
+      "applicable_methods": "Operator.expand",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "TCK + DifferentialAudit + jqwik"
+    },
+    {
+      "req_id": "REQ-EXP-05",
+      "standard_section": "RFC 6570 \u00a73.2.2",
+      "formal_predicate": "NUL: first='', sep=',', named=false, allow=U",
+      "applicable_methods": "SimpleStringExpansion",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "SimpleStringExpansion.<init> PROVEN (Z3); TCK + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-EXP-06",
+      "standard_section": "RFC 6570 \u00a73.2.3",
+      "formal_predicate": "+: first='', sep=',', named=false, allow=U+R",
+      "applicable_methods": "ReservedExpansion",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-009. Post-fix: ReservedExpansion PROVEN (Z3); DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-EXP-07",
+      "standard_section": "RFC 6570 \u00a73.2.4",
+      "formal_predicate": "#: first='#', sep=',', named=false, allow=U+R",
+      "applicable_methods": "FragmentExpansion",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-009. Post-fix: FragmentExpansion PROVEN (Z3); DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-EXP-08",
+      "standard_section": "RFC 6570 \u00a73.2.5",
+      "formal_predicate": ".: first='.', sep='.', named=false, allow=U",
+      "applicable_methods": "LabelExpansionWithDotPrefix",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "LabelExpansionWithDotPrefix.<init> PROVEN (Z3); TCK + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-EXP-09",
+      "standard_section": "RFC 6570 \u00a73.2.6",
+      "formal_predicate": "/: first='/', sep='/', named=false, allow=U",
+      "applicable_methods": "PathSegmentExpansion",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "PathSegmentExpansion.<init> PROVEN (Z3); TCK + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-EXP-10",
+      "standard_section": "RFC 6570 \u00a73.2.7",
+      "formal_predicate": ";: first=';', sep=';', named=true, ifemp='', allow=U",
+      "applicable_methods": "PathStyleParameterExpansion",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Baseline: DEF-008. Post-fix: Lean semi_exploded_empty_map_omits_eq; Proof mutant mut_path_style_always_eq caught; DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-EXP-11",
+      "standard_section": "RFC 6570 \u00a73.2.8",
+      "formal_predicate": "?: first='?', sep='&', named=true, ifemp='=', allow=U",
+      "applicable_methods": "FormStyleQueryExpansion",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "FormStyleQueryExpansion.<init> PROVEN (Z3); TCK + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-EXP-12",
+      "standard_section": "RFC 6570 \u00a73.2.9",
+      "formal_predicate": "&: first='&', sep='&', named=true, ifemp='=', allow=U",
+      "applicable_methods": "FormStyleQueryContinuation",
+      "assumptions": "none",
+      "baseline_status": "PROVEN",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "FormStyleQueryContinuation.<init> PROVEN (Z3); TCK + DifferentialAudit"
+    },
+    {
+      "req_id": "REQ-EXP-13",
+      "standard_section": "RFC 6570 \u00a73.2.1",
+      "formal_predicate": "list expansion exploded/unexploded",
+      "applicable_methods": "Operator.format",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-010. Post-fix: TCK + DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-EXP-14",
+      "standard_section": "RFC 6570 \u00a73.2.1",
+      "formal_predicate": "map expansion exploded/unexploded",
+      "applicable_methods": "Operator.format",
+      "assumptions": "none",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-007, DEF-008, DEF-009, DEF-010. Post-fix: DifferentialAudit + DefectRegressionTest"
+    },
+    {
+      "req_id": "REQ-EXT-01",
+      "standard_section": "Vert.x ExpandOptions",
+      "formal_predicate": "allowVariableMiss=false => NoSuchElementException on missing var",
+      "applicable_methods": "ExpandOptions,Operator.expand",
+      "assumptions": "none",
+      "baseline_status": "TESTED_ONLY",
+      "post_fix_status": "BOUNDED_VERIFIED",
+      "evidence": "ExpandOptions PROVEN (Z3 & CVC5) & JBMC checkExpandOptions (0/28); ExpansionTest + DifferentialAudit (see AMB-04)"
+    },
+    {
+      "req_id": "REQ-SAF-01",
+      "standard_section": "Java Safety",
+      "formal_predicate": "no unintended NPE/SIOOBE/CCE/BufferOverflow",
+      "applicable_methods": "All production classes",
+      "assumptions": "valid JVM heap",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "TESTED_ONLY",
+      "evidence": "Baseline: DEF-003..005, DEF-010, DEF-012. Post-fix: Jazzer 988k + jqwik 20k + DifferentialAudit 1.28M + JBMC 5 harnesses + partial OpenJML Z3 (78 Valid)"
+    },
+    {
+      "req_id": "REQ-CON-01",
+      "standard_section": "Vert.x UriTemplate & JMM \u00a717.5",
+      "formal_predicate": "immutable & thread-safe template; ThreadLocal PctEncoder isolation",
+      "applicable_methods": "UriTemplateImpl,Expression,PctEncoder",
+      "assumptions": "safe caller inputs",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Baseline: DEF-011. Post-fix: TLC UriTemplateConcurrencySafe (169 states, 0 errors); jcstress 42/42 passed"
+    },
+    {
+      "req_id": "REQ-TERM-01",
+      "standard_section": "Termination & Complexity",
+      "formal_predicate": "all loops terminate; no O(K^2) Arrays.copyOf trap",
+      "applicable_methods": "Parser.*,Operator.*,encodeString",
+      "assumptions": "finite input",
+      "baseline_status": "COUNTEREXAMPLE_FOUND",
+      "post_fix_status": "MODEL_ONLY_VERIFIED",
+      "evidence": "Baseline: DEF-012. Post-fix: Dafny decreases termination proofs (11 verified); ComplexityAudit K=8000 %FF in 0.39ms"
+    }
+  ]
+}

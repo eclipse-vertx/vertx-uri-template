@@ -1,0 +1,14 @@
+=== Complexity Audit: Normal Literal Scaling ===
+N=  500 chars ->    52.99 us
+N= 1000 chars ->    82.84 us
+N= 2000 chars ->    62.99 us
+N= 4000 chars ->   104.11 us
+N= 8000 chars ->   135.54 us
+=== Complexity Audit: Malformed/Invalid UTF-8 %FF Chain in parsePctEncoded ===
+K=  500 %FF triplets (  1500 chars) ->     0.27 ms
+K= 1000 %FF triplets (  3000 chars) ->     0.08 ms
+K= 2000 %FF triplets (  6000 chars) ->     0.14 ms
+K= 4000 %FF triplets ( 12000 chars) ->     0.24 ms
+K= 8000 %FF triplets ( 24000 chars) ->     0.39 ms
+=== Complexity Audit: Expansion Output Scaling ===
+5x repeat of 4000-char space -> outLen=60004 in 7.62 ms

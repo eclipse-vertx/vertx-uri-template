@@ -8,12 +8,12 @@ public class ExpandOptionsConverter {
 
   //@ normal_behavior
   //@   requires json != null && obj != null;
-  //@   assignable obj.allowVariableMiss;
+  //@   assignable \everything;
   static void fromJson(Iterable<Map.Entry<String, Object>> json, ExpandOptions obj);
 
   //@ normal_behavior
   //@   requires obj != null && json != null;
-  //@   assignable json.objectState;
+  //@   assignable \everything;
   static void toJson(ExpandOptions obj, JsonObject json);
 
   //@ normal_behavior

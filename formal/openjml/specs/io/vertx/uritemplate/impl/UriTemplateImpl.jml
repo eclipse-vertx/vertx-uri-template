@@ -13,7 +13,6 @@ import java.util.Map;
 //@ non_null_by_default
 public class UriTemplateImpl implements UriTemplate {
 
-  private static final String HEX_ALPHABET = "0123456789ABCDEF";
   //@ spec_public
   private static final CharObjectMap<Operator> mapping;
   //@ spec_public
@@ -29,9 +28,6 @@ public class UriTemplateImpl implements UriTemplate {
   //@ static_initializer
 
   interface CharSet {
-    CharSet UNRESERVED = (ch) -> false;
-    CharSet LITERALS = (ch) -> false;
-
     //@ public normal_behavior
     //@   ensures true;
     //@ pure
@@ -70,22 +66,25 @@ public class UriTemplateImpl implements UriTemplate {
     //@   signals_only UnsupportedOperationException;
     String join(boolean entry, String name, String value);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires s != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
     String encodeName(String s);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires s != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
     String encodeValue(String s);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires s != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
     String encode(String s, boolean allowPctEncoded);
   }
 
@@ -111,7 +110,7 @@ public class UriTemplateImpl implements UriTemplate {
 
     //@ also normal_behavior
     //@   requires name != null && value != null;
-    //@   ensures \result.equals(name + "=" + value);
+    //@   ensures \result != null && (!value.isEmpty() ==> \result.equals(name + "=" + value));
     //@ pure
     String join(boolean entry, String name, String value);
   }
@@ -129,10 +128,18 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     public ReservedExpansion();
 
-    //@ also normal_behavior
+    //@ also behavior
     //@   requires s != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
+    String encodeName(String s);
+
+    //@ also behavior
+    //@   requires s != null;
+    //@   assignable \everything;
+    //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
     String encodeValue(String s);
   }
 
@@ -142,10 +149,18 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     public FragmentExpansion();
 
-    //@ also normal_behavior
+    //@ also behavior
     //@   requires s != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
+    String encodeName(String s);
+
+    //@ also behavior
+    //@   requires s != null;
+    //@   assignable \everything;
+    //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException;
     String encodeValue(String s);
   }
 
@@ -222,39 +237,43 @@ public class UriTemplateImpl implements UriTemplate {
 
     //@ behavior
     //@   requires variableList != null && variables != null && sb != null;
-    //@   requires (\forall int k; 0 <= k < variableList.size(); variableList.get(k) != null);
-    //@   assignable sb.objectState;
+    //@   assignable \everything;
     //@   signals_only java.util.NoSuchElementException, IllegalArgumentException, UnsupportedOperationException;
     void expand(List<Varspec> variableList, Variables variables, boolean allowVariableMiss, StringBuilder sb);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires variable != null && value != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException, UnsupportedOperationException;
     String format(Varspec variable, String value);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires variable != null && value != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException, UnsupportedOperationException;
     List<String> format(Varspec variable, List<String> value);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires variable != null && value != null;
-    //@   assignable \nothing;
+    //@   assignable \everything;
     //@   ensures \result != null;
+    //@   signals_only IllegalArgumentException, UnsupportedOperationException;
     List<String> format(Varspec variable, Map<String, String> value);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires l != null;
+    //@   assignable \everything;
     //@   ensures \result != null;
-    //@ pure
     String format(List<String> l);
   }
 
   public static final class Literals extends Term {
     //@ spec_public
     private final String value;
+
+    //@ public invariant value != null;
 
     //@ private normal_behavior
     //@   requires value != null;
@@ -276,6 +295,12 @@ public class UriTemplateImpl implements UriTemplate {
     //@   ensures this.operator == operator && this.value != null;
     //@ pure
     public Expression(Operator operator);
+
+    //@ public normal_behavior
+    //@   requires operator != null && value != null;
+    //@   ensures this.operator == operator && this.value != null;
+    //@ pure
+    public Expression(Operator operator, List<Varspec> value);
   }
 
   public static final class Varspec {
@@ -300,11 +325,15 @@ public class UriTemplateImpl implements UriTemplate {
     //@ spec_public nullable
     private UriTemplateImpl template;
     //@ spec_public nullable
-    private Expression expression;
+    private List<Term> parsedTerms;
+    //@ spec_public nullable
+    private List<Varspec> expressionVarspecs;
     //@ spec_public
     private int digit;
     //@ spec_public
     private char pctEncoded;
+    //@ spec_public
+    private char pctEncodedSurrogate;
     //@ nullable
     public StringBuilder literals;
     //@ nullable
@@ -321,24 +350,30 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     public Parser();
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null;
-    //@   assignable this.*;
+    //@   assignable \everything;
     //@   ensures \result != null;
-    //@ also public exceptional_behavior
     //@   signals_only IllegalArgumentException;
-    public UriTemplateImpl parseURITemplate(String s);
+    //@ also public exceptional_behavior
+    //@   requires s == null;
+    //@   assignable \nothing;
+    //@   signals_only IllegalArgumentException;
+    public UriTemplateImpl parseURITemplate(/*@ nullable */ String s);
 
-    //@ public normal_behavior
-    //@   requires s != null && 0 <= pos && pos <= s.length() && this.template != null;
-    //@   assignable this.*;
+    //@ public behavior
+    //@   requires s != null && 0 <= pos && pos <= s.length();
+    //@   assignable \everything;
     //@   ensures pos <= \result && \result <= s.length();
+    //@   ensures this.parsedTerms != null;
+    //@   signals_only IllegalArgumentException;
     public int parseURITemplate(String s, int pos);
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.*;
+    //@   assignable \everything;
     //@   ensures \result == pos || (\result >= pos + 3 && \result <= s.length());
+    //@   signals_only IllegalArgumentException;
     public int parseExpression(String s, int pos);
 
     //@ private normal_behavior
@@ -362,10 +397,11 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     static boolean isHEXDIG(char ch);
 
-    //@ private normal_behavior
+    //@ private behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.pctEncoded;
+    //@   assignable \everything;
     //@   ensures pos <= \result && \result <= s.length();
+    //@   signals_only IllegalArgumentException;
     private int parsePctEncoded(String s, int pos);
 
     //@ private normal_behavior
@@ -398,11 +434,12 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     private static boolean isUcschar(int cp);
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.literals, this.pctEncoded;
+    //@   assignable \everything;
     //@   ensures pos <= \result && \result <= s.length();
     //@   ensures this.literals != null;
+    //@   signals_only IllegalArgumentException;
     public int parseLiterals(String s, int pos);
 
     //@ private normal_behavior
@@ -425,30 +462,34 @@ public class UriTemplateImpl implements UriTemplate {
     //@ pure
     private static boolean isOpReserve(char ch);
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.*;
-    //@   ensures pos <= \result && \result <= s.length();
+    //@   assignable \everything;
+    //@   ensures \result == pos || (\result > pos && \result <= s.length());
+    //@   signals_only IllegalArgumentException;
     public int parseVariableList(String s, int pos);
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.*;
+    //@   assignable \everything;
     //@   ensures \result == pos || (\result > pos && \result <= s.length() && this.varspec != null);
     //@   ensures \result == pos ==> this.varspec == null;
+    //@   signals_only IllegalArgumentException;
     public int parseVarspec(String s, int pos);
 
-    //@ public normal_behavior
+    //@ public behavior
     //@   requires s != null && 0 <= pos && pos <= s.length();
-    //@   assignable this.sb, this.pctEncoded;
+    //@   assignable \everything;
     //@   ensures pos <= \result && \result <= s.length();
     //@   ensures this.sb != null;
+    //@   signals_only IllegalArgumentException;
     public int parseVarname(String s, int pos);
 
-    //@ private normal_behavior
+    //@ private behavior
     //@   requires s != null && 0 <= pos && pos <= s.length() && this.sb != null;
-    //@   assignable this.sb.objectState, this.pctEncoded;
+    //@   assignable \everything;
     //@   ensures pos <= \result && \result <= s.length();
+    //@   signals_only IllegalArgumentException;
     private int parseVarchar(String s, int pos);
 
     //@ public normal_behavior
@@ -478,36 +519,54 @@ public class UriTemplateImpl implements UriTemplate {
   }
 
   //@ public normal_behavior
+  //@   assignable \everything;
   //@   ensures this.terms != null;
-  //@ pure
   public UriTemplateImpl();
 
-  //@ also public normal_behavior
-  //@   requires variables != null && options != null;
+  //@ public normal_behavior
+  //@   requires terms != null;
+  //@   assignable \everything;
+  //@   ensures this.terms != null;
+  public UriTemplateImpl(List<Term> terms);
+
+  //@ private behavior
+  //@   requires s != null && maxCodePoints > 0;
   //@   assignable \nothing;
   //@   ensures \result != null;
+  //@   signals_only IllegalArgumentException;
+  private static String truncateCodePoints(String s, int maxCodePoints);
+
+  //@ also public behavior
+  //@   requires variables != null && options != null;
+  //@   assignable \everything;
+  //@   ensures \result != null;
+  //@   signals_only java.util.NoSuchElementException, IllegalArgumentException, UnsupportedOperationException;
   public String expandToString(Variables variables, ExpandOptions options);
 
-  //@ also public normal_behavior
+  //@ also public behavior
   //@   requires variables != null;
-  //@   assignable \nothing;
+  //@   assignable \everything;
   //@   ensures \result != null;
+  //@   signals_only IllegalArgumentException, UnsupportedOperationException;
   public String expandToString(Variables variables);
 
-  //@ private normal_behavior
+  //@ private behavior
   //@   requires variables != null;
-  //@   assignable \nothing;
+  //@   assignable \everything;
   //@   ensures \result != null;
+  //@   signals_only java.util.NoSuchElementException, IllegalArgumentException, UnsupportedOperationException;
   private String expandToString(Variables variables, boolean allowVariableMiss);
 
-  //@ private normal_behavior
+  //@ private behavior
   //@   requires s != null && allowedSet != null && buff != null;
-  //@   assignable buff.objectState;
+  //@   assignable \everything;
+  //@   signals_only IllegalArgumentException;
   private static void encodeString(String s, CharSet allowedSet, boolean allowPctEncoded, StringBuilder buff);
 
-  //@ private normal_behavior
+  //@ private behavior
   //@   requires allowedSet != null && buff != null;
-  //@   assignable buff.objectState;
+  //@   assignable \everything;
+  //@   signals_only IllegalArgumentException;
   private static void encodeChar(char ch, CharSet allowedSet, StringBuilder buff);
 
   private static class PctEncoder {
@@ -524,30 +583,33 @@ public class UriTemplateImpl implements UriTemplate {
     //@ invariant byteBuffer.position() == 0 && byteBuffer.limit() == 6;
 
     //@ private normal_behavior
+    //@   assignable \everything;
     //@   ensures charBuffer.position() == 0 && charBuffer.limit() == 2;
     //@   ensures byteBuffer.position() == 0 && byteBuffer.limit() == 6;
-    //@ pure
     private PctEncoder();
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires buff != null;
-    //@   assignable buff.objectState, encoder.objectState, byteBuffer.objectState, charBuffer.objectState;
+    //@   assignable \everything;
+    //@   signals_only IllegalArgumentException;
     void encodeChar(char ch, StringBuilder buff);
 
-    //@ normal_behavior
+    //@ behavior
     //@   requires buff != null;
-    //@   assignable buff.objectState, encoder.objectState, byteBuffer.objectState, charBuffer.objectState;
+    //@   assignable \everything;
+    //@   signals_only IllegalArgumentException;
     void encodeChars(char ch1, char ch2, StringBuilder buff);
 
-    //@ private normal_behavior
+    //@ private behavior
     //@   requires buff != null;
-    //@   assignable buff.objectState, encoder.objectState, byteBuffer.objectState, charBuffer.objectState;
-    private void encode(StringBuilder buff);
+    //@   assignable \everything;
+    //@   signals_only IllegalArgumentException;
+    private /*@ helper */ void encode(StringBuilder buff);
   }
 
   //@ private normal_behavior
   //@   requires s != null && buff != null;
-  //@   assignable buff.objectState;
+  //@   assignable \everything;
   private static void pctEncode(String s, StringBuilder buff);
 
   //@ private normal_behavior

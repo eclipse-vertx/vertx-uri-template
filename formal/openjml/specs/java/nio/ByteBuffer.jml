@@ -1,0 +1,37 @@
+package java.nio;
+
+//@ non_null_by_default
+public abstract class ByteBuffer extends Buffer implements Comparable<ByteBuffer> {
+
+  //@ public normal_behavior
+  //@   requires capacity >= 0;
+  //@   assignable \nothing;
+  //@   ensures \result != null;
+  //@   ensures \result.capacity() == capacity;
+  //@   ensures \result.position() == 0;
+  //@   ensures \result.limit() == capacity;
+  //@ also public exceptional_behavior
+  //@   requires capacity < 0;
+  //@   assignable \nothing;
+  //@   signals_only IllegalArgumentException;
+  public static ByteBuffer allocate(int capacity);
+
+  //@ public normal_behavior
+  //@   requires index >= 0 && index < limit();
+  //@ pure
+  public abstract byte get(int index);
+
+  //@ also public normal_behavior
+  //@   assignable this.*;
+  //@   ensures limit() == \old(position());
+  //@   ensures position() == 0;
+  //@   ensures \result == this;
+  public ByteBuffer flip();
+
+  //@ also public normal_behavior
+  //@   assignable this.*;
+  //@   ensures position() == 0;
+  //@   ensures limit() == capacity();
+  //@   ensures \result == this;
+  public ByteBuffer clear();
+}

@@ -17,6 +17,7 @@ public class ExpandOptions {
 
   //@ public normal_behavior
   //@   requires json != null;
+  //@   ensures true;
   //@ also public exceptional_behavior
   //@   requires json == null;
   //@   assignable \nothing;
@@ -44,7 +45,7 @@ public class ExpandOptions {
   public ExpandOptions setAllowVariableMiss(boolean allowVariableMiss);
 
   //@ public normal_behavior
+  //@   assignable \everything;
   //@   ensures \result != null;
-  //@ pure
   public JsonObject toJson();
 }

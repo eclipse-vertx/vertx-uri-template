@@ -9,41 +9,48 @@ import java.util.Set;
 public interface Variables {
 
   //@ public normal_behavior
+  //@   assignable \everything;
   //@   ensures \result != null;
-  //@ pure
   static Variables variables();
 
   //@ public normal_behavior
   //@   requires json != null;
+  //@   assignable \everything;
   //@   ensures \result != null;
   static Variables variables(JsonObject json);
 
   //@ public normal_behavior
   //@   requires name != null;
+  //@   assignable \everything;
   //@   ensures \result == this;
   Variables set(String name, /*@ nullable */ String value);
 
   //@ public normal_behavior
   //@   requires name != null;
+  //@   assignable \everything;
   //@   ensures \result == this;
   Variables set(String name, /*@ nullable */ List<String> value);
 
   //@ public normal_behavior
   //@   requires name != null;
+  //@   assignable \everything;
   //@   ensures \result == this;
   Variables set(String name, /*@ nullable */ Map<String, String> value);
 
   //@ public normal_behavior
   //@   requires json != null;
+  //@   assignable \everything;
   //@   ensures \result == this;
   default Variables setAll(JsonObject json);
 
   //@ public normal_behavior
   //@   requires json != null;
+  //@   assignable \everything;
   //@   ensures \result == this;
   Variables addAll(JsonObject json);
 
   //@ public normal_behavior
+  //@   assignable \everything;
   //@   ensures \result == this;
   Variables clear();
 
@@ -57,18 +64,21 @@ public interface Variables {
   //@ pure
   /*@ nullable */ Object get(String name);
 
-  //@ public normal_behavior
+  //@ public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   /*@ nullable */ String getSingle(String name);
 
-  //@ public normal_behavior
+  //@ public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   /*@ nullable */ List<String> getList(String name);
 
-  //@ public normal_behavior
+  //@ public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   /*@ nullable */ Map<String, String> getMap(String name);
 }

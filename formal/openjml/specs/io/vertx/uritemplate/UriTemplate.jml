@@ -5,27 +5,28 @@ import io.vertx.uritemplate.impl.UriTemplateImpl;
 //@ non_null_by_default
 public interface UriTemplate {
 
-  //@ public normal_behavior
+  //@ public behavior
   //@   requires uri != null;
+  //@   assignable \everything;
   //@   ensures \result != null;
+  //@   signals_only IllegalArgumentException;
   //@ also public exceptional_behavior
   //@   requires uri == null;
-  //@   signals_only IllegalArgumentException, NullPointerException;
-  static UriTemplate of(String uri);
-
-  //@ public normal_behavior
-  //@   requires variables != null;
   //@   assignable \nothing;
+  //@   signals_only IllegalArgumentException;
+  static UriTemplate of(/*@ nullable */ String uri);
+
+  //@ public behavior
+  //@   requires variables != null;
+  //@   assignable \everything;
   //@   ensures \result != null;
+  //@   signals_only IllegalArgumentException, UnsupportedOperationException;
   String expandToString(Variables variables);
 
-  //@ public normal_behavior
+  //@ public behavior
   //@   requires variables != null && options != null;
-  //@   assignable \nothing;
+  //@   assignable \everything;
   //@   ensures \result != null;
-  //@ also public exceptional_behavior
-  //@   requires variables != null && options != null;
-  //@   assignable \nothing;
   //@   signals_only java.util.NoSuchElementException, IllegalArgumentException, UnsupportedOperationException;
   String expandToString(Variables variables, ExpandOptions options);
 }

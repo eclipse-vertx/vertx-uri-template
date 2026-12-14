@@ -39,8 +39,8 @@ elif name == "mut_isdigit_off_by_one":
     ut.write_text(s.replace("('0' <= ch && ch <= '9')", "('0' <= ch && ch <= '8')"))
 elif name == "mut_path_style_always_eq":
     s = ut.read_text()
-    assert "if (!entry && value.isEmpty())" in s
-    ut.write_text(s.replace("if (!entry && value.isEmpty()) {", "if (false) {"))
+    assert "if (value.isEmpty())" in s
+    ut.write_text(s.replace("if (value.isEmpty()) {", "if (false) {"))
 elif name == "mut_expand_options_wrong_setter":
     s = eo.read_text()
     assert "this.allowVariableMiss = allowVariableMiss;" in s

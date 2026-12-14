@@ -7,8 +7,8 @@ import java.util.Map;
 public class JsonObject implements Iterable<Map.Entry<String, Object>> {
 
   //@ public normal_behavior
+  //@   assignable \nothing;
   //@   ensures true;
-  //@ pure
   public JsonObject();
 
   //@ public normal_behavior

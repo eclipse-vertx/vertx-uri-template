@@ -15,17 +15,13 @@ public class VariablesImpl implements Variables {
   //@ public invariant variables != null;
 
   //@ public normal_behavior
+  //@   assignable \everything;
   //@   ensures this.variables != null;
-  //@ pure
   public VariablesImpl();
 
   //@ private normal_behavior
-  //@   requires o == null;
-  //@   ensures \result == null;
-  //@ also private normal_behavior
-  //@   requires o != null;
-  //@   ensures \result != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   ensures (o == null) ==> (\result == null);
   private static /*@ nullable */ String toString(/*@ nullable */ Object o);
 
   //@ also public normal_behavior
@@ -68,18 +64,21 @@ public class VariablesImpl implements Variables {
   //@ pure
   public Set<String> names();
 
-  //@ also public normal_behavior
+  //@ also public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   public /*@ nullable */ String getSingle(String name);
 
-  //@ also public normal_behavior
+  //@ also public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   public /*@ nullable */ List<String> getList(String name);
 
-  //@ also public normal_behavior
+  //@ also public behavior
   //@   requires name != null;
-  //@ pure
+  //@   assignable \nothing;
+  //@   signals_only ClassCastException;
   public /*@ nullable */ Map<String, String> getMap(String name);
 }

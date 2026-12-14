@@ -1,0 +1,96 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: null, built by null with null at null
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [N/A] Trying to set global affinity with taskset
+Cannot run program "taskset": Exec failed, error: 2 (No such file or directory) 
+----- [N/A] Trying to set per-thread affinity with syscalls
+Not implemented
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+ (split compilation is requested and compiler directives are available)
+
+----- [OK] []
+----- [OK] [-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP]
+
+Detecting CPU topology and computing scheduling classes:
+  Fallback topology, faking CPU layout, downgrading to "NONE" affinity mode
+
+  Scheduling classes for matching tests:
+    2 actors:
+      (PG free, CG free), (PG free, CG free)
+
+  Test configuration:
+    Test preset mode: "sanity"
+    Hardware CPUs in use: 8
+    Spinning style: Thread.onSpinWait()
+    Test selection: ".*"
+    Forks per test: 1 normal, 1 stress
+    Iterations per fork: 1
+    Time per iteration: 0 ms
+    Test stride: 1 strides x 1 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2026-12-14-21-41-27.bin.gz"
+    Test results: "formal/reports/jcstress-postfix/"
+
+  Attached the non-interactive output stream.
+  Printing the progress line at most every 15000 milliseconds.
+
+(ETA: in 00:00:25; at Mon, 2026-12-14 21:41:58)
+(Sampling Rate: 6.15 #/sec)
+(JVMs: 1 starting, 3 running, 0 finishing)
+(CPUs: 8 configured, 8 allocated)
+(Results: 42 planned; 1 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+(ETA: now)
+(Sampling Rate: 42.97 #/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 8 configured, 0 allocated)
+(Results: 42 planned; 42 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+
+RUN RESULTS:
+  Interesting tests: No matches.
+
+  Failed tests: No matches.
+
+  Error tests: No matches.
+
+  All remaining tests: 3 matching test results. Use -v to print them.
+
+  HTML report generated at /Users/sam/vertx-uri-template/formal/reports/jcstress-postfix/index.html

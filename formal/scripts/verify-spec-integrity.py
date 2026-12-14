@@ -15,19 +15,24 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
+def _strip_comments(text: str, line_prefix: str, block_start: str, block_end: str) -> str:
+    if block_start and block_end:
+        text = re.sub(re.escape(block_start) + r".*?" + re.escape(block_end), "", text, flags=re.S)
+    return "\n".join(line.split(line_prefix, 1)[0] for line in text.splitlines())
+
 def check_no_suppressions():
     errors = []
     for p in (ROOT / "formal/reference-model").glob("*.lean"):
-        txt = p.read_text()
-        if re.search(r"\bsorry\b", txt):
+        code = _strip_comments(p.read_text(), "--", "/-", "-/")
+        if re.search(r"\bsorry\b", code):
             errors.append(f"Lean file {p.name} contains 'sorry'")
-        if re.search(r"\baxiom\b", txt):
+        if re.search(r"\baxiom\b", code):
             errors.append(f"Lean file {p.name} contains 'axiom'")
     for p in (ROOT / "formal/reference-model").glob("*.dfy"):
-        txt = p.read_text()
-        if re.search(r"\bassume\b", txt):
+        code = _strip_comments(p.read_text(), "//", "/*", "*/")
+        if re.search(r"\bassume\b", code):
             errors.append(f"Dafny file {p.name} contains 'assume'")
-        if "{:axiom}" in txt:
+        if "{:axiom}" in code:
             errors.append(f"Dafny file {p.name} contains '{{:axiom}}'")
     for p in (ROOT / "formal/openjml/specs/io/vertx").rglob("*.jml"):
         txt = p.read_text()

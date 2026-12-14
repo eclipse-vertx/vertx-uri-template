@@ -44,7 +44,12 @@ public class UriTemplatePropertiesTest {
       @ForAll("varEnvs") Map<String, Object> env,
       @ForAll boolean allowVariableMiss) {
     SpecReference.ParsedTemplate specParsed = SpecReference.parse(template, true);
-    String expected = SpecReference.expand(specParsed, env, allowVariableMiss);
+    String expected;
+    try {
+      expected = "OK:" + SpecReference.expand(specParsed, env, allowVariableMiss);
+    } catch (RuntimeException e) {
+      expected = "ERR:" + e.getClass().getName();
+    }
 
     Variables vars = Variables.variables();
     for (Map.Entry<String, Object> e : env.entrySet()) {
@@ -52,8 +57,13 @@ public class UriTemplatePropertiesTest {
       else if (e.getValue() instanceof List) vars.set(e.getKey(), (List<String>) e.getValue());
       else if (e.getValue() instanceof Map) vars.set(e.getKey(), (Map<String, String>) e.getValue());
     }
-    String actual = UriTemplate.of(template).expandToString(
-      vars, new ExpandOptions().setAllowVariableMiss(allowVariableMiss));
+    String actual;
+    try {
+      actual = "OK:" + UriTemplate.of(template).expandToString(
+        vars, new ExpandOptions().setAllowVariableMiss(allowVariableMiss));
+    } catch (RuntimeException e) {
+      actual = "ERR:" + e.getClass().getName();
+    }
 
     Assertions.assertEquals(expected, actual,
       "Expansion mismatch for template=" + escape(template) + " allowMiss=" + allowVariableMiss);

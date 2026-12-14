@@ -1,0 +1,58 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------< io.vertx.formal:vertx-uri-template-verification >-----------
+[INFO] Building vertx-uri-template-verification 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-prod-sources) @ vertx-uri-template-verification ---
+[INFO] Copying 6 resources from ../../src/main/java to target/copied-src
+[INFO] Copying 1 resource from ../../src/main/generated to target/copied-src
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (add-copied-sources) @ vertx-uri-template-verification ---
+[INFO] Source directory: /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-src added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ vertx-uri-template-verification ---
+[INFO] skip non existing resourceDirectory /Users/sam/vertx-uri-template/formal/verification-harness/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ vertx-uri-template-verification ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 11] to target/classes
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-src/io/vertx/uritemplate/impl/UriTemplateImpl.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-src/io/vertx/uritemplate/impl/UriTemplateImpl.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-test-sources) @ vertx-uri-template-verification ---
+[INFO] Copying 1 resource from ../reference-model to target/copied-test-src
+[INFO] Copying 4 resources from ../../src/test/java to target/copied-test-src
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-test-source (add-copied-test-sources) @ vertx-uri-template-verification ---
+[INFO] Test Source directory: /Users/sam/vertx-uri-template/formal/verification-harness/target/copied-test-src added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ vertx-uri-template-verification ---
+[INFO] Copying 8 resources from ../../src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ vertx-uri-template-verification ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java: /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java uses unchecked or unsafe operations.
+[INFO] /Users/sam/vertx-uri-template/formal/verification-harness/src/test/java/formal/pbt/UriTemplatePropertiesTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ vertx-uri-template-verification ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running formal.regressions.DefectRegressionTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.465 s -- in formal.regressions.DefectRegressionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.489 s
+[INFO] Finished at: 2026-12-14T21:40:39+05:30
+[INFO] ------------------------------------------------------------------------

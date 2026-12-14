@@ -1,0 +1,4 @@
+Total test cases executed: 1280434
+Distinct counterexample categories: 2
+[ALLOW_MISS_FALSE_EMPTY_COMPOSITE] count=2164 | tmpl={map} | exp=ERR:NoSuchElementException | act=OK:
+[EXPAND_EXCEPTION_MISMATCH] count=5486 | tmpl={/map,b} | exp=ERR:NoSuchElementException | act=ERR:IllegalArgumentException
