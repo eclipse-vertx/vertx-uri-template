@@ -6,6 +6,25 @@
 
 ---
 
+## Summary Table
+
+| Bug | Severity | Violated Requirement / Standard | Minimal Reproducible Counterexample |
+|---|---|---|---|
+| **DEF-001** | High | `REQ-GRAM-02`, `REQ-ENC-01` (RFC 6570 §2.1 `ucschar` / `iprivate`; `index.adoc:111`) | `UriTemplate.of("€")` (or `"\uE000"`): Expected `"%E2%82%AC"` -> Actual `IllegalArgumentException` |
+| **DEF-002** | Medium | `REQ-GRAM-02` (RFC 6570 §2.1 Verified Erratum ID 6937 `%x26-3B`) | `UriTemplate.of("'")` (or `"a'b"`): Expected `"'"` -> Actual `IllegalArgumentException` |
+| **DEF-003** | Critical | `REQ-GRAM-04`, `REQ-GRAM-07`, `REQ-GRAM-11`, `REQ-SAF-01` (RFC 6570 §2.2, §2.3) | `UriTemplate.of("{}").expandToString(vars)` (or `{+}`, `{?}`): Expected `IllegalArgumentException` at parse time -> Actual accepted, then `NullPointerException` at `UriTemplateImpl.java:208` |
+| **DEF-004** | Critical | `REQ-ENC-05`, `REQ-ENC-06`, `REQ-SAF-01` (RFC 6570 §2.4.1, §3.2.1) | `UriTemplate.of("{s:1}").expandToString(vars.set("s", "\uD83C\uDF09abc"))`: Expected `"%F0%9F%8C%89"` -> Actual `StringIndexOutOfBoundsException` (and `{s:2}` truncated after 1 code point) |
+| **DEF-005** | High | `REQ-ENC-07`, `REQ-SAF-01` (RFC 3629 §4, Java UTF-16) | `"\uD83C"` -> `StringIndexOutOfBoundsException`; `"\uD83Ca"` -> Expected `IllegalArgumentException`, Actual `""` (silently drops `'a'`) |
+| **DEF-006** | High | `REQ-GRAM-03`, `REQ-GRAM-08`, `REQ-GRAM-09`, `REQ-ENC-02`, `REQ-ENC-06` (RFC 6570 §2.3, §3.2.7–§3.2.9) | `"{?%E2%82%AC,%F0%9F%8C%89}"` -> `"?%E2%82%AC=euro&%E2%82%AC=bridge"` (stale `pctEncoded` leak); `"{?%F0%9F%8C%89}"` -> `"?%00=v"`; `"{?%61}"` -> `"?a=v"`; `"{?%2f}"` -> `"?%2F=v"` |
+| **DEF-007** | Medium | `REQ-ENC-02`, `REQ-EXP-14` (RFC 6570 §2.3, §3.2.7–§3.2.9) | `UriTemplate.of("{?%2F_map}").expandToString(vars.set("%2F_map", Map.of("k", "v")))`: Expected `"?%2F_map=k,v"` -> Actual `"?%252F_map=k,v"` |
+| **DEF-008** | Medium | `REQ-EXP-10`, `REQ-EXP-14` (RFC 6570 §3.2.7, Appendix A) | `UriTemplate.of("{;m*}").expandToString(vars.set("m", Map.of("k1", "")))`: Expected `";k1"` -> Actual `";k1="` |
+| **DEF-009** | Medium | `REQ-ENC-03`, `REQ-EXP-06`, `REQ-EXP-07`, `REQ-EXP-14` (RFC 6570 §3.2.1) | `UriTemplate.of("{+m*}").expandToString(vars.set("m", Map.of("%20", "%2F")))`: Expected `"%20=%2F"` (and `"#%20=%2F"` for `#`) -> Actual `"%2520=%2F"` |
+| **DEF-010** | High | `REQ-EXP-03`, `REQ-EXP-13`, `REQ-EXP-14`, `REQ-SAF-01` (RFC 6570 §2.3, §3.2.1; `Variables.addAll`) | `UriTemplate.of("{list}").expandToString(vars.set("list", Arrays.asList("a", null)))`: Expected `"a"` (and `""` for all-`null`) -> Actual `NullPointerException` |
+| **DEF-011** | Low / Medium | `REQ-CON-01` (JMM §17.5 Final Field Semantics, Javadoc immutability) | Plain-field unsynchronized publication of constructed `UriTemplateImpl`: **TLC** trace `readerObserved = {0}` (post-constructor list mutation weakens safe publication) |
+| **DEF-012** | Low | `REQ-GRAM-11`, `REQ-TERM-01` (Vert.x `UriTemplate.of` contract, linear resource bound) | `UriTemplate.of(null)`: Expected `IllegalArgumentException` -> Actual `NullPointerException`; `parsePctEncoded` on `K` `%FF` triplets executes `O(K^2)` `Arrays.copyOf` allocations |
+
+---
+
 ## DEF-001: BMP `ucschar` and `iprivate` Literal Characters Rejected
 - **Severity:** HIGH (Conformance / Functional)
 - **Location:** `src/main/java/io/vertx/uritemplate/impl/UriTemplateImpl.java`, `Parser.parseLiterals` (lines 463–503)
