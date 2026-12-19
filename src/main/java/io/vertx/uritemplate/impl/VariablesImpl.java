@@ -95,16 +95,37 @@ public class VariablesImpl implements Variables {
 
   @Override
   public String getSingle(String name) {
-    return (String) variables.get(name);
+    Object v = variables.get(name);
+    if (v == null) {
+      return null;
+    }
+    if (!(v instanceof String)) {
+      throw new ClassCastException("Variable " + name + " is not a String");
+    }
+    return (String) v;
   }
 
   @Override
   public List<String> getList(String name) {
-    return (List<String>) variables.get(name);
+    Object v = variables.get(name);
+    if (v == null) {
+      return null;
+    }
+    if (!(v instanceof List)) {
+      throw new ClassCastException("Variable " + name + " is not a List");
+    }
+    return (List<String>) v;
   }
 
   @Override
   public Map<String, String> getMap(String name) {
-    return (Map<String, String>) variables.get(name);
+    Object v = variables.get(name);
+    if (v == null) {
+      return null;
+    }
+    if (!(v instanceof Map)) {
+      throw new ClassCastException("Variable " + name + " is not a Map");
+    }
+    return (Map<String, String>) v;
   }
 }

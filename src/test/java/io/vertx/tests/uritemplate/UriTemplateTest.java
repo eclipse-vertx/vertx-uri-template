@@ -35,7 +35,8 @@ public class UriTemplateTest {
   @Test
   public void testParseExpression() {
     assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{", 0));
-    assertEquals(2, new UriTemplateImpl.Parser().parseExpression("{}", 0));
+    // RFC 6570 §2.2 / §2.3 requires non-empty variable-list; empty {} must be rejected
+    assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{}", 0));
     assertEquals(3, new UriTemplateImpl.Parser().parseExpression("{A}", 0));
     assertEquals(5, new UriTemplateImpl.Parser().parseExpression("{A,B}", 0));
     assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{A,}", 0));
