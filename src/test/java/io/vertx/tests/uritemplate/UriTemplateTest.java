@@ -11,6 +11,7 @@
 package io.vertx.tests.uritemplate;
 
 import io.vertx.uritemplate.UriTemplate;
+import io.vertx.uritemplate.Variables;
 import io.vertx.uritemplate.impl.UriTemplateImpl;
 import org.junit.Test;
 
@@ -132,5 +133,12 @@ public class UriTemplateTest {
     } catch (Exception ignore) {
       // Expected
     }
+  }
+
+  @Test
+  public void literalsAcceptValidCharacters() {
+    assertEquals("%E2%82%AC", UriTemplate.of("\u20AC").expandToString(Variables.variables()));
+    assertEquals("%EE%80%80", UriTemplate.of("\uE000").expandToString(Variables.variables()));
+    assertEquals("a'b", UriTemplate.of("a'b").expandToString(Variables.variables()));
   }
 }
