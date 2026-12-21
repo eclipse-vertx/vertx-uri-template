@@ -87,7 +87,10 @@ public class UriTemplateImpl implements UriTemplate {
 
     @Override
     String join(boolean entry, String name, String value) {
-      return entry ? name + "=" + value : value;
+      if (!entry) {
+        return value;
+      }
+      return value.isEmpty() ? name : name + "=" + value;
     }
   }
 
@@ -478,7 +481,7 @@ public class UriTemplateImpl implements UriTemplate {
       byte[] buffer = new byte[4];
       int count = 0;
       int startPos = pos;
-      while (count < 4 && pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+      while (count < 4 && pos < s.length() - 2 && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
         buffer[count++] = (byte) Integer.parseInt(s.substring(pos + 1, pos + 3), 16);
         pos += 3;
         ByteBuffer bb = ByteBuffer.wrap(buffer, 0, count);
@@ -745,9 +748,17 @@ public class UriTemplateImpl implements UriTemplate {
     int count = 0;
     int i = 0;
     int len = s.length();
+    Parser parser = null;
     while (i < len && count < maxCodePoints) {
       char ch = s.charAt(i);
-      if (Character.isHighSurrogate(ch)) {
+      if (ch == '%') {
+        // Count one encoded code point while preserving the original spelling for expansion.
+        if (parser == null) {
+          parser = new Parser();
+        }
+        int next = parser.parsePctEncoded(s, i);
+        i = next > i ? next : i + 1;
+      } else if (Character.isHighSurrogate(ch)) {
         if (i + 1 >= len || !Character.isLowSurrogate(s.charAt(i + 1))) {
           throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
         }

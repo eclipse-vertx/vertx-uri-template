@@ -73,6 +73,17 @@ public class FormalAuditRegressionTest {
   }
 
   @Test
+  public void prefixPreservesEncodedCharacters() {
+    Variables v = Variables.variables().set("s", "%E2%82%ACabc");
+    assertEquals("%E2%82%AC", UriTemplate.of("{+s:1}").expandToString(v));
+    assertEquals("%25E2%2582%25AC", UriTemplate.of("{s:1}").expandToString(v));
+    v.set("s", "a%2f%F0%9F%8C%89b");
+    assertEquals("#a%2f%F0%9F%8C%89", UriTemplate.of("{#s:3}").expandToString(v));
+    v.set("s", "%xy");
+    assertEquals("%25x", UriTemplate.of("{+s:2}").expandToString(v));
+  }
+
+  @Test
   public void def005_unpairedSurrogatesRejectedCleanly() {
     String[] malformedValues = {"\uD83C", "\uDF09", "\uD83Ca", "a\uDF09"};
     for (String val : malformedValues) {
@@ -128,6 +139,11 @@ public class FormalAuditRegressionTest {
     m.put("k1", "");
     m.put("k2", "v2");
     Variables v = Variables.variables().set("m", m);
+    assertEquals("k1,k2=v2", UriTemplate.of("{m*}").expandToString(v));
+    assertEquals("k1,k2=v2", UriTemplate.of("{+m*}").expandToString(v));
+    assertEquals("#k1,k2=v2", UriTemplate.of("{#m*}").expandToString(v));
+    assertEquals("/k1/k2=v2", UriTemplate.of("{/m*}").expandToString(v));
+    assertEquals(".k1.k2=v2", UriTemplate.of("{.m*}").expandToString(v));
     assertEquals(";k1;k2=v2", UriTemplate.of("{;m*}").expandToString(v));
     assertEquals("?k1=&k2=v2", UriTemplate.of("{?m*}").expandToString(v));
     assertEquals("&k1=&k2=v2", UriTemplate.of("{&m*}").expandToString(v));
@@ -182,6 +198,7 @@ public class FormalAuditRegressionTest {
       sb.append("%FF");
     }
     String longPct = sb.toString();
+    assertEquals(longPct.length(), new UriTemplateImpl.Parser().parseVarname(longPct, 0));
     assertEquals(longPct, UriTemplate.of(longPct).expandToString(Variables.variables()));
   }
 
