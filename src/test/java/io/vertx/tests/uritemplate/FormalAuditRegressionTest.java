@@ -17,12 +17,15 @@ import io.vertx.uritemplate.Variables;
 import io.vertx.uritemplate.impl.UriTemplateImpl;
 import org.junit.Test;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 /**
@@ -200,6 +203,28 @@ public class FormalAuditRegressionTest {
     String longPct = sb.toString();
     assertEquals(longPct.length(), new UriTemplateImpl.Parser().parseVarname(longPct, 0));
     assertEquals(longPct, UriTemplate.of(longPct).expandToString(Variables.variables()));
+  }
+
+  @Test
+  public void def011_astFieldsFinalAndUnmodifiable() {
+    Class<?>[] astClasses = new Class<?>[] {
+      UriTemplateImpl.class,
+      UriTemplateImpl.Literals.class,
+      UriTemplateImpl.Expression.class,
+      UriTemplateImpl.Varspec.class,
+      UriTemplateImpl.Operator.class,
+      UriTemplateImpl.SOperator.class
+    };
+    for (Class<?> cls : astClasses) {
+      for (Field field : cls.getDeclaredFields()) {
+        if (!Modifier.isStatic(field.getModifiers()) && !field.isSynthetic()) {
+          assertTrue(
+            cls.getSimpleName() + "." + field.getName() + " must be final for JMM §17.5 safe publication",
+            Modifier.isFinal(field.getModifiers())
+          );
+        }
+      }
+    }
   }
 
   @Test
