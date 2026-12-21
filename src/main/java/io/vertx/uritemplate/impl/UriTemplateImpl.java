@@ -466,8 +466,7 @@ public class UriTemplateImpl implements UriTemplate {
         char ch = s.charAt(pos);
         if (ch == 0x21
           || (0x23 <= ch && ch <= 0x24)
-          || ch == 0x26
-          || (0x28 <= ch && ch <= 0x3B)
+          || (0x26 <= ch && ch <= 0x3B)
           || ch == 0x3D
           || (0x3F <= ch && ch <= 0x5B)
           || ch == 0x5D
@@ -488,6 +487,9 @@ public class UriTemplateImpl implements UriTemplate {
             } else {
               break;
             }
+          } else if (isUcschar(ch) || isIprivate(ch)) {
+            pctEncode(String.valueOf(ch), literals);
+            pos++;
           } else {
             int idx = parsePctEncoded(s, pos);
             if (idx == pos) {
