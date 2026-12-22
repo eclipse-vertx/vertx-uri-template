@@ -155,7 +155,7 @@ public class UriTemplateImpl implements UriTemplate {
 
     @Override
     String join(boolean entry, String name, String value) {
-      if (!entry && value.isEmpty()) {
+      if (value.isEmpty()) {
         return name;
       }
       return super.join(entry, name, value);

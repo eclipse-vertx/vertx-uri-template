@@ -352,4 +352,12 @@ public class ExpansionTest {
     JsonObject json = new JsonObject().put("l", new JsonArray().add("x").addNull().add("y"));
     assertEquals("x,y", UriTemplate.of("{l}").expandToString(Variables.variables(json)));
   }
+
+  @Test
+  public void pathStyleExplodedMapWithEmptyValue() {
+    Map<String, String> map = new LinkedHashMap<>();
+    map.put("k1", "");
+    map.put("k2", "v2");
+    assertEquals(";k1;k2=v2", UriTemplate.of("{;m*}").expandToString(Variables.variables().set("m", map)));
+  }
 }
