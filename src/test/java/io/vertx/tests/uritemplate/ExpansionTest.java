@@ -367,4 +367,25 @@ public class ExpansionTest {
     assertEquals("%20=%2F", UriTemplate.of("{+m*}").expandToString(vars));
     assertEquals("#%20=%2F", UriTemplate.of("{#m*}").expandToString(vars));
   }
+
+  @Test
+  public void prefixDoesNotSplitSurrogatePair() {
+    Variables vars = Variables.variables().set("s", "\uD83C\uDF09abc");
+    assertEquals("%F0%9F%8C%89", UriTemplate.of("{s:1}").expandToString(vars));
+  }
+
+  @Test
+  public void prefixCountsCodePoints() {
+    Variables vars = Variables.variables().set("s", "\uD83C\uDF09abc");
+    assertEquals("%F0%9F%8C%89a", UriTemplate.of("{s:2}").expandToString(vars));
+  }
+
+  @Test
+  public void prefixStillRejectsTrailingUnpairedSurrogate() {
+    try {
+      UriTemplate.of("{s:1}").expandToString(Variables.variables().set("s", "x\uD83C"));
+      fail("Expected IllegalArgumentException for trailing unpaired surrogate");
+    } catch (IllegalArgumentException expected) {
+    }
+  }
 }

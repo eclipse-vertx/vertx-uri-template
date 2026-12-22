@@ -223,8 +223,8 @@ public class UriTemplateImpl implements UriTemplate {
           continue;
         } else if (o instanceof String) {
           String s = (String) o;
-          if (variable.maxLength > 0 && variable.maxLength < s.length()) {
-            s = s.substring(0, variable.maxLength);
+          if (variable.maxLength > 0) {
+            s = truncatePrefix(s, variable.maxLength, false);
           }
           values = Collections.singletonList(format(variable, s));
         } else if (o instanceof List) {
@@ -670,6 +670,33 @@ public class UriTemplateImpl implements UriTemplate {
       }
     }
     return sb.toString();
+  }
+
+  private static String truncatePrefix(String s, int maxCodePoints, boolean allowPctEncoded) {
+    int count = 0;
+    int i = 0;
+    int cut = -1;
+    int len = s.length();
+    while (i < len) {
+      if (cut < 0 && count >= maxCodePoints) {
+        cut = i;
+      }
+      char ch = s.charAt(i);
+      if (Character.isHighSurrogate(ch)) {
+        if (i + 1 >= len || !Character.isLowSurrogate(s.charAt(i + 1))) {
+          throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+        }
+        i += 2;
+      } else if (Character.isLowSurrogate(ch)) {
+        throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      } else {
+        i++;
+      }
+      if (cut < 0) {
+        count++;
+      }
+    }
+    return cut >= 0 ? s.substring(0, cut) : s;
   }
 
   private static void encodeString(String s, CharSet allowedSet, boolean allowPctEncoded, StringBuilder buff) {
