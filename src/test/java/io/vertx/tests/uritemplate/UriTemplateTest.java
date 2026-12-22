@@ -77,7 +77,6 @@ public class UriTemplateTest {
     assertEquals(1, parser.varspec.maxLength);
     assertEquals(12, parser.parseVarspec("%2F%E2%82%AC", 0));
     assertEquals("%2F%E2%82%AC", parser.varspec.varname);
-    assertEquals("/\u20AC", parser.varspec.decoded);
     assertEquals(-1, parser.varspec.maxLength);
   }
 

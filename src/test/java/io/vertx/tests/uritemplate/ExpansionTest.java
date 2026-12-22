@@ -303,4 +303,24 @@ public class ExpansionTest {
       }
     }
   }
+
+  @Test
+  public void pctEncodedVarnameWithFourByteCharacter() {
+    Variables vars = Variables.variables().set("%F0%9F%8C%89", "v");
+    assertEquals("?%F0%9F%8C%89=v", UriTemplate.of("{?%F0%9F%8C%89}").expandToString(vars));
+  }
+
+  @Test
+  public void pctEncodedVarnamesDoNotLeakState() {
+    Variables vars = Variables.variables().set("%E2%82%AC", "euro").set("%F0%9F%8C%89", "bridge");
+    assertEquals("?%E2%82%AC=euro&%F0%9F%8C%89=bridge",
+      UriTemplate.of("{?%E2%82%AC,%F0%9F%8C%89}").expandToString(vars));
+  }
+
+  @Test
+  public void pctEncodedVarnameIsNotDecodedOrNormalized() {
+    Variables vars = Variables.variables().set("%61", "x").set("%2f", "y");
+    assertEquals("?%61=x", UriTemplate.of("{?%61}").expandToString(vars));
+    assertEquals("?%2f=y", UriTemplate.of("{?%2f}").expandToString(vars));
+  }
 }

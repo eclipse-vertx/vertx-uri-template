@@ -19,12 +19,10 @@ import io.vertx.uritemplate.Variables;
 
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
-import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CoderResult;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -247,14 +245,14 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     String format(Varspec variable, String value) {
-      return so.join(false, so.encodeName(variable.decoded), so.encodeValue(value));
+      return so.join(false, variable.varname, so.encodeValue(value));
     }
 
     List<String> format(Varspec variable, List<String> value) {
       if (variable.exploded) {
         return value.stream().map(v -> format(variable, v)).collect(Collectors.toList());
       } else {
-        return Collections.singletonList(so.join(false, so.encodeName(variable.decoded), value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+        return Collections.singletonList(so.join(false, variable.varname, value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
       }
     }
 
@@ -300,12 +298,10 @@ public class UriTemplateImpl implements UriTemplate {
 
   public static final class Varspec {
     public final String varname;
-    public final String decoded;
     public final int maxLength;
     public final boolean exploded;
-    private Varspec(String varname, String decoded, int maxLength, boolean exploded) {
+    private Varspec(String varname, int maxLength, boolean exploded) {
       this.varname = varname;
-      this.decoded = decoded;
       this.maxLength = maxLength;
       this.exploded = exploded;
     }
@@ -401,24 +397,9 @@ public class UriTemplateImpl implements UriTemplate {
       return isDIGIT(ch) || ('A' <= ch && ch <= 'F') || ('a' <= ch && ch <= 'f');
     }
 
-    private char pctEncoded;
-
     private int parsePctEncoded(String s, int pos) {
-      byte[] buffer = new byte[0]; //
-      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
-        buffer = Arrays.copyOf(buffer, buffer.length + 1);
-        buffer[buffer.length - 1] = (byte)Integer.parseInt(s.substring(pos + 1, pos + 3), 16);
-        pos += 3;
-        ByteBuffer bb = ByteBuffer.wrap(buffer);
-        CharsetDecoder dec = StandardCharsets.UTF_8.newDecoder();
-        CharBuffer chars = CharBuffer.allocate(1);
-        CoderResult result = dec.decode(bb, chars, true);
-        if (result.isUnderflow()) {
-          dec.flush(chars);
-          chars.flip();
-          pctEncoded = chars.charAt(0);
-          break;
-        }
+      if (pos < s.length() - 2 && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+        return pos + 3;
       }
       return pos;
     }
@@ -552,20 +533,16 @@ public class UriTemplateImpl implements UriTemplate {
       if (idx > pos) {
         String varname = s.substring(pos, idx);
         pos = parseModifierLevel4(s, idx);
-        varspec = new Varspec(varname, sb.toString(), maxLength, exploded);
+        varspec = new Varspec(varname, maxLength, exploded);
       }
       return pos;
     }
 
-    private StringBuilder sb;
-
     public int parseVarname(String s, int pos) {
-      sb = new StringBuilder();
       int idx = parseVarchar(s, pos);
       while (idx > pos) {
         pos = idx;
         if (pos < s.length() && s.charAt(pos) == '.') {
-          sb.append('.');
           int j = parseVarchar(s, pos + 1);
           if (j > pos + 1) {
             idx = j;
@@ -581,12 +558,10 @@ public class UriTemplateImpl implements UriTemplate {
       if (pos < s.length()) {
         char ch = s.charAt(pos);
         if (isALPHA(ch) || isDIGIT(ch) || ch == '_')  {
-          sb.append(ch);
           pos++;
         } else {
           int idx = parsePctEncoded(s, pos);
           if (idx > pos) {
-            sb.append(pctEncoded);
             pos = idx;
           }
         }
