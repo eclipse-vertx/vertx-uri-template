@@ -10,6 +10,8 @@
  */
 package io.vertx.tests.uritemplate;
 
+import io.vertx.core.json.JsonArray;
+import io.vertx.core.json.JsonObject;
 import io.vertx.uritemplate.ExpandOptions;
 import io.vertx.uritemplate.UriTemplate;
 import io.vertx.uritemplate.Variables;
@@ -328,5 +330,26 @@ public class ExpansionTest {
   public void pctEncodedVarnameNotDoubleEncodedForMap() {
     Variables vars = Variables.variables().set("%2F_map", Collections.singletonMap("k", "v"));
     assertEquals("?%2F_map=k,v", UriTemplate.of("{?%2F_map}").expandToString(vars));
+  }
+
+  @Test
+  public void nullMembersAreUndefined() {
+    Map<String, String> map = new LinkedHashMap<>();
+    map.put("k1", null);
+    map.put(null, "ignored");
+    map.put("k2", "v2");
+    Variables vars = Variables.variables()
+      .set("list", Arrays.asList("a", null, "b"))
+      .set("map", map);
+    assertEquals("a,b", UriTemplate.of("{list}").expandToString(vars));
+    assertEquals("a,b", UriTemplate.of("{list*}").expandToString(vars));
+    assertEquals("k2,v2", UriTemplate.of("{map}").expandToString(vars));
+    assertEquals("?k2=v2", UriTemplate.of("{?map*}").expandToString(vars));
+  }
+
+  @Test
+  public void nullMembersFromJson() {
+    JsonObject json = new JsonObject().put("l", new JsonArray().add("x").addNull().add("y"));
+    assertEquals("x,y", UriTemplate.of("{l}").expandToString(Variables.variables(json)));
   }
 }

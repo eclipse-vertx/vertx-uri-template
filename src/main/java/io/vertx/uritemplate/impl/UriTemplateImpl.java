@@ -249,18 +249,36 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     List<String> format(Varspec variable, List<String> value) {
+      List<String> defined = new ArrayList<>();
+      for (String v : value) {
+        if (v != null) {
+          defined.add(v);
+        }
+      }
+      if (defined.isEmpty()) {
+        return Collections.emptyList();
+      }
       if (variable.exploded) {
-        return value.stream().map(v -> format(variable, v)).collect(Collectors.toList());
+        return defined.stream().map(v -> format(variable, v)).collect(Collectors.toList());
       } else {
-        return Collections.singletonList(so.join(false, variable.varname, value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+        return Collections.singletonList(so.join(false, variable.varname, defined.stream().map(so::encodeValue).collect(Collectors.joining(","))));
       }
     }
 
     List<String> format(Varspec variable, Map<String, String> value) {
+      List<Map.Entry<String, String>> defined = new ArrayList<>();
+      for (Map.Entry<String, String> entry : value.entrySet()) {
+        if (entry.getKey() != null && entry.getValue() != null) {
+          defined.add(entry);
+        }
+      }
+      if (defined.isEmpty()) {
+        return Collections.emptyList();
+      }
       if (variable.exploded) {
-        return value.entrySet().stream().map(entry -> so.join(true, so.encodeName(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.toList());
+        return defined.stream().map(entry -> so.join(true, so.encodeName(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.toList());
       } else {
-        return Collections.singletonList(so.join(false, variable.varname, value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+        return Collections.singletonList(so.join(false, variable.varname, defined.stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
       }
     }
 
