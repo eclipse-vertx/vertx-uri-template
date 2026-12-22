@@ -673,6 +673,9 @@ public class UriTemplateImpl implements UriTemplate {
     while (i < s.length()) {
       char ch = s.charAt(i++);
       if (Character.isSurrogate(ch)) {
+        if (!Character.isHighSurrogate(ch) || i >= s.length() || !Character.isLowSurrogate(s.charAt(i))) {
+          throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+        }
         PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
       } else if (allowPctEncoded && ch == '%' && i + 1 < s.length() && isHEXDIG(s.charAt(i)) && isHEXDIG(s.charAt(i + 1))) {
         buff.append(s, i - 1, i + 2);
@@ -700,6 +703,9 @@ public class UriTemplateImpl implements UriTemplate {
     private final CharBuffer charBuffer = CharBuffer.allocate(2);
 
     void encodeChar(char ch, StringBuilder buff) {
+      if (Character.isSurrogate(ch)) {
+        throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      }
       try {
         charBuffer.put(ch);
         charBuffer.flip();
@@ -712,6 +718,9 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     void encodeChars(char ch1, char ch2, StringBuilder buff) {
+      if (!Character.isHighSurrogate(ch1) || !Character.isLowSurrogate(ch2)) {
+        throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      }
       try {
         charBuffer.put(ch1);
         charBuffer.put(ch2);
@@ -726,13 +735,14 @@ public class UriTemplateImpl implements UriTemplate {
 
     private void encode(StringBuilder buff) {
       CoderResult res = encoder.encode(charBuffer, byteBuffer, true);
-      if (res.isUnderflow()) {
-        int pos = byteBuffer.position();
-        byteBuffer.flip();
-        for (int i = 0;i < pos;i++) {
-          byte b = byteBuffer.get(i);
-          pctEncode(b, buff);
-        }
+      if (!res.isUnderflow()) {
+        throw new IllegalArgumentException("UTF-8 encoding failed");
+      }
+      int pos = byteBuffer.position();
+      byteBuffer.flip();
+      for (int i = 0; i < pos; i++) {
+        byte b = byteBuffer.get(i);
+        pctEncode(b, buff);
       }
     }
   }

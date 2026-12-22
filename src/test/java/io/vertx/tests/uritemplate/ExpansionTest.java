@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 
 public class ExpansionTest {
 
@@ -289,6 +290,17 @@ public class ExpansionTest {
     } catch (Exception ignore) {
       // Expected
       return ignore;
+    }
+  }
+
+  @Test
+  public void unpairedSurrogateIsRejected() {
+    for (String value : new String[] { "\uD83C", "\uDF09", "\uD83Ca" }) {
+      try {
+        String result = UriTemplate.of("{v}").expandToString(Variables.variables().set("v", value));
+        fail("Expected IllegalArgumentException, got '" + result + "'");
+      } catch (IllegalArgumentException expected) {
+      }
     }
   }
 }
