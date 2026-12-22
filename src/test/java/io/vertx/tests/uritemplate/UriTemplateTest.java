@@ -36,7 +36,7 @@ public class UriTemplateTest {
   @Test
   public void testParseExpression() {
     assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{", 0));
-    assertEquals(2, new UriTemplateImpl.Parser().parseExpression("{}", 0));
+    assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{}", 0));
     assertEquals(3, new UriTemplateImpl.Parser().parseExpression("{A}", 0));
     assertEquals(5, new UriTemplateImpl.Parser().parseExpression("{A,B}", 0));
     assertEquals(0, new UriTemplateImpl.Parser().parseExpression("{A,}", 0));
@@ -214,5 +214,25 @@ public class UriTemplateTest {
     assertEquals("%F0%9F%8C%89", UriTemplate.of("\uD83C\uDF09").expandToString(empty)); // 🌉 U+1F309
     assertEquals("%F3%B0%80%80", UriTemplate.of(new String(Character.toChars(0xF0000))).expandToString(empty));
     assertEquals("%F4%8F%BF%BD", UriTemplate.of(new String(Character.toChars(0x10FFFD))).expandToString(empty));
+  }
+
+  @Test
+  public void emptyExpressionIsRejectedAtParseTime() {
+    for (String template : new String[] { "{}", "{+}", "{#}", "{.}", "{/}", "{;}", "{?}", "{&}" }) {
+      try {
+        UriTemplate.of(template);
+        fail("Expected IllegalArgumentException for " + template);
+      } catch (IllegalArgumentException expected) {
+      }
+    }
+  }
+
+  @Test
+  public void nullTemplateIsRejectedWithIllegalArgumentException() {
+    try {
+      UriTemplate.of(null);
+      fail("Expected IllegalArgumentException for null template");
+    } catch (IllegalArgumentException expected) {
+    }
   }
 }
