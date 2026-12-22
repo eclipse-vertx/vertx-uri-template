@@ -388,4 +388,16 @@ public class ExpansionTest {
     } catch (IllegalArgumentException expected) {
     }
   }
+
+  @Test
+  public void prefixDoesNotSplitPctTripletOrUtf8SequenceInReservedExpansion() {
+    Variables vars = Variables.variables().set("s", "%41bc");
+    assertEquals("%41", UriTemplate.of("{+s:1}").expandToString(vars));
+    assertEquals("#%41", UriTemplate.of("{#s:1}").expandToString(vars));
+    assertEquals("%25", UriTemplate.of("{s:1}").expandToString(Variables.variables().set("s", "%E2%82%ACabc")));
+    assertEquals("%C3%A9", UriTemplate.of("{+s:1}").expandToString(Variables.variables().set("s", "%C3%A9x")));
+    assertEquals("%E2%82%AC", UriTemplate.of("{+s:1}").expandToString(Variables.variables().set("s", "%E2%82%ACabc")));
+    assertEquals("#%E2%82%AC", UriTemplate.of("{#s:1}").expandToString(Variables.variables().set("s", "%E2%82%ACabc")));
+    assertEquals("%F0%9F%8C%89", UriTemplate.of("{+s:1}").expandToString(Variables.variables().set("s", "%F0%9F%8C%89z")));
+  }
 }

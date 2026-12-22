@@ -68,6 +68,10 @@ public class UriTemplateImpl implements UriTemplate {
       return encode(s, false);
     }
 
+    boolean allowsPctEncoded() {
+      return false;
+    }
+
     String encodeValue(String s) {
       return encode(s, false);
     }
@@ -121,6 +125,11 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     @Override
+    boolean allowsPctEncoded() {
+      return true;
+    }
+
+    @Override
     String encodeName(String s) {
       return super.encode(s, true);
     }
@@ -134,6 +143,11 @@ public class UriTemplateImpl implements UriTemplate {
   private static class FragmentExpansion extends Cat1 {
     public FragmentExpansion() {
       super(cp -> Parser.isReserved(cp) || Parser.isUnreserved(cp), "#", ",", '#');
+    }
+
+    @Override
+    boolean allowsPctEncoded() {
+      return true;
     }
 
     @Override
@@ -224,7 +238,7 @@ public class UriTemplateImpl implements UriTemplate {
         } else if (o instanceof String) {
           String s = (String) o;
           if (variable.maxLength > 0) {
-            s = truncatePrefix(s, variable.maxLength, false);
+            s = truncatePrefix(s, variable.maxLength, so.allowsPctEncoded());
           }
           values = Collections.singletonList(format(variable, s));
         } else if (o instanceof List) {
@@ -672,6 +686,51 @@ public class UriTemplateImpl implements UriTemplate {
     return sb.toString();
   }
 
+  private static boolean isPctAt(String s, int i, int len) {
+    return i < len - 2
+      && s.charAt(i) == '%'
+      && Parser.isHEXDIG(s.charAt(i + 1))
+      && Parser.isHEXDIG(s.charAt(i + 2));
+  }
+
+  private static int pctByteAt(String s, int i, int len) {
+    if (!isPctAt(s, i, len)) {
+      return -1;
+    }
+    return Character.digit(s.charAt(i + 1), 16) * 16 + Character.digit(s.charAt(i + 2), 16);
+  }
+
+  private static boolean isPctContAt(String s, int i, int len) {
+    int b = pctByteAt(s, i, len);
+    return 0x80 <= b && b <= 0xBF;
+  }
+
+  private static boolean isPctSecondAt(String s, int i, int len, int lead) {
+    int b = pctByteAt(s, i, len);
+    return 0x80 <= b && b <= 0xBF
+      && 0xC2 <= lead && lead <= 0xF4
+      && (lead != 0xE0 || b >= 0xA0)
+      && (lead != 0xED || b <= 0x9F)
+      && (lead != 0xF0 || b >= 0x90)
+      && (lead != 0xF4 || b <= 0x8F);
+  }
+
+  private static int pctEncodedCharLength(String s, int i, int len) {
+    int b0 = pctByteAt(s, i, len);
+    if (0xC2 <= b0 && b0 <= 0xDF && i <= len - 6 && isPctSecondAt(s, i + 3, len, b0)) {
+      return 6;
+    }
+    if (0xE0 <= b0 && b0 <= 0xEF && i <= len - 9
+      && isPctSecondAt(s, i + 3, len, b0) && isPctContAt(s, i + 6, len)) {
+      return 9;
+    }
+    if (0xF0 <= b0 && b0 <= 0xF4 && i <= len - 12
+      && isPctSecondAt(s, i + 3, len, b0) && isPctContAt(s, i + 6, len) && isPctContAt(s, i + 9, len)) {
+      return 12;
+    }
+    return 3;
+  }
+
   private static String truncatePrefix(String s, int maxCodePoints, boolean allowPctEncoded) {
     int count = 0;
     int i = 0;
@@ -689,6 +748,8 @@ public class UriTemplateImpl implements UriTemplate {
         i += 2;
       } else if (Character.isLowSurrogate(ch)) {
         throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      } else if (allowPctEncoded && isPctAt(s, i, len)) {
+        i += pctEncodedCharLength(s, i, len);
       } else {
         i++;
       }
