@@ -317,6 +317,9 @@ public class UriTemplateImpl implements UriTemplate {
     private Expression expression;
 
     public UriTemplateImpl parseURITemplate(String s) {
+      if (s == null) {
+        throw new IllegalArgumentException("Template cannot be null");
+      }
       template = new UriTemplateImpl();
       if (parseURITemplate(s, 0) != s.length()) {
         throw new IllegalArgumentException();
@@ -359,6 +362,10 @@ public class UriTemplateImpl implements UriTemplate {
         }
         expression = new Expression(operator);
         idx = parseVariableList(s, idx);
+        if (expression.value.isEmpty()) {
+          expression = null;
+          return pos;
+        }
         if (idx < s.length() && s.charAt(idx) == '}') {
           pos = idx + 1;
         }
@@ -466,8 +473,7 @@ public class UriTemplateImpl implements UriTemplate {
         char ch = s.charAt(pos);
         if (ch == 0x21
           || (0x23 <= ch && ch <= 0x24)
-          || ch == 0x26
-          || (0x28 <= ch && ch <= 0x3B)
+          || (0x26 <= ch && ch <= 0x3B)
           || ch == 0x3D
           || (0x3F <= ch && ch <= 0x5B)
           || ch == 0x5D
@@ -488,6 +494,9 @@ public class UriTemplateImpl implements UriTemplate {
             } else {
               break;
             }
+          } else if (isUcschar(ch) || isIprivate(ch)) {
+            pctEncode(String.valueOf(ch), literals);
+            pos++;
           } else {
             int idx = parsePctEncoded(s, pos);
             if (idx == pos) {
@@ -520,10 +529,10 @@ public class UriTemplateImpl implements UriTemplate {
 
     public int parseVariableList(String s, int pos) {
       int idx = parseVarspec(s, pos);
-      if (expression != null) {
-        expression.value.add(varspec);
-      }
       if (idx > pos) {
+        if (expression != null) {
+          expression.value.add(varspec);
+        }
         pos = idx;
         while (pos < s.length() && s.charAt(pos) == ',' && (idx = parseVarspec(s, pos + 1)) > pos + 1) {
           if (expression != null) {
