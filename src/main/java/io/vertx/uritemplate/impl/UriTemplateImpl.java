@@ -121,6 +121,11 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     @Override
+    String encodeName(String s) {
+      return super.encode(s, true);
+    }
+
+    @Override
     String encodeValue(String s) {
       return super.encode(s, true);
     }
@@ -131,6 +136,12 @@ public class UriTemplateImpl implements UriTemplate {
       super(cp -> Parser.isReserved(cp) || Parser.isUnreserved(cp), "#", ",", '#');
     }
 
+    @Override
+    String encodeName(String s) {
+      return super.encode(s, true);
+    }
+
+    @Override
     String encodeValue(String s) {
       return super.encode(s, true);
     }

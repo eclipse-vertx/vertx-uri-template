@@ -360,4 +360,11 @@ public class ExpansionTest {
     map.put("k2", "v2");
     assertEquals(";k1;k2=v2", UriTemplate.of("{;m*}").expandToString(Variables.variables().set("m", map)));
   }
+
+  @Test
+  public void reservedExpansionKeepsPctEncodedKey() {
+    Variables vars = Variables.variables().set("m", Collections.singletonMap("%20", "%2F"));
+    assertEquals("%20=%2F", UriTemplate.of("{+m*}").expandToString(vars));
+    assertEquals("#%20=%2F", UriTemplate.of("{#m*}").expandToString(vars));
+  }
 }
