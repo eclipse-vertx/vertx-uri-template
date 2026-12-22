@@ -19,12 +19,10 @@ import io.vertx.uritemplate.Variables;
 
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
-import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CoderResult;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -247,22 +245,40 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     String format(Varspec variable, String value) {
-      return so.join(false, so.encodeName(variable.decoded), so.encodeValue(value));
+      return so.join(false, variable.varname, so.encodeValue(value));
     }
 
     List<String> format(Varspec variable, List<String> value) {
+      List<String> defined = new ArrayList<>();
+      for (String v : value) {
+        if (v != null) {
+          defined.add(v);
+        }
+      }
+      if (defined.isEmpty()) {
+        return Collections.emptyList();
+      }
       if (variable.exploded) {
-        return value.stream().map(v -> format(variable, v)).collect(Collectors.toList());
+        return defined.stream().map(v -> format(variable, v)).collect(Collectors.toList());
       } else {
-        return Collections.singletonList(so.join(false, so.encodeName(variable.decoded), value.stream().map(so::encodeValue).collect(Collectors.joining(","))));
+        return Collections.singletonList(so.join(false, variable.varname, defined.stream().map(so::encodeValue).collect(Collectors.joining(","))));
       }
     }
 
     List<String> format(Varspec variable, Map<String, String> value) {
+      List<Map.Entry<String, String>> defined = new ArrayList<>();
+      for (Map.Entry<String, String> entry : value.entrySet()) {
+        if (entry.getKey() != null && entry.getValue() != null) {
+          defined.add(entry);
+        }
+      }
+      if (defined.isEmpty()) {
+        return Collections.emptyList();
+      }
       if (variable.exploded) {
-        return value.entrySet().stream().map(entry -> so.join(true, so.encodeName(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.toList());
+        return defined.stream().map(entry -> so.join(true, so.encodeName(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.toList());
       } else {
-        return Collections.singletonList(so.join(false, so.encodeName(variable.varname), value.entrySet().stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
+        return Collections.singletonList(so.join(false, variable.varname, defined.stream().flatMap(entry -> Stream.of(so.encodeValue(entry.getKey()), so.encodeValue(entry.getValue()))).collect(Collectors.joining(","))));
       }
     }
 
@@ -300,12 +316,10 @@ public class UriTemplateImpl implements UriTemplate {
 
   public static final class Varspec {
     public final String varname;
-    public final String decoded;
     public final int maxLength;
     public final boolean exploded;
-    private Varspec(String varname, String decoded, int maxLength, boolean exploded) {
+    private Varspec(String varname, int maxLength, boolean exploded) {
       this.varname = varname;
-      this.decoded = decoded;
       this.maxLength = maxLength;
       this.exploded = exploded;
     }
@@ -317,6 +331,9 @@ public class UriTemplateImpl implements UriTemplate {
     private Expression expression;
 
     public UriTemplateImpl parseURITemplate(String s) {
+      if (s == null) {
+        throw new IllegalArgumentException("Template cannot be null");
+      }
       template = new UriTemplateImpl();
       if (parseURITemplate(s, 0) != s.length()) {
         throw new IllegalArgumentException();
@@ -359,6 +376,10 @@ public class UriTemplateImpl implements UriTemplate {
         }
         expression = new Expression(operator);
         idx = parseVariableList(s, idx);
+        if (expression.value.isEmpty()) {
+          expression = null;
+          return pos;
+        }
         if (idx < s.length() && s.charAt(idx) == '}') {
           pos = idx + 1;
         }
@@ -394,24 +415,9 @@ public class UriTemplateImpl implements UriTemplate {
       return isDIGIT(ch) || ('A' <= ch && ch <= 'F') || ('a' <= ch && ch <= 'f');
     }
 
-    private char pctEncoded;
-
     private int parsePctEncoded(String s, int pos) {
-      byte[] buffer = new byte[0]; //
-      while (pos + 2 < s.length() && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
-        buffer = Arrays.copyOf(buffer, buffer.length + 1);
-        buffer[buffer.length - 1] = (byte)Integer.parseInt(s.substring(pos + 1, pos + 3), 16);
-        pos += 3;
-        ByteBuffer bb = ByteBuffer.wrap(buffer);
-        CharsetDecoder dec = StandardCharsets.UTF_8.newDecoder();
-        CharBuffer chars = CharBuffer.allocate(1);
-        CoderResult result = dec.decode(bb, chars, true);
-        if (result.isUnderflow()) {
-          dec.flush(chars);
-          chars.flip();
-          pctEncoded = chars.charAt(0);
-          break;
-        }
+      if (pos < s.length() - 2 && s.charAt(pos) == '%' && isHEXDIG(s.charAt(pos + 1)) && isHEXDIG(s.charAt(pos + 2))) {
+        return pos + 3;
       }
       return pos;
     }
@@ -466,8 +472,7 @@ public class UriTemplateImpl implements UriTemplate {
         char ch = s.charAt(pos);
         if (ch == 0x21
           || (0x23 <= ch && ch <= 0x24)
-          || ch == 0x26
-          || (0x28 <= ch && ch <= 0x3B)
+          || (0x26 <= ch && ch <= 0x3B)
           || ch == 0x3D
           || (0x3F <= ch && ch <= 0x5B)
           || ch == 0x5D
@@ -488,6 +493,9 @@ public class UriTemplateImpl implements UriTemplate {
             } else {
               break;
             }
+          } else if (isUcschar(ch) || isIprivate(ch)) {
+            pctEncode(String.valueOf(ch), literals);
+            pos++;
           } else {
             int idx = parsePctEncoded(s, pos);
             if (idx == pos) {
@@ -520,10 +528,10 @@ public class UriTemplateImpl implements UriTemplate {
 
     public int parseVariableList(String s, int pos) {
       int idx = parseVarspec(s, pos);
-      if (expression != null) {
-        expression.value.add(varspec);
-      }
       if (idx > pos) {
+        if (expression != null) {
+          expression.value.add(varspec);
+        }
         pos = idx;
         while (pos < s.length() && s.charAt(pos) == ',' && (idx = parseVarspec(s, pos + 1)) > pos + 1) {
           if (expression != null) {
@@ -543,20 +551,16 @@ public class UriTemplateImpl implements UriTemplate {
       if (idx > pos) {
         String varname = s.substring(pos, idx);
         pos = parseModifierLevel4(s, idx);
-        varspec = new Varspec(varname, sb.toString(), maxLength, exploded);
+        varspec = new Varspec(varname, maxLength, exploded);
       }
       return pos;
     }
 
-    private StringBuilder sb;
-
     public int parseVarname(String s, int pos) {
-      sb = new StringBuilder();
       int idx = parseVarchar(s, pos);
       while (idx > pos) {
         pos = idx;
         if (pos < s.length() && s.charAt(pos) == '.') {
-          sb.append('.');
           int j = parseVarchar(s, pos + 1);
           if (j > pos + 1) {
             idx = j;
@@ -572,12 +576,10 @@ public class UriTemplateImpl implements UriTemplate {
       if (pos < s.length()) {
         char ch = s.charAt(pos);
         if (isALPHA(ch) || isDIGIT(ch) || ch == '_')  {
-          sb.append(ch);
           pos++;
         } else {
           int idx = parsePctEncoded(s, pos);
           if (idx > pos) {
-            sb.append(pctEncoded);
             pos = idx;
           }
         }
@@ -664,6 +666,9 @@ public class UriTemplateImpl implements UriTemplate {
     while (i < s.length()) {
       char ch = s.charAt(i++);
       if (Character.isSurrogate(ch)) {
+        if (!Character.isHighSurrogate(ch) || i >= s.length() || !Character.isLowSurrogate(s.charAt(i))) {
+          throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+        }
         PCT_ENCODER.get().encodeChars(ch, s.charAt(i++), buff);
       } else if (allowPctEncoded && ch == '%' && i + 1 < s.length() && isHEXDIG(s.charAt(i)) && isHEXDIG(s.charAt(i + 1))) {
         buff.append(s, i - 1, i + 2);
@@ -691,6 +696,9 @@ public class UriTemplateImpl implements UriTemplate {
     private final CharBuffer charBuffer = CharBuffer.allocate(2);
 
     void encodeChar(char ch, StringBuilder buff) {
+      if (Character.isSurrogate(ch)) {
+        throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      }
       try {
         charBuffer.put(ch);
         charBuffer.flip();
@@ -703,6 +711,9 @@ public class UriTemplateImpl implements UriTemplate {
     }
 
     void encodeChars(char ch1, char ch2, StringBuilder buff) {
+      if (!Character.isHighSurrogate(ch1) || !Character.isLowSurrogate(ch2)) {
+        throw new IllegalArgumentException("Unpaired UTF-16 surrogate");
+      }
       try {
         charBuffer.put(ch1);
         charBuffer.put(ch2);
@@ -717,13 +728,14 @@ public class UriTemplateImpl implements UriTemplate {
 
     private void encode(StringBuilder buff) {
       CoderResult res = encoder.encode(charBuffer, byteBuffer, true);
-      if (res.isUnderflow()) {
-        int pos = byteBuffer.position();
-        byteBuffer.flip();
-        for (int i = 0;i < pos;i++) {
-          byte b = byteBuffer.get(i);
-          pctEncode(b, buff);
-        }
+      if (!res.isUnderflow()) {
+        throw new IllegalArgumentException("UTF-8 encoding failed");
+      }
+      int pos = byteBuffer.position();
+      byteBuffer.flip();
+      for (int i = 0; i < pos; i++) {
+        byte b = byteBuffer.get(i);
+        pctEncode(b, buff);
       }
     }
   }
