@@ -323,4 +323,10 @@ public class ExpansionTest {
     assertEquals("?%61=x", UriTemplate.of("{?%61}").expandToString(vars));
     assertEquals("?%2f=y", UriTemplate.of("{?%2f}").expandToString(vars));
   }
+
+  @Test
+  public void pctEncodedVarnameNotDoubleEncodedForMap() {
+    Variables vars = Variables.variables().set("%2F_map", Collections.singletonMap("k", "v"));
+    assertEquals("?%2F_map=k,v", UriTemplate.of("{?%2F_map}").expandToString(vars));
+  }
 }
